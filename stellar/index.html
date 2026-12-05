@@ -73,8 +73,8 @@
   .header.is-solid{background:rgba(246,242,236,.96);color:var(--ink);border-bottom-color:var(--line);
                    backdrop-filter:blur(6px)}
   .header__in{display:flex;align-items:center;justify-content:space-between;gap:32px;
-              padding:26px 0;transition:padding .35s ease}
-  .header.is-solid .header__in{padding:16px 0}
+              padding:26px var(--pad);transition:padding .35s ease}
+  .header.is-solid .header__in{padding:16px var(--pad)}
   .logo{font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;letter-spacing:.01em}
   .logo em{font-style:normal;color:var(--sand)}
   .header.is-solid .logo em{color:var(--copper)}
@@ -278,6 +278,12 @@
     [data-reveal]{opacity:1;transform:none}
   }
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1F3A2E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Stellar">
+<link rel="apple-touch-icon" href="icon-180.png">
 </head>
 <body>
 
