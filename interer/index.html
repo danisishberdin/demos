@@ -299,6 +299,31 @@
 </style>
 <style>.project__zoom,.project__count{pointer-events:none}
 .project{cursor:pointer}</style>
+
+<style>
+/* крупный каллиграфический набор */
+body{font-family:"Cormorant Garamond",Georgia,serif;font-size:20px;line-height:1.62;font-weight:400}
+p,li{font-size:20px}
+.lead{font-size:23px;line-height:1.5}
+h1,h2,h3,blockquote{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500}
+.label,.btn,.nav a,.header__phone,.project__meta,.badge,.project__count,
+.footer__col a,.footer__col span,.stat__lab,.office blockquote{font-family:"Onest",sans-serif}
+
+/* фото на фоне блоков */
+#office{position:relative;background-image:linear-gradient(rgba(12,9,7,.74),rgba(12,9,7,.74)),url("img/p2-01.jpg");
+  background-size:cover;background-position:center;color:#F6F2EC;padding-top:90px;padding-bottom:90px}
+#office h2,#office p,#office blockquote{color:#F6F2EC}
+#office .label{color:#C9B9A6}
+
+#contacts{background-image:linear-gradient(rgba(12,9,7,.86),rgba(12,9,7,.86)),url("img/p1-01.jpg");
+  background-size:cover;background-position:center}
+#contacts .logo,#contacts p,#contacts a,#contacts span{color:#F6F2EC !important}
+#contacts .logo em{color:#B08968 !important}
+
+.cta{position:relative;background-image:linear-gradient(rgba(12,9,7,.78),rgba(12,9,7,.78)),url("img/p4-01.jpg");
+  background-size:cover;background-position:center;color:#F6F2EC}
+.cta h2,.cta p,.cta .label{color:#F6F2EC}
+</style>
 </head>
 <body>
 
@@ -313,7 +338,7 @@
       <a href="#faq">Вопросы</a>
       <a href="#contacts">Контакты</a>
     </nav>
-    <a class="header__phone" href="tel:+79625631924">+7 (962) 563-19-24</a>
+    <a class="header__phone" href="tel:+79033050054">+7 (903) 305-00-54</a>
   </div>
 </header>
 
@@ -558,7 +583,7 @@
     <p class="lead" data-reveal style="--d:.1s">Бесплатно и без обязательств. Скажем честно, если ремонт вам не нужен или его лучше сделать позже.</p>
     <div class="cta__actions" data-reveal style="--d:.2s">
       <button class="btn btn--copper" data-modal>Оставить заявку</button>
-      <a class="btn btn--line" href="https://wa.me/79625631924">Написать в WhatsApp</a>
+      <a class="btn btn--line" href="https://wa.me/79033050054">Написать в WhatsApp</a>
     </div>
   </div>
 </section>
@@ -572,9 +597,12 @@
         <p style="margin-top:16px;font-size:14px;color:var(--muted);max-width:300px">Дизайн и ремонт квартир в Казани. Работаем по договору, с фиксированной сметой.</p>
       </div>
       <div class="footer__col">
-        <a href="tel:+79625631924">+7 (962) 563-19-24</a>
-        <a href="https://wa.me/79625631924">WhatsApp</a>
-        <span style="font-size:12px;letter-spacing:.1em;text-transform:uppercase">Пн–Сб 08:00–20:00</span>
+        <a href="tel:+79033050054">+7 (903) 305-00-54</a>
+        <span style="font-size:11px;letter-spacing:.08em;opacity:.7">Отдел продаж · каб. 216</span>
+        <a href="tel:+79033050064">+7 (903) 305-00-64</a>
+        <span style="font-size:11px;letter-spacing:.08em;opacity:.7">Проектный отдел · каб. 227</span>
+        <a href="tel:+79033050074">+7 (903) 305-00-74</a>
+        <span style="font-size:11px;letter-spacing:.08em;opacity:.7">Юридический отдел · каб. 203</span>
       </div>
       <div class="footer__col">
         <span>Казань, Проспект Победы, 100</span>
@@ -591,7 +619,7 @@
 
 <!-- ============ МОБИЛЬНАЯ ПАНЕЛЬ ============ -->
 <div class="mobile-bar">
-  <a class="btn btn--dark" href="tel:+79625631924">Позвонить</a>
+  <a class="btn btn--dark" href="tel:+79033050054">Позвонить</a>
   <button class="btn btn--copper" data-modal>Смета</button>
 </div>
 
@@ -619,7 +647,7 @@
     </div>
     <div class="modal__ok" id="modalOk">
       <h3>Заявка ушла</h3>
-      <p>Перезвоним в рабочее время. Если срочно — +7 (962) 563-19-24.</p>
+      <p>Перезвоним в рабочее время. Если срочно — +7 (903) 305-00-54.</p>
       <div style="margin-top:24px"><button class="btn btn--dark btn--full" data-close>Закрыть</button></div>
     </div>
   </div>
