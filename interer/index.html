@@ -294,10 +294,10 @@
 .lb-close{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:150;width:44px;height:44px;border:0;border-radius:50%;background:rgba(16,13,10,.72);color:#F6F2EC;font-size:26px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .lb-close:active{opacity:.6}
 .lb-count{color:#F6F2EC;font-size:13px;letter-spacing:.1em;flex:1;text-align:center}
-.project__zoom,.project__count{pointer-events:none}
+.project__zoom,
 .project{cursor:pointer}
 </style>
-<style>.project__zoom,.project__count{pointer-events:none}
+<style>.project__zoom,
 .project{cursor:pointer}</style>
 
 <style>
@@ -307,7 +307,7 @@ p,li{font-size:20px}
 .lead{font-size:23px;line-height:1.5}
 h1,h2,h3,blockquote{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500}
 .label,.btn,.nav a,.header__phone,.project__meta,.badge,.project__count,
-.footer__col a,.footer__col span,.stat__lab,.office blockquote{font-family:"Onest",sans-serif}
+.footer__col a,.footer__col span,.stat__lab,.office blockquote{margin:30px 0;padding-left:24px;border-left:2px solid #B08968;font-size:23px;line-height:1.45;color:#F6F2EC;font-style:italic}
 
 /* фото на фоне блоков */
 #office{position:relative;background-image:linear-gradient(rgba(12,9,7,.74),rgba(12,9,7,.74)),url("img/p2-01.jpg");
@@ -315,8 +315,7 @@ h1,h2,h3,blockquote{font-family:"Cormorant Garamond",Georgia,serif;font-weight:5
 #office h2,#office p,#office blockquote{color:#F6F2EC}
 #office .label{color:#C9B9A6}
 
-#contacts{background-image:linear-gradient(rgba(12,9,7,.86),rgba(12,9,7,.86)),url("img/p1-01.jpg");
-  background-size:cover;background-position:center}
+#contacts{background:#1A1613}
 #contacts .logo,#contacts p,#contacts a,#contacts span{color:#F6F2EC !important}
 #contacts .logo em{color:#B08968 !important}
 
@@ -437,7 +436,6 @@ h1,h2,h3,blockquote{font-family:"Cormorant Garamond",Georgia,serif;font-weight:5
         <figure>
           <img src="img/p1-01.jpg" alt="Жилой проект, 2026">
           <span class="project__zoom">+</span>
-          <span class="project__count">3 фото</span>
         </figure>
         <div class="project__cap"><h3>Жилой проект, 2026</h3><span class="project__meta">реставрация</span></div>
       </article>
@@ -445,7 +443,6 @@ h1,h2,h3,blockquote{font-family:"Cormorant Garamond",Georgia,serif;font-weight:5
         <figure>
           <img src="img/p2-01.jpg" alt="Коммерческий офис, 2026">
           <span class="project__zoom">+</span>
-          <span class="project__count">6 фото</span>
         </figure>
         <div class="project__cap"><h3>Коммерческий офис, 2026</h3><span class="project__meta">92,4 м² · 6 рабочих мест</span></div>
       </article>
@@ -453,7 +450,6 @@ h1,h2,h3,blockquote{font-family:"Cormorant Garamond",Georgia,serif;font-weight:5
         <figure>
           <img src="img/p3-01.jpg" alt="Офис «Кладовая», 2026">
           <span class="project__zoom">+</span>
-          <span class="project__count">9 фото</span>
         </figure>
         <div class="project__cap"><h3>Офис «Кладовая», 2026</h3><span class="project__meta">Казань, 2026</span></div>
       </article>
@@ -461,7 +457,6 @@ h1,h2,h3,blockquote{font-family:"Cormorant Garamond",Georgia,serif;font-weight:5
         <figure>
           <img src="img/p4-01.jpg" alt="Дизайн-проект офиса">
           <span class="project__zoom">+</span>
-          <span class="project__count">9 фото</span>
         </figure>
         <div class="project__cap"><h3>Дизайн-проект офиса</h3><span class="project__meta">Казань, 2026</span></div>
       </article>
@@ -493,10 +488,9 @@ h1,h2,h3,blockquote{font-family:"Cormorant Garamond",Georgia,serif;font-weight:5
 </section>
 
 <style>
-.office{max-width:760px;margin-top:26px}
-.office p{font-size:17px;line-height:1.65;color:#3A342E;margin:0 0 18px}
-.office blockquote{margin:26px 0;padding-left:22px;border-left:2px solid #B08968;
- font-size:19px;line-height:1.5;color:#16120F}
+.office{max-width:780px;margin-top:30px}
+.office p{font-size:21px;line-height:1.62;color:#F3EDE4;margin:0 0 20px}
+.office blockquote{margin:30px 0;padding-left:24px;border-left:2px solid #B08968;font-size:23px;line-height:1.45;color:#F6F2EC;font-style:italic}
 </style>
 
 <section class="sec" id="process" style="padding-top:0">
