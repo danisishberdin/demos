@@ -19,7 +19,7 @@
     --line:rgba(22,18,15,.15);
     --line-d:rgba(255,255,255,.22);
     --pad:clamp(20px,4vw,56px);
-    --sec:clamp(72px,9vw,140px);
+    --sec:clamp(44px,5.5vw,84px);
     --ease:cubic-bezier(.2,.7,.2,1);
   }
   *{box-sizing:border-box}
@@ -356,6 +356,12 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500}
 .footer__col span{color:#9C9388 !important}
 .footer__bottom{border-top:1px solid rgba(246,242,236,.14);color:#8C8378}
 </style>
+<style>
+.footer__in{grid-template-columns:1.4fr 1fr auto;align-items:start}
+.footer__col:nth-child(3){text-align:right;justify-items:end}
+.footer__col:nth-child(3) a,.footer__col:nth-child(3) span{display:block}
+.footer__col:nth-child(2){padding-left:clamp(0px,2vw,32px)}
+</style>
 </head>
 <body>
 
@@ -620,17 +626,17 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500}
         <p style="margin-top:16px;font-size:14px;color:var(--muted);max-width:300px">Дизайн и ремонт квартир в Казани. Работаем по договору, с фиксированной сметой.</p>
       </div>
       <div class="footer__col">
+        <span>Казань, Проспект Победы, 100</span>
+        <span>офис 227</span>
+        <span style="font-size:12px;letter-spacing:.1em;text-transform:uppercase">Приём по звонку</span>
+      </div>
+      <div class="footer__col">
         <a href="tel:+79033050054">+7 (903) 305-00-54</a>
         <span style="font-size:11px;letter-spacing:.08em;opacity:.7">Отдел продаж · каб. 216</span>
         <a href="tel:+79033050064">+7 (903) 305-00-64</a>
         <span style="font-size:11px;letter-spacing:.08em;opacity:.7">Проектный отдел · каб. 227</span>
         <a href="tel:+79033050074">+7 (903) 305-00-74</a>
         <span style="font-size:11px;letter-spacing:.08em;opacity:.7">Юридический отдел · каб. 203</span>
-      </div>
-      <div class="footer__col">
-        <span>Казань, Проспект Победы, 100</span>
-        <span>офис 227</span>
-        <span style="font-size:12px;letter-spacing:.1em;text-transform:uppercase">Приём по звонку</span>
       </div>
     </div>
     <div class="footer__bottom">
