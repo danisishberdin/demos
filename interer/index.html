@@ -284,6 +284,17 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Интерьер">
 <link rel="apple-touch-icon" href="icon-180.png">
+<style>
+.lightbox{display:none;position:fixed;inset:0;z-index:120;background:rgba(10,8,6,.94);align-items:center;justify-content:center}
+.lightbox.is-open{display:flex}
+.lightbox img{max-width:88vw;max-height:86vh;object-fit:contain}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);background:none;border:0;color:#F6F2EC;font-size:44px;line-height:1;cursor:pointer;padding:18px;opacity:.7}
+.lb-nav:hover{opacity:1}
+.lb-prev{left:12px}.lb-next{right:12px}
+.lb-count{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:#F6F2EC;font-size:13px;letter-spacing:.1em}
+.lb-close{position:absolute;top:16px;right:20px;background:none;border:0;color:#F6F2EC;font-size:34px;cursor:pointer}
+.project__count{position:absolute;bottom:10px;left:10px;background:rgba(10,8,6,.6);color:#F6F2EC;font-size:11px;letter-spacing:.08em;padding:4px 8px}
+</style>
 </head>
 <body>
 
@@ -393,47 +404,37 @@
     <div class="label" data-reveal>Проекты</div>
     <h2 data-reveal style="margin-top:20px;--d:.08s">Реализованные объекты</h2>
     <div class="projects">
-      <article class="project" data-reveal>
+      <article class="project" data-reveal data-photos="img/p1-01.jpg,img/p1-02.jpg,img/p1-03.jpg">
         <figure>
-          <img src="img/shot-1.jpg" alt="Проект 01">
+          <img src="img/p1-01.jpg" alt="Жилой проект, 2026">
           <span class="project__zoom">+</span>
+          <span class="project__count">3 фото</span>
         </figure>
-        <div class="project__cap"><h3>Проект 01</h3><span class="project__meta">Казань</span></div>
+        <div class="project__cap"><h3>Жилой проект, 2026</h3><span class="project__meta">реставрация</span></div>
       </article>
-      <article class="project" data-reveal>
+      <article class="project" data-reveal data-photos="img/p2-01.jpg,img/p2-02.jpg,img/p2-03.jpg,img/p2-04.jpg,img/p2-05.jpg,img/p2-06.jpg">
         <figure>
-          <img src="img/shot-2.jpg" alt="Проект 02">
+          <img src="img/p2-01.jpg" alt="Коммерческий офис, 2026">
           <span class="project__zoom">+</span>
+          <span class="project__count">6 фото</span>
         </figure>
-        <div class="project__cap"><h3>Проект 02</h3><span class="project__meta">Казань</span></div>
+        <div class="project__cap"><h3>Коммерческий офис, 2026</h3><span class="project__meta">92,4 м²</span></div>
       </article>
-      <article class="project" data-reveal>
+      <article class="project" data-reveal data-photos="img/p3-01.jpg,img/p3-02.jpg,img/p3-03.jpg,img/p3-04.jpg,img/p3-05.jpg,img/p3-06.jpg,img/p3-07.jpg,img/p3-08.jpg,img/p3-09.jpg">
         <figure>
-          <img src="img/shot-3.jpg" alt="Проект 03">
+          <img src="img/p3-01.jpg" alt="Офис «Кладовая», 2026">
           <span class="project__zoom">+</span>
+          <span class="project__count">9 фото</span>
         </figure>
-        <div class="project__cap"><h3>Проект 03</h3><span class="project__meta">Казань</span></div>
+        <div class="project__cap"><h3>Офис «Кладовая», 2026</h3><span class="project__meta">визуализация</span></div>
       </article>
-      <article class="project" data-reveal>
+      <article class="project" data-reveal data-photos="img/p4-01.jpg,img/p4-02.jpg,img/p4-03.jpg,img/p4-04.jpg,img/p4-05.jpg,img/p4-06.jpg,img/p4-07.jpg,img/p4-08.jpg,img/p4-09.jpg">
         <figure>
-          <img src="img/shot-4.jpg" alt="Проект 04">
+          <img src="img/p4-01.jpg" alt="Дизайн-проект офиса">
           <span class="project__zoom">+</span>
+          <span class="project__count">9 фото</span>
         </figure>
-        <div class="project__cap"><h3>Проект 04</h3><span class="project__meta">Казань</span></div>
-      </article>
-      <article class="project" data-reveal>
-        <figure>
-          <img src="img/shot-5.jpg" alt="Проект 05">
-          <span class="project__zoom">+</span>
-        </figure>
-        <div class="project__cap"><h3>Проект 05</h3><span class="project__meta">Казань</span></div>
-      </article>
-      <article class="project" data-reveal>
-        <figure>
-          <img src="img/shot-6.jpg" alt="Проект 06">
-          <span class="project__zoom">+</span>
-        </figure>
-        <div class="project__cap"><h3>Проект 06</h3><span class="project__meta">Казань</span></div>
+        <div class="project__cap"><h3>Дизайн-проект офиса</h3><span class="project__meta">6 рабочих мест</span></div>
       </article>
     </div>
   </div>
@@ -600,8 +601,11 @@
 
 <!-- ============ ЛАЙТБОКС ============ -->
 <div class="lightbox" id="lightbox">
-  <button data-lb-close aria-label="Закрыть">×</button>
+  <button class="lb-nav lb-prev" data-lb-prev aria-label="Назад">‹</button>
   <img src="" alt="">
+  <button class="lb-nav lb-next" data-lb-next aria-label="Вперёд">›</button>
+  <div class="lb-count" data-lb-count></div>
+  <button class="lb-close" data-lb-close aria-label="Закрыть">×</button>
 </div>
 
 <script>
@@ -728,6 +732,35 @@
   /* ---------- Esc ---------- */
   document.addEventListener("keydown", function(e){
     if (e.key === "Escape"){ closeModal(); closeLb(); }
+  });
+})();
+</script>
+<script>
+(function(){
+  var lb=document.getElementById("lightbox");
+  var img=lb.querySelector("img");
+  var counter=lb.querySelector("[data-lb-count]");
+  var list=[],pos=0;
+  function show(){
+    img.src=list[pos];
+    counter.textContent=(pos+1)+" / "+list.length;
+  }
+  document.querySelectorAll(".project[data-photos]").forEach(function(card){
+    card.querySelector("img").addEventListener("click",function(){
+      list=card.getAttribute("data-photos").split(",");pos=0;show();
+      lb.classList.add("is-open");document.body.style.overflow="hidden";
+    });
+  });
+  lb.querySelector("[data-lb-prev]").addEventListener("click",function(e){e.stopPropagation();pos=(pos-1+list.length)%list.length;show();});
+  lb.querySelector("[data-lb-next]").addEventListener("click",function(e){e.stopPropagation();pos=(pos+1)%list.length;show();});
+  function close(){lb.classList.remove("is-open");document.body.style.overflow="";}
+  lb.querySelector("[data-lb-close]").addEventListener("click",close);
+  lb.addEventListener("click",function(e){if(e.target===lb)close();});
+  document.addEventListener("keydown",function(e){
+    if(!lb.classList.contains("is-open"))return;
+    if(e.key==="Escape")close();
+    if(e.key==="ArrowRight"){pos=(pos+1)%list.length;show();}
+    if(e.key==="ArrowLeft"){pos=(pos-1+list.length)%list.length;show();}
   });
 })();
 </script>
