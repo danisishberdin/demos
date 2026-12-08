@@ -295,6 +295,8 @@
 .lb-close{position:absolute;top:16px;right:20px;background:none;border:0;color:#F6F2EC;font-size:34px;cursor:pointer}
 .project__count{position:absolute;bottom:10px;left:10px;background:rgba(10,8,6,.6);color:#F6F2EC;font-size:11px;letter-spacing:.08em;padding:4px 8px}
 </style>
+<style>.project__zoom,.project__count{pointer-events:none}
+.project{cursor:pointer}</style>
 </head>
 <body>
 
@@ -740,22 +742,7 @@
     openModal();
   });
 
-  /* ---------- лайтбокс ---------- */
-  var lb = document.getElementById("lightbox");
-  var lbImg = lb.querySelector("img");
-  document.querySelectorAll(".project figure img").forEach(function(img){
-    img.addEventListener("click", function(){
-      lbImg.src = img.src;
-      lbImg.alt = img.alt;
-      lb.classList.add("is-open");
-      document.body.style.overflow = "hidden";
-    });
-  });
-  function closeLb(){
-    lb.classList.remove("is-open");
-    document.body.style.overflow = "";
-  }
-  document.querySelector("[data-lb-close]").addEventListener("click", closeLb);
+  /* лайтбокс вынесен в конец страницы */
   lb.addEventListener("click", function(e){ if (e.target === lb) closeLb(); });
 
   /* ---------- Esc ---------- */
@@ -775,7 +762,7 @@
     counter.textContent=(pos+1)+" / "+list.length;
   }
   document.querySelectorAll(".project[data-photos]").forEach(function(card){
-    card.querySelector("img").addEventListener("click",function(){
+    card.addEventListener("click",function(){
       list=card.getAttribute("data-photos").split(",");pos=0;show();
       lb.classList.add("is-open");document.body.style.overflow="hidden";
     });
