@@ -337,6 +337,25 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500}
 .project__zoom{pointer-events:none}
 .project:hover img{transform:scale(1.03)}
 </style>
+<style>
+#office{padding:clamp(70px,8vw,110px) 0}
+.project__count{position:absolute;right:12px;top:12px;background:rgba(12,9,7,.72);
+ color:#F6F2EC;font-family:"Onest",sans-serif;font-size:11px;letter-spacing:.1em;
+ text-transform:uppercase;padding:6px 10px;pointer-events:none}
+.project figure{position:relative}
+.project:hover img{transform:scale(1.03)}
+
+/* подвал: одна строка, телефоны справа */
+.footer{background:#1A1613;border-top:0;padding:clamp(48px,6vw,72px) 0 36px}
+.footer__in{grid-template-columns:1.5fr 1fr auto;align-items:start}
+.footer__col:last-child{text-align:right;justify-items:end}
+.footer .logo,#contacts .logo{color:#F6F2EC !important}
+.footer .logo em,#contacts .logo em{color:#B08968 !important}
+.footer p,#contacts p{color:#B9AFA3 !important}
+.footer__col a,#contacts .footer__col a{color:#F6F2EC !important}
+.footer__col span{color:#9C9388 !important}
+.footer__bottom{border-top:1px solid rgba(246,242,236,.14);color:#8C8378}
+</style>
 </head>
 <body>
 
@@ -413,7 +432,7 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500}
 </section>
 
 <!-- ============ 3. УСЛУГИ ============ -->
-<section class="sec" id="services" style="padding-top:0">
+<section class="sec" id="services">
   <div class="wrap">
     <div class="label" data-reveal>Что делаем</div>
     <h2 data-reveal style="margin-top:20px;--d:.08s">Разные задачи. Один уровень качества</h2>
@@ -448,29 +467,29 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500}
     <div class="projects">
       <article class="project" data-reveal data-photos="img/p1-01.jpg,img/p1-02.jpg,img/p1-03.jpg">
         <figure>
+          <span class="project__count">3 фото</span>
           <img src="img/p1-01.jpg" alt="Жилой проект, 2026">
-          <span class="project__zoom">+</span>
         </figure>
         <div class="project__cap"><h3>Жилой проект, 2026</h3><span class="project__meta">реставрация</span></div>
       </article>
       <article class="project" data-reveal data-photos="img/p2-01.jpg,img/p2-02.jpg,img/p2-03.jpg,img/p2-04.jpg,img/p2-05.jpg,img/p2-06.jpg">
         <figure>
+          <span class="project__count">6 фото</span>
           <img src="img/p2-01.jpg" alt="Коммерческий офис, 2026">
-          <span class="project__zoom">+</span>
         </figure>
         <div class="project__cap"><h3>Коммерческий офис, 2026</h3><span class="project__meta">92,4 м² · 6 рабочих мест</span></div>
       </article>
       <article class="project" data-reveal data-photos="img/p3-01.jpg,img/p3-02.jpg,img/p3-03.jpg,img/p3-04.jpg,img/p3-05.jpg,img/p3-06.jpg,img/p3-07.jpg,img/p3-08.jpg,img/p3-09.jpg">
         <figure>
+          <span class="project__count">9 фото</span>
           <img src="img/p3-01.jpg" alt="Офис «Кладовая», 2026">
-          <span class="project__zoom">+</span>
         </figure>
         <div class="project__cap"><h3>Офис «Кладовая», 2026</h3><span class="project__meta">Казань, 2026</span></div>
       </article>
       <article class="project" data-reveal data-photos="img/p4-01.jpg,img/p4-02.jpg,img/p4-03.jpg,img/p4-04.jpg,img/p4-05.jpg,img/p4-06.jpg,img/p4-07.jpg,img/p4-08.jpg,img/p4-09.jpg">
         <figure>
+          <span class="project__count">9 фото</span>
           <img src="img/p4-01.jpg" alt="Дизайн-проект офиса">
-          <span class="project__zoom">+</span>
         </figure>
         <div class="project__cap"><h3>Дизайн-проект офиса</h3><span class="project__meta">Казань, 2026</span></div>
       </article>
@@ -503,7 +522,7 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500}
 
 
 
-<section class="sec" id="process" style="padding-top:0">
+<section class="sec" id="process">
   <div class="wrap">
     <div class="label" data-reveal>Как работаем</div>
     <h2 data-reveal style="margin-top:20px;--d:.08s">Пять этапов, каждый можно проверить</h2>
