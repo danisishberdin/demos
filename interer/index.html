@@ -300,28 +300,42 @@
 <style>.project__zoom,
 .project{cursor:pointer}</style>
 
+
 <style>
-/* крупный каллиграфический набор */
+/* типографика */
 body{font-family:"Cormorant Garamond",Georgia,serif;font-size:20px;line-height:1.62;font-weight:400}
 p,li{font-size:20px}
 .lead{font-size:23px;line-height:1.5}
-h1,h2,h3,blockquote{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500}
-.label,.btn,.nav a,.header__phone,.project__meta,.badge,.project__count,
-.footer__col a,.footer__col span,.stat__lab,.office blockquote{margin:30px 0;padding-left:24px;border-left:2px solid #B08968;font-size:23px;line-height:1.45;color:#F6F2EC;font-style:italic}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500}
+.label,.btn,.nav a,.header__phone,.project__meta,.badge,.footer__col a,
+.footer__col span,.stat__lab{font-family:"Onest",sans-serif}
 
-/* фото на фоне блоков */
-#office{position:relative;background-image:linear-gradient(rgba(12,9,7,.74),rgba(12,9,7,.74)),url("img/p2-01.jpg");
-  background-size:cover;background-position:center;color:#F6F2EC;padding-top:90px;padding-bottom:90px}
-#office h2,#office p,#office blockquote{color:#F6F2EC}
+/* блок «О проекте» на фото */
+#office{position:relative;padding:100px 0;color:#F6F2EC;
+ background-image:linear-gradient(rgba(12,9,7,.74),rgba(12,9,7,.74)),url("img/p2-01.jpg");
+ background-size:cover;background-position:center}
+#office h2{color:#F6F2EC}
 #office .label{color:#C9B9A6}
+.office{max-width:780px;margin-top:30px}
+.office p{font-family:"Cormorant Garamond",Georgia,serif;font-size:21px;line-height:1.62;
+ color:#F3EDE4;margin:0 0 20px}
+.office blockquote{margin:30px 0;padding-left:24px;border-left:2px solid #B08968;
+ font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:23px;
+ line-height:1.45;color:#F6F2EC}
 
-#contacts{background:#1A1613}
-#contacts .logo,#contacts p,#contacts a,#contacts span{color:#F6F2EC !important}
-#contacts .logo em{color:#B08968 !important}
-
-.cta{position:relative;background-image:linear-gradient(rgba(12,9,7,.78),rgba(12,9,7,.78)),url("img/p4-01.jpg");
-  background-size:cover;background-position:center;color:#F6F2EC}
+/* призыв на фото */
+.cta{position:relative;color:#F6F2EC;
+ background-image:linear-gradient(rgba(12,9,7,.78),rgba(12,9,7,.78)),url("img/p4-01.jpg");
+ background-size:cover;background-position:center}
 .cta h2,.cta p,.cta .label{color:#F6F2EC}
+
+/* подвал — нейтральный */
+#contacts{background:#1A1613}
+
+/* проекты: аккуратный ховер, без счётчиков */
+.project{overflow:hidden}
+.project__zoom{pointer-events:none}
+.project:hover img{transform:scale(1.03)}
 </style>
 </head>
 <body>
@@ -487,11 +501,7 @@ h1,h2,h3,blockquote{font-family:"Cormorant Garamond",Georgia,serif;font-weight:5
   </div>
 </section>
 
-<style>
-.office{max-width:780px;margin-top:30px}
-.office p{font-size:21px;line-height:1.62;color:#F3EDE4;margin:0 0 20px}
-.office blockquote{margin:30px 0;padding-left:24px;border-left:2px solid #B08968;font-size:23px;line-height:1.45;color:#F6F2EC;font-style:italic}
-</style>
+
 
 <section class="sec" id="process" style="padding-top:0">
   <div class="wrap">
