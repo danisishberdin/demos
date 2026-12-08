@@ -1179,7 +1179,7 @@ body{background:#F2F5F6;background-image:none}
         <div class="field">
           <button class="btn btn--copper btn--full" type="submit">Отправить</button>
         </div>
-        <p style="font-size:12px;color:var(--muted)">Нажимая, вы соглашаетесь на обработку персональных данных.</p>
+        <p style="font-size:12px;color:var(--muted)">После отправки откроется WhatsApp — нажмите там «Отправить». Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
       </form>
     </div>
     <div class="modal__ok" id="modalOk">
@@ -1285,6 +1285,10 @@ body{background:#F2F5F6;background-image:none}
   modal.addEventListener("click", function(e){ if (e.target === modal) closeModal(); });
   form.addEventListener("submit", function(e){
     e.preventDefault();
+    var name = (document.getElementById("name").value || "").trim();
+    var phone = (document.getElementById("phone").value || "").trim();
+    var text = "Заявка с сайта Интерьер. Имя: " + name + ", телефон: " + phone;
+    window.open("https://wa.me/79033050054?text=" + encodeURIComponent(text), "_blank");
     form.style.display = "none";
     ok.classList.add("is-on");
   });
