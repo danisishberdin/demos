@@ -746,16 +746,10 @@
   });
 
   /* лайтбокс вынесен в конец страницы */
-  lb.addEventListener("click", function(e){ if (e.target === lb) closeLb(); });
 
   /* ---------- Esc ---------- */
-  document.querySelectorAll(".project[data-photos]").forEach(function(card){
-    card.addEventListener("click",function(){
-      window.lbOpen(card.getAttribute("data-photos").split(","));
-    });
-  });
   document.addEventListener("keydown", function(e){
-    if (e.key === "Escape"){ closeModal(); closeLb(); }
+    if (e.key === "Escape"){ closeModal(); }
   });
 })();
 </script>
@@ -782,6 +776,11 @@
     if(dx<0){pos=(pos+1)%list.length;}else{pos=(pos-1+list.length)%list.length;}
     show();
   },{passive:true});
+  document.querySelectorAll(".project[data-photos]").forEach(function(card){
+    card.addEventListener("click",function(){
+      window.lbOpen(card.getAttribute("data-photos").split(","));
+    });
+  });
   document.addEventListener("keydown",function(e){
     if(!lb.classList.contains("is-open"))return;
     if(e.key==="Escape")close();
