@@ -1166,7 +1166,7 @@ body{background:#F2F5F6;background-image:none}
     <button class="modal__close" data-close aria-label="Закрыть">×</button>
     <div class="modal__form">
       <h3 id="modalTitle">Рассчитаем стоимость</h3>
-      <p>Оставьте телефон — перезвоним в рабочее время, зададим три вопроса и договоримся о замере.</p><p style="font-size:12px;color:var(--muted);margin-top:10px">После отправки откроется WhatsApp — нажмите там «Отправить».</p>
+      <p>Оставьте телефон — перезвоним в рабочее время, зададим три вопроса и договоримся о замере.</p><p style="font-size:12px;color:var(--muted);margin-top:10px">После отправки откроется Telegram — вставьте скопированный текст в чат и отправьте.</p>
       <form id="leadForm">
         <div class="field">
           <label for="name">Имя</label>
@@ -1179,13 +1179,12 @@ body{background:#F2F5F6;background-image:none}
         <div class="field">
           <button class="btn btn--copper btn--full" type="submit">Отправить</button>
         </div>
-        <p style="font-size:12px;color:var(--muted)">После отправки откроется WhatsApp — нажмите там «Отправить». Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
+        <p style="font-size:12px;color:var(--muted)">После отправки откроется Telegram — вставьте скопированный текст в чат и отправьте. Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
       </form>
     </div>
     <div class="modal__ok" id="modalOk">
         <h3>Почти готово</h3>
-        <p>Мы открыли WhatsApp — нажмите там «Отправить», и заявка придёт менеджеру.
-        Если чат не открылся — позвоните: <a href="tel:+79033050054" style="color:inherit;text-decoration:underline">+7 (903) 305-00-54</a>.</p>
+        <p>Мы открыли Telegram и скопировали текст заявки. Вставьте его в чат (долгое нажатие → «Вставить») и отправьте.</p><p style="margin-top:12px;font-size:13px">Если Telegram не открылся — <a href="https://wa.me/79033050054" target="_blank" style="color:inherit;text-decoration:underline">напишите в WhatsApp</a> или позвоните: <a href="tel:+79033050054" style="color:inherit;text-decoration:underline">+7 (903) 305-00-54</a>.</p>
         <div style="margin-top:24px"><button class="btn btn--dark btn--full" data-close>Закрыть</button></div>
       </div>
   </div>
@@ -1288,7 +1287,15 @@ body{background:#F2F5F6;background-image:none}
     var name = (document.getElementById("name").value || "").trim();
     var phone = (document.getElementById("phone").value || "").trim();
     var text = "Заявка с сайта Интерьер. Имя: " + name + ", телефон: " + phone;
-    window.open("https://wa.me/79033050054?text=" + encodeURIComponent(text), "_blank");
+
+    // текст кладём в буфер, чтобы вставить в чат одним нажатием
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text);
+      }
+    } catch(err) {}
+
+    window.open("https://t.me/+79033050054", "_blank");
     form.style.display = "none";
     ok.classList.add("is-on");
   });
