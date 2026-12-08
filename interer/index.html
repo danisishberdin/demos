@@ -278,7 +278,7 @@
   }
 </style>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#1F3A2E">
+<meta name="theme-color" content="#111417">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Интерьер">
@@ -808,6 +808,27 @@ blockquote{font-family:"Lora",Georgia,serif;font-style:italic;font-size:21px;lin
  .quote__note{font-size:18px}
  .office blockquote{font-size:19px}
 }
+</style>
+<style>
+:root{
+  --paper:#F3F5F6;
+  --ink:#111417;
+  --deep:#12171B;
+  --copper:#7C8B96;
+  --sand:#C9D2D7;
+  --muted:#5F6A72;
+  --line:rgba(17,20,23,.14);
+  --line-d:rgba(255,255,255,.20);
+}
+body{background:var(--paper);color:var(--ink)}
+#office{background-image:linear-gradient(rgba(14,18,21,.76),rgba(14,18,21,.76)),url("img/p3-01.jpg")}
+.cta{background-image:linear-gradient(rgba(14,18,21,.80),rgba(14,18,21,.80)),url("img/p1-01.jpg")}
+#contacts{background:#10141A}
+.footer p,#contacts p{color:#AEB8BE !important}
+.footer__addr span{color:#B6C0C6 !important}
+.footer .logo em,#contacts .logo em{color:#8FA0AC !important}
+.quote{background:var(--deep)}
+.project__count{background:rgba(14,18,21,.74)}
 </style>
 </head>
 <body>
