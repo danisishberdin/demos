@@ -291,7 +291,8 @@
 .lb-bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;padding-bottom:calc(12px + env(safe-area-inset-bottom));background:rgba(16,13,10,.92)}
 .lb-btn{background:none;border:0;color:#F6F2EC;font-size:30px;line-height:1;min-width:56px;min-height:52px;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .lb-btn:active{opacity:.6}
-.lb-close{font-size:34px}
+.lb-close{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:150;width:44px;height:44px;border:0;border-radius:50%;background:rgba(16,13,10,.72);color:#F6F2EC;font-size:26px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.lb-close:active{opacity:.6}
 .lb-count{color:#F6F2EC;font-size:13px;letter-spacing:.1em;flex:1;text-align:center}
 .project__zoom,.project__count{pointer-events:none}
 .project{cursor:pointer}
@@ -638,8 +639,8 @@
     <button class="lb-btn" data-lb-prev aria-label="Назад">‹</button>
     <span class="lb-count" data-lb-count></span>
     <button class="lb-btn" data-lb-next aria-label="Вперёд">›</button>
-    <button class="lb-btn lb-close" data-lb-close aria-label="Закрыть">×</button>
   </div>
+  <button class="lb-close" data-lb-close aria-label="Закрыть">×</button>
 </div>
 
 <script>
