@@ -1081,6 +1081,49 @@ html{scroll-behavior:smooth}
 #calc3d > .wrap{position:relative;z-index:2}
 @media(prefers-reduced-motion:reduce){.calc-bg span{animation:none}.calc-bg span:first-child{opacity:.3}}
 </style>
+<style>
+/* FAQ — собственная реализация */
+.faq2{display:grid;gap:8px;max-width:920px}
+.fq{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;
+  transition:box-shadow .2s ease,border-color .2s ease}
+.fq.is-open{box-shadow:0 8px 24px rgba(8,24,43,.10);border-color:#C3D4E4}
+.fq__q{width:100%;display:flex;align-items:center;gap:14px;padding:16px 18px;background:none;border:0;
+  text-align:left;font-family:"Inter",sans-serif;font-size:15.5px;font-weight:600;color:var(--navy);
+  cursor:pointer;line-height:1.35}
+.fq__q span{flex:1}
+.fq__q svg{flex:0 0 18px;width:18px;height:18px;stroke:var(--accent,#1E5A8A);
+  transition:transform .25s ease}
+.fq.is-open .fq__q svg{transform:rotate(180deg)}
+.fq__a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.fq.is-open .fq__a{grid-template-rows:1fr}
+.fq__a > p{margin:0;overflow:hidden;padding:0 18px;color:var(--muted);font-size:14.5px;line-height:1.6}
+.fq.is-open .fq__a > p{padding:0 18px 18px}
+</style>
+<style>
+/* этапы работы: тёмный блок со слайдшоу */
+.process-dark{position:relative;overflow:hidden;background:#08182B;color:#fff}
+.process-dark .proc-bg{position:absolute;inset:-3%;z-index:0;pointer-events:none}
+.process-dark .proc-bg span{position:absolute;inset:0;background-size:cover;background-position:center;
+  opacity:0;animation:kbFade5 25s ease-in-out infinite;will-change:opacity,transform}
+.process-dark .proc-bg span:nth-child(1){animation-delay:0s}
+.process-dark .proc-bg span:nth-child(2){animation-delay:5s}
+.process-dark .proc-bg span:nth-child(3){animation-delay:10s}
+.process-dark .proc-bg span:nth-child(4){animation-delay:15s}
+.process-dark .proc-bg span:nth-child(5){animation-delay:20s}
+.process-dark .proc-veil{position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(8,24,43,.94),rgba(11,34,57,.90))}
+.process-dark > .wrap{position:relative;z-index:2}
+.process-dark h2{color:#fff}
+.process-dark .label{color:#8FB8D6}
+.process-dark .sub{color:#D3E1EE}
+.process-dark .step{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);
+  box-shadow:none;backdrop-filter:blur(4px)}
+.process-dark .step h3{color:#fff}
+.process-dark .step p{color:#D3E1EE}
+.process-dark .step__num{color:var(--gold, #F5B301)}
+@media(prefers-reduced-motion:reduce){.process-dark .proc-bg span{animation:none}
+  .process-dark .proc-bg span:first-child{opacity:.4}}
+</style>
 </head>
 
 <body>
@@ -1513,7 +1556,7 @@ html{scroll-behavior:smooth}
 
         </div>
 
-        <button class="btn btn--dark" data-modal-open>Задать вопрос по нестандартной форме</button>
+        <a class="btn btn--accent" href="#contacts" id="askQuestion">Задать вопрос по нестандартной форме</a>
 
       </div>
 
@@ -1689,91 +1732,62 @@ html{scroll-behavior:smooth}
 
 
 
-<section class="section section--grey" id="faq">
 
+<section class="section faq-sec" id="faq">
   <div class="wrap">
-
     <span class="label">Вопросы</span>
+    <h2>Часто задаваемые вопросы</h2>
+    <p class="sub">Ответы по срокам, размерам, нагрузкам, документам и гарантии.</p>
 
-    <h2 data-reveal>Часто задаваемые вопросы</h2>
-
-    <div class="faq">
-
-      <div class="acc">
-
-        <button class="acc__head" aria-expanded="false">Каковы реальные сроки поставки оборудования?
-
+    <div class="faq2" style="margin-top:22px">
+      <div class="fq">
+        <button class="fq__q" type="button" aria-expanded="false">
+          <span>Каковы реальные сроки поставки оборудования?</span>
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
-
         </button>
-
-        <div class="acc__body"><p>Стандартное оборудование — от 5 до 15 рабочих дней. Камеры под проект
-
-        с изготовлением панелей — 3–5 недель. Срок фиксируем в договоре.</p></div>
-
+        <div class="fq__a"><p>Стандартное оборудование — 5–15 рабочих дней. Камеры под проект с изготовлением
+        панелей — 3–5 недель. Срок фиксируем в договоре.</p></div>
       </div>
 
-      <div class="acc">
-
-        <button class="acc__head" aria-expanded="false">Как заказать оборудование под нестандартные размеры?
-
+      <div class="fq">
+        <button class="fq__q" type="button" aria-expanded="false">
+          <span>Как заказать оборудование под нестандартные размеры помещения?</span>
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
-
         </button>
-
-        <div class="acc__body"><p>Делаем замер, строим 3D-схему и собираем камеру по фактическим габаритам.
-
+        <div class="fq__a"><p>Делаем замер, строим 3D-схему и собираем камеру по фактическим габаритам.
         Панели режутся под размер, подгонка по месту минимальная.</p></div>
-
       </div>
 
-      <div class="acc">
-
-        <button class="acc__head" aria-expanded="false">Какая нагрузка допускается на паллетные стеллажи?
-
+      <div class="fq">
+        <button class="fq__q" type="button" aria-expanded="false">
+          <span>Какая нагрузка допускается на паллетные стеллажи?</span>
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
-
         </button>
-
-        <div class="acc__body"><p>Стандарт — до 1000 кг на паллетоместо, усиленные системы — до 1500 кг.
-
-        Нагрузку считаем по товару и типу погрузчика, указываем в паспорте.</p></div>
-
+        <div class="fq__a"><p>Стандарт — до 1000 кг на паллетоместо, усиленные системы — до 1500 кг.
+        Нагрузку считаем по вашему товару и типу погрузчика, указываем в паспорте.</p></div>
       </div>
 
-      <div class="acc">
-
-        <button class="acc__head" aria-expanded="false">Работаете ли вы с юрлицами с НДС 20%?
-
+      <div class="fq">
+        <button class="fq__q" type="button" aria-expanded="false">
+          <span>Работаете ли вы с юрлицами с НДС 20%?</span>
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
-
         </button>
-
-        <div class="acc__body"><p>Да. ООО «ПХСК», ИНН 1655514810. Договор, счёт, УПД и акты с НДС 20%,
-
+        <div class="fq__a"><p>Да. ООО «ПХСК», ИНН 1655514810. Договор, счёт, УПД и акты с НДС 20%,
         подходим для тендеров и закупок.</p></div>
-
       </div>
 
-      <div class="acc">
-
-        <button class="acc__head" aria-expanded="false">Предоставляется ли гарантия на оборудование?
-
+      <div class="fq">
+        <button class="fq__q" type="button" aria-expanded="false">
+          <span>Предоставляется ли гарантия на поставленное оборудование?</span>
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
-
         </button>
-
-        <div class="acc__body"><p>Гарантия завода — 3 года на оборудование и монтаж. Сервис 24/7 по договору,
-
+        <div class="fq__a"><p>Гарантия завода — 3 года на оборудование и монтаж. Сервис 24/7 по договору,
         склад запчастей в Казани.</p></div>
-
       </div>
-
     </div>
-
   </div>
-
 </section>
+
 
 
 
@@ -1845,6 +1859,20 @@ html{scroll-behavior:smooth}
 
         <form id="contactForm">
 
+          <div class="field">
+            <label for="problemType">Ваша задача</label>
+            <select id="problemType" style="width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:8px;font-size:15px;background:#fff">
+              <option value="">Выберите, что нужно</option>
+              <option>Нестандартные размеры камеры</option>
+              <option>Большая высота или многоуровневый склад</option>
+              <option>Особый температурный режим</option>
+              <option>Шоковая заморозка</option>
+              <option>Ворота и дверные системы</option>
+              <option>Стеллажи и складская система</option>
+              <option>Фармацевтика и чистые помещения</option>
+              <option>Другое — опишу в комментарии</option>
+            </select>
+          </div>
           <div class="field"><label for="cname">Имя</label>
 
             <input id="cname" name="name" type="text" placeholder="Ваше имя" required></div>
@@ -2668,6 +2696,29 @@ html{scroll-behavior:smooth}
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches){
     document.querySelectorAll("[data-reveal]").forEach(function(el){ el.classList.add("is-in"); });
   }
+})();
+</script>
+
+<script>
+(function(){
+  var items = document.querySelectorAll(".fq");
+  items.forEach(function(item){
+    var btn = item.querySelector(".fq__q");
+    if (!btn) return;
+    btn.addEventListener("click", function(e){
+      e.preventDefault();
+      var wasOpen = item.classList.contains("is-open");
+      items.forEach(function(other){
+        other.classList.remove("is-open");
+        var b = other.querySelector(".fq__q");
+        if (b) b.setAttribute("aria-expanded", "false");
+      });
+      if (!wasOpen){
+        item.classList.add("is-open");
+        btn.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
 })();
 </script>
 </body>
