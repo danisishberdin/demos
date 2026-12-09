@@ -254,6 +254,67 @@ h2{
 .mobile-nav a{display:block;padding:12px 0;color:#D6E1EC;text-decoration:none;
   border-bottom:1px solid rgba(255,255,255,.10);font-size:15px}
 </style>
+<style>
+/* ===== добавленные блоки ===== */
+.sol-grid{display:grid;gap:14px;margin-top:28px}
+.sol{position:relative;border-radius:4px;overflow:hidden;min-height:230px;display:flex;
+  align-items:flex-end;color:#fff;text-decoration:none}
+.sol img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.sol:hover img{transform:scale(1.04)}
+.sol::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(10,22,40,.12) 0%,rgba(10,22,40,.88) 100%)}
+.sol__body{position:relative;z-index:2;padding:22px}
+.sol__body h3{margin:0;font-family:"Inter",sans-serif;font-size:20px;font-weight:700}
+.sol__body p{margin:8px 0 0;font-size:14px;color:#D5E0EC;line-height:1.5}
+.sol__body span{display:inline-block;margin-top:14px;font-weight:600;font-size:14px;
+  border-bottom:1px solid rgba(255,255,255,.45)}
+
+.faq{margin-top:26px;max-width:900px}
+.acc{border:1px solid var(--line);background:#fff;margin-bottom:8px;overflow:hidden;
+  transition:box-shadow .2s ease,border-color .2s ease}
+.acc.is-open{box-shadow:var(--shadow);border-color:#D3DBE3}
+.acc__head{width:100%;display:flex;align-items:center;gap:14px;padding:18px 20px;background:none;
+  border:0;text-align:left;font-family:"Inter",sans-serif;font-size:15.5px;font-weight:600;
+  color:var(--text);cursor:pointer}
+.acc__head svg{flex:0 0 18px;width:18px;height:18px;margin-left:auto;stroke:var(--accent);
+  transition:transform .25s ease}
+.acc.is-open .acc__head svg{transform:rotate(180deg)}
+.acc__body{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.acc.is-open .acc__body{max-height:340px}
+.acc__body p{margin:0;padding:0 20px 18px;color:var(--muted);font-size:14.5px;line-height:1.6}
+
+.contact-grid{display:grid;gap:16px;margin-top:26px}
+.contact-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.contact-list li{display:flex;gap:14px;align-items:flex-start;background:#fff;
+  border:1px solid var(--line);padding:16px 18px}
+.contact-list svg{flex:0 0 20px;width:20px;height:20px;stroke:var(--accent);margin-top:3px}
+.contact-list b{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);font-weight:600}
+.contact-list span{display:block;font-size:15.5px;color:var(--text);font-weight:600;margin-top:3px}
+.contact-list small{display:block;font-size:12.5px;color:var(--muted);font-weight:400}
+.contact-list a{text-decoration:none}
+
+.form-box{background:#fff;border:1px solid var(--line);padding:22px;box-shadow:var(--shadow)}
+.form-box h3{margin:0 0 4px;font-family:"Inter",sans-serif;font-size:20px;font-weight:700}
+.form-box .lead{color:var(--muted);font-size:14px;margin:0 0 18px}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:6px;font-weight:600}
+.field input,.field textarea{width:100%;padding:14px 16px;border:1px solid var(--line);
+  font-family:"Inter",sans-serif;font-size:15.5px;color:var(--text);background:#fff;border-radius:2px;
+  transition:border-color .2s ease,box-shadow .2s ease}
+.field input:focus,.field textarea:focus{outline:0;border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(255,107,26,.14)}
+.field textarea{min-height:92px;resize:vertical}
+.form-box .btn{width:100%}
+.form-note{font-size:12px;color:var(--muted);margin:10px 0 0;text-align:center}
+.btn--wide{display:inline-flex;align-items:center;justify-content:center;gap:10px}
+
+@media(min-width:1024px){
+  .sol-grid{grid-template-columns:1fr 1fr;gap:20px}
+  .contact-grid{grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+}
+</style>
 </head>
 <body>
 
@@ -545,6 +606,32 @@ h2{
 </section>
 
 <!-- ================= ДИЛЕР ================= -->
+
+<section class="section" id="solutions">
+  <div class="wrap">
+    <span class="label">Решения для бизнеса</span>
+    <h2>Фарма и агро — отдельные требования</h2>
+    <div class="sol-grid">
+      <a class="sol" href="#contacts">
+        <img src="img/cat-2.jpg" alt="Фармацевтический склад">
+        <div class="sol__body">
+          <h3>Фармацевтические склады</h3>
+          <p>Камеры +2…+8 °C, резервирование холода, журнал температуры для лицензирования.</p>
+          <span>Обсудить проект →</span>
+        </div>
+      </a>
+      <a class="sol" href="#contacts">
+        <img src="img/cat-3.jpg" alt="Агропромышленный комплекс">
+        <div class="sol__body">
+          <h3>Агропромышленные комплексы</h3>
+          <p>Хранение овощей, фруктов и мяса: режимы, влажность, вентиляция под продукт.</p>
+          <span>Обсудить проект →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
 <section class="section dealer" id="cert">
   <div class="wrap dealer__grid">
     <div>
@@ -580,31 +667,95 @@ h2{
   </div>
 </section>
 
-<section class="section section--grey" id="contacts">
+
+<section class="section section--grey" id="faq">
+  <div class="wrap">
+    <span class="label">Вопросы</span>
+    <h2>Часто задаваемые вопросы</h2>
+    <div class="faq">
+      <div class="acc">
+        <button class="acc__head" aria-expanded="false">Каковы реальные сроки поставки оборудования?
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="acc__body"><p>Стандартное оборудование — от 5 до 15 рабочих дней. Камеры под проект
+        с изготовлением панелей — 3–5 недель. Срок фиксируем в договоре.</p></div>
+      </div>
+      <div class="acc">
+        <button class="acc__head" aria-expanded="false">Как заказать оборудование под нестандартные размеры?
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="acc__body"><p>Делаем замер, строим 3D-схему и собираем камеру по фактическим габаритам.
+        Панели режутся под размер, подгонка по месту минимальная.</p></div>
+      </div>
+      <div class="acc">
+        <button class="acc__head" aria-expanded="false">Какая нагрузка допускается на паллетные стеллажи?
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="acc__body"><p>Стандарт — до 1000 кг на паллетоместо, усиленные системы — до 1500 кг.
+        Нагрузку считаем по товару и типу погрузчика, указываем в паспорте.</p></div>
+      </div>
+      <div class="acc">
+        <button class="acc__head" aria-expanded="false">Работаете ли вы с юрлицами с НДС 20%?
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="acc__body"><p>Да. ООО «ПХСК», ИНН 1655514810. Договор, счёт, УПД и акты с НДС 20%,
+        подходим для тендеров и закупок.</p></div>
+      </div>
+      <div class="acc">
+        <button class="acc__head" aria-expanded="false">Предоставляется ли гарантия на оборудование?
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="acc__body"><p>Гарантия завода — 3 года на оборудование и монтаж. Сервис 24/7 по договору,
+        склад запчастей в Казани.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contacts">
   <div class="wrap">
     <span class="label">Контакты</span>
-    <h2>Свяжитесь с инженером</h2>
-    <div class="cats" style="grid-template-columns:repeat(3,1fr)">
-      <div class="cat" style="padding:22px">
-        <div class="cat__body" style="padding:0">
-          <h3>Телефон</h3>
-          <p style="margin:0;color:var(--muted)">+7 (843) 200-00-00</p>
-          <p style="margin:0;color:var(--muted);font-size:13px">Пн–Пт 08:00–19:00, Сб 09:00–15:00</p>
-        </div>
-      </div>
-      <div class="cat" style="padding:22px">
-        <div class="cat__body" style="padding:0">
-          <h3>Почта</h3>
-          <p style="margin:0;color:var(--muted)">zakaz@phsk-holod.ru</p>
-          <p style="margin:0;color:var(--muted);font-size:13px">Ответим в рабочее время</p>
-        </div>
-      </div>
-      <div class="cat" style="padding:22px">
-        <div class="cat__body" style="padding:0">
-          <h3>Офис</h3>
-          <p style="margin:0;color:var(--muted)">Казань, ул. Вишневского, 22</p>
-          <p style="margin:0;color:var(--muted);font-size:13px">Приём по записи</p>
-        </div>
+    <h2>Обсудим вашу задачу</h2>
+    <p class="sub" style="margin-top:12px">Позвоните или оставьте заявку — инженер перезвонит
+    в рабочее время и посчитает смету.</p>
+    <div class="contact-grid">
+      <ul class="contact-list">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h3l2 5-2 1a12 12 0 0 0 5 5l1-2 5 2v3a2 2 0 0 1-2 2A17 17 0 0 1 5 5a2 2 0 0 1 2-2z"/></svg>
+          <div><b>Отдел продаж</b><span><a href="tel:+79033050041">+7 (903) 305-00-41</a></span></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>
+          <div><b>Инженерный отдел</b><span><a href="tel:+79033050031">+7 (903) 305-00-31</a></span></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>
+          <div><b>Email</b><span><a href="mailto:info@phsk-holod.ru">info@phsk-holod.ru</a></span></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <div><b>График</b><span>Пн–Пт 08:00–19:00</span><small>сервис 24/7</small></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l6-4v4l6-4v4l6-4v16z"/></svg>
+          <div><b>Юрлицо</b><span>ООО «ПХСК»</span><small>ИНН 1655514810</small></div>
+        </li>
+      </ul>
+
+      <div class="form-box">
+        <h3>Оставить заявку</h3>
+        <p class="lead">Ответим в течение 15 минут в рабочее время</p>
+        <form id="contactForm">
+          <div class="field"><label for="cname">Имя</label>
+            <input id="cname" name="name" type="text" placeholder="Ваше имя" required></div>
+          <div class="field"><label for="cphone">Телефон</label>
+            <input id="cphone" name="phone" type="tel" inputmode="tel" value="+7 "
+                   placeholder="+7 (___) ___-__-__" required></div>
+          <div class="field"><label for="comment">Комментарий</label>
+            <textarea id="comment" name="comment" placeholder="Что нужно и в какие сроки"></textarea></div>
+          <button class="btn btn--accent btn--wide" type="submit">Отправить заявку</button>
+          <p class="form-note">Нажимая кнопку, вы соглашаетесь с политикой конфиденциальности</p>
+        </form>
       </div>
     </div>
   </div>
@@ -818,6 +969,56 @@ h2{
       e.preventDefault();
       document.getElementById("modalForm").style.display = "none";
       document.getElementById("modalOk").classList.add("is-on");
+    });
+  }
+})();
+</script>
+<script>
+(function(){
+  document.querySelectorAll(".acc__head").forEach(function(head){
+    head.addEventListener("click", function(){
+      var acc = head.parentElement, open = acc.classList.contains("is-open");
+      document.querySelectorAll(".acc").forEach(function(a){
+        a.classList.remove("is-open");
+        a.querySelector(".acc__head").setAttribute("aria-expanded","false");
+      });
+      if (!open){ acc.classList.add("is-open"); head.setAttribute("aria-expanded","true"); }
+    });
+  });
+
+  var phone = document.getElementById("cphone");
+  if (phone){
+    function d(v){ return (v||"").replace(/\D/g,""); }
+    function build(x){
+      if (x.charAt(0)==="8") x="7"+x.slice(1);
+      if (!x) return "+7 ";
+      if (x.charAt(0)!=="7") x="7"+x;
+      x=x.slice(0,11);
+      var o="+7";
+      if (x.length>1) o+=" ("+x.slice(1,4);
+      if (x.length>=4) o+=") "+x.slice(4,7);
+      if (x.length>=7) o+="-"+x.slice(7,9);
+      if (x.length>=9) o+="-"+x.slice(9,11);
+      return o;
+    }
+    phone.addEventListener("input", function(){
+      var caret=phone.selectionStart||0, left=d(phone.value.slice(0,caret)).length;
+      var next=build(d(phone.value)); phone.value=next;
+      var pos=0,seen=0;
+      while (pos<next.length && seen<left){ if (/\d/.test(next.charAt(pos))) seen++; pos++; }
+      try{ phone.setSelectionRange(pos,pos); }catch(e){}
+    });
+    phone.addEventListener("keydown", function(e){
+      if (e.key==="Backspace" && (phone.selectionStart||0)<=3) e.preventDefault();
+    });
+  }
+
+  var form = document.getElementById("contactForm");
+  if (form){
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      var b = form.querySelector("button[type=submit]");
+      b.textContent = "Заявка отправлена"; b.disabled = true; b.style.opacity = ".7";
     });
   }
 })();
