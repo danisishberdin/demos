@@ -632,78 +632,84 @@ h2{
 
 </style>
 
+
 <style>
-/* =====================================================
-   ДИЗАЙН-СИСТЕМА: синий / бордовый / металлик / графит
-   ===================================================== */
+/* =========================================================
+   ДИЗАЙН-СИСТЕМА v2: синий 70% / металлик 25% / бордовый 5%
+   ========================================================= */
 :root{
-  --navy:#111111; --navy-2:#0D0D0D; --navy-3:#111111;
-  --accent:#821936; --accent-2:#6B1429;
-  --paper:#FFFFFF; --grey:#F4F8FB; --line:#C9CED2;
-  --text:#111111; --muted:#4A4F53;
   --blue-300:#6FBBE3; --blue-400:#4FA4D3; --blue-600:#2E7CAB; --blue-700:#1E5A8A;
   --grad-blue:linear-gradient(135deg,#4FA4D3 0%,#1E5A8A 100%);
-  --silver:#9EA4A9; --silver-100:#EDF0F2;
-  --shadow:0 4px 16px rgba(17,17,17,.06);
-  --shadow-h:0 10px 28px rgba(17,17,17,.10);
+  --burgundy:#821936; --burgundy-hover:#6B1429;
+  --silver:#9EA4A9; --silver-100:#EDF0F2; --silver-200:#C9CED2;
+  --ink:#111111; --ink-70:#4A4F53;
+
+  /* переключаем старые токены на новую систему */
+  --navy:#1E5A8A; --navy-2:#17496F; --navy-3:#1E5A8A;
+  --accent:#4FA4D3; --accent-2:#6FBBE3;
+  --paper:#FFFFFF; --grey:#F4F8FB; --line:#9EA4A9;
+  --text:#111111; --muted:#4A4F53;
+  --shadow:0 4px 16px rgba(30,90,138,.08);
+  --shadow-h:0 12px 30px rgba(30,90,138,.16);
 }
 
-body{font-family:"Inter","Segoe UI",sans-serif;color:#111111}
-h1,h2,h3,h4,h1 span,h1 br{font-family:"Montserrat",sans-serif}
+body{font-family:"Inter","Segoe UI",sans-serif;color:#111111;background:#fff}
+h1,h2,h3,h4{font-family:"Montserrat",sans-serif}
 
-/* шапка */
+/* ---------- логотип ---------- */
 .header{background:#fff;border-bottom:1px solid var(--silver-100)}
-.logo__text b,.logo__text strong{font-family:"Montserrat",sans-serif;color:#111}
-.nav a{color:#4A4F53}
-.nav a:hover{color:var(--blue-700);border-bottom-color:var(--blue-400)}
+.logo{display:flex;align-items:center;gap:0}
+.logo__img{height:40px;width:auto;display:block}
+.logo__fallback{display:none}
+@media(max-width:520px){.logo__img{height:32px}}
 
-/* главный экран — синий градиент поверх фото */
+/* ---------- главный экран ---------- */
 .hero{
-  background:linear-gradient(rgba(30,90,138,.86),rgba(18,57,90,.94)),url("img/hero.jpg") center/cover no-repeat;
+  background:linear-gradient(135deg,rgba(79,164,211,.90) 0%,rgba(30,90,138,.96) 60%,rgba(23,73,111,.98) 100%),
+             url("img/hero.jpg") center/cover no-repeat;
 }
-.hero h1{color:#fff}
-.hero p{color:#D9ECF7}
-.hero .label,.hero .pill{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.24)}
+.hero h1{color:#fff;font-family:"Montserrat",sans-serif}
+.hero p{color:#E3F1F9}
+.hero .label{color:#DCEFF9}
 
-/* мобильное меню */
-.mobile-nav{background:#111}
-.mobile-nav a{color:#D9DEE2}
+/* ---------- кнопки: синий — основной ---------- */
+.btn--accent{background:#4FA4D3;color:#fff;box-shadow:0 6px 18px rgba(79,164,211,.28)}
+.btn--accent:hover{background:#6FBBE3;transform:translateY(-2px);
+  box-shadow:0 12px 26px rgba(79,164,211,.34)}
+.btn--ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.65)}
+.btn--ghost:hover{background:rgba(255,255,255,.12)}
+.btn--dark{background:#1E5A8A;color:#fff}
 
-/* кнопки */
-.btn--accent{background:var(--accent);color:#fff;box-shadow:0 6px 18px rgba(130,25,54,.22)}
-.btn--accent:hover{background:var(--accent-2);transform:translateY(-2px);box-shadow:0 12px 26px rgba(130,25,54,.28)}
-.btn--ghost{border-color:rgba(255,255,255,.6)}
-.btn--dark{background:#111111;color:#fff}
-
-/* бейджи температур и категорий — голубые */
-.badge,span.badge{background:#E7F3FA;color:var(--blue-700);border:1px solid #CFE6F4;
+/* ---------- бейджи: голубые ---------- */
+.badge,span.badge{background:#E7F3FA;color:#1E5A8A;border:1px solid #CFE6F4;
   text-transform:none;letter-spacing:.02em;font-weight:700}
 
-/* карточки и характеристики */
-.card,.item,.acc,.form-box{background:#fff;border:1px solid var(--silver);border-radius:16px;
-  box-shadow:var(--shadow)}
-.card:hover,.item:hover{box-shadow:var(--shadow-h)}
-.specs{color:var(--muted)}
+/* ---------- карточки ---------- */
+.card,.item,.form-box,.acc{background:#fff;border:1px solid var(--silver);border-radius:16px;
+  box-shadow:var(--shadow);transition:box-shadow .25s,transform .25s,border-color .25s}
+.card:hover,.item:hover{border-color:#4FA4D3;box-shadow:var(--shadow-h);transform:translateY(-2px)}
+.specs,.spec{color:#4A4F53}
 .specs b,.spec b{color:#111}
-.label{color:var(--blue-700);letter-spacing:.12em}
-.tab{border-color:var(--silver-200,#C9CED2);color:var(--muted)}
-.tab.is-active{background:var(--blue-700);border-color:var(--blue-700);color:#fff}
+.label{color:#1E5A8A}
+.tab{border-color:var(--silver-200);color:#4A4F53}
+.tab.is-active{background:#1E5A8A;border-color:#1E5A8A;color:#fff}
 
-/* тёмные блоки — графит */
-.why,.dealer,.footer,.dark,.footer--dark{background:#111111 !important}
-.footer{color:#B9BFC4}
-.footer a{color:#E6EAED}
+/* ---------- тёмные блоки — глубокий синий ---------- */
+.why,.dealer,.footer{background:#1E5A8A !important;color:#fff}
+.why p,.dealer p,.footer{color:#D6E8F4}
+.footer a{color:#fff}
+.adv i{border-color:#8FC6E8;color:#BEE3F6}
+.why__item,.adv li{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14)}
 
-/* аккордеон */
-.acc__head svg{stroke:var(--blue-600)}
+/* ---------- поля ---------- */
 .field input:focus,.field textarea:focus,.field select:focus{
-  border-color:var(--blue-400);box-shadow:0 0 0 3px rgba(79,164,211,.18)}
+  border-color:#4FA4D3;box-shadow:0 0 0 3px rgba(79,164,211,.18)}
 
-/* цифры преимуществ */
-.stat b,.stats b{font-family:"Montserrat",sans-serif;color:#111}
-
-/* ссылки */
-a.link,.card__meta a{color:var(--blue-700)}
+/* ---------- БОРДОВЫЙ: 5%, только точка внимания ---------- */
+.chip--hot{background:#FBEDF1;color:#821936;border:1px solid #F0C9D4}
+.dot-hot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#821936;
+  margin-right:7px;vertical-align:1px}
+.mark-hot{color:#821936;font-weight:700}
 </style>
 </head>
 
@@ -747,13 +753,7 @@ a.link,.card__meta a{color:var(--blue-700)}
 
   <div class="wrap header__in">
 
-    <a class="logo" href="#top">
-
-      <span class="logo__mark">ПХ</span>
-
-      <span class="logo__text"><b>ПХСК Холод</b><span>промышленный холод</span></span>
-
-    </a>
+    <a class="logo" href="#top" aria-label="ПРОМХОЛОД склад комплект"><img class="logo__img" src="img/logo.png" alt="ПРОМХОЛОД склад комплект"></a>
 
     <nav class="nav">
 
