@@ -1124,6 +1124,33 @@ html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){.process-dark .proc-bg span{animation:none}
   .process-dark .proc-bg span:first-child{opacity:.4}}
 </style>
+<style>
+/* этапы: контрастные карточки на тёмном фоне */
+.process-dark .step{
+  background:#FFFFFF !important;
+  border:1px solid rgba(255,255,255,.55) !important;
+  border-radius:12px;
+  box-shadow:0 14px 34px rgba(0,0,0,.35) !important;
+  opacity:1 !important;
+}
+.process-dark .step h3{color:#08182B !important;font-weight:800}
+.process-dark .step p{color:#4A5567 !important}
+.process-dark .step__num{
+  color:#08182B !important;
+  background:rgba(8,24,43,.07);
+  width:34px;height:34px;border-radius:50%;
+  display:grid;place-items:center;
+  font-size:13px;letter-spacing:.06em;
+  margin-bottom:10px;
+}
+/* тонкая линия между шагами на десктопе */
+@media(min-width:1024px){
+  .process-dark .steps{position:relative}
+  .process-dark .steps::before{content:"";position:absolute;left:0;right:0;top:34px;height:1px;
+    background:rgba(255,255,255,.18);z-index:0}
+  .process-dark .step{position:relative;z-index:1}
+}
+</style>
 </head>
 
 <body>
