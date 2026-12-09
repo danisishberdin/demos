@@ -1410,6 +1410,33 @@ html{scroll-behavior:smooth}
 .proto__body p{font-size:14px !important}
 @media(min-width:1024px){.proto-grid{grid-template-columns:1fr 1fr !important}}
 </style>
+<script>
+window.openLb = function(src, title){
+  var lb = document.getElementById("lightbox");
+  if (!lb) return;
+  var img = document.getElementById("lbImage");
+  var cap = document.getElementById("lbCaption");
+  if (img) img.src = src;
+  if (cap) cap.textContent = title || "";
+  lb.classList.add("is-open");
+  lb.style.display = "flex";
+  document.body.style.overflow = "hidden";
+};
+window.closeLb = function(){
+  var lb = document.getElementById("lightbox");
+  if (!lb) return;
+  lb.classList.remove("is-open");
+  lb.style.display = "";
+  document.body.style.overflow = "";
+};
+document.addEventListener("keydown", function(e){
+  if (e.key === "Escape" && window.closeLb) window.closeLb();
+});
+</script>
+<style>
+.lb{display:none}
+.lb.is-open{display:flex !important}
+</style>
 </head>
 
 <body>
@@ -2069,7 +2096,7 @@ html{scroll-behavior:smooth}
     </div>
 
     <div class="sk-grid">
-      <article class="sk-card" data-zoom="img/sketch-5.jpg" tabindex="0" role="button">
+      <article class="sk-card" data-zoom="img/sketch-5.jpg" tabindex="0" role="button" onclick="openLb('img/sketch-5.jpg', '')">
         <div class="sk-card__media">
           <img src="img/sketch-5.jpg" alt="Эскизный проект холодильного склада" loading="lazy">
           <span class="sk-card__badge sk-card__badge--navy">Чертёж</span>
@@ -2081,7 +2108,7 @@ html{scroll-behavior:smooth}
         </div>
       </article>
 
-      <article class="sk-card" data-zoom="img/sketch-4.jpg" tabindex="0" role="button">
+      <article class="sk-card" data-zoom="img/sketch-4.jpg" tabindex="0" role="button" onclick="openLb('img/sketch-4.jpg', '')">
         <div class="sk-card__media">
           <img src="img/sketch-4.jpg" alt="Среднетемпературная камера хранения" loading="lazy">
           <span class="sk-card__badge sk-card__badge--gold">Реализация</span>
@@ -2093,7 +2120,7 @@ html{scroll-behavior:smooth}
         </div>
       </article>
 
-      <article class="sk-card" data-zoom="img/sketch-3.jpg" tabindex="0" role="button">
+      <article class="sk-card" data-zoom="img/sketch-3.jpg" tabindex="0" role="button" onclick="openLb('img/sketch-3.jpg', '')">
         <div class="sk-card__media">
           <img src="img/sketch-3.jpg" alt="Схема расстановки оборудования" loading="lazy">
           <span class="sk-card__badge sk-card__badge--blue">3D-модель</span>
@@ -3126,9 +3153,9 @@ html{scroll-behavior:smooth}
 </script>
 
 <div class="lb" id="lightbox" aria-hidden="true">
-  <div class="lb__veil" data-lb-close></div>
+  <div class="lb__veil" data-lb-close onclick="closeLb()"></div>
   <figure class="lb__box">
-    <button class="lb__close" data-lb-close aria-label="Закрыть">×</button>
+    <button class="lb__close" data-lb-close aria-label="Закрыть" onclick="closeLb()">×</button>
     <img id="lbImage" src="" alt="">
     <figcaption id="lbCaption"></figcaption>
   </figure>
