@@ -1441,6 +1441,88 @@ document.addEventListener("keydown", function(e){
 .zoomable{cursor:zoom-in;transition:transform .3s ease}
 .zoomable:hover{filter:brightness(1.03)}
 </style>
+<style>
+/* ===== размерные линии в стиле CAD ===== */
+.room{--off-x:18px;--off-z:18px}
+
+.dim3d{position:absolute;transform-origin:center center;pointer-events:none}
+
+/* общая геометрия линий */
+.dim3d__line{position:absolute;background:none;border:0;display:block}
+.dim3d__line::before,.dim3d__line::after{content:"";position:absolute;background:#4FA4D3}
+
+/* ---- длина: горизонтальная линия спереди, отступ по Z ---- */
+.dim3d--len{
+  width:var(--bw);height:0;
+  left:calc(var(--bw) / -2);
+  top:calc(var(--bh) / 2);
+  transform:translate3d(0,0,calc(var(--bd) / 2 + var(--off-z)));
+}
+.dim3d--len .dim3d__line{
+  left:0;right:0;top:0;height:1px;background:#4FA4D3;
+}
+/* засечки на концах */
+.dim3d--len .dim3d__line::before{left:0;top:-4px;width:1px;height:9px}
+.dim3d--len .dim3d__line::after{right:0;top:-4px;width:1px;height:9px}
+/* выноски от объекта к линии с зазором 3px */
+.dim3d--len .dim3d__ext{position:absolute;width:1px;height:calc(var(--off-z) - 3px);
+  background:rgba(79,164,211,.45);top:-3px}
+.dim3d--len .dim3d__ext--a{left:0}
+.dim3d--len .dim3d__ext--b{right:0}
+/* подпись строго по центру линии */
+.dim3d--len .dim3d__label{
+  position:absolute;left:50%;top:0;
+  transform:translate(-50%,-50%);
+  background:rgba(255,255,255,.94);border:1px solid #D6E4EE;border-radius:4px;
+  padding:1px 6px;font:600 11.5px/1.4 "Inter",sans-serif;color:#1E5A8A;white-space:nowrap;
+}
+
+/* ---- высота: вертикальная слева, отступ по X ---- */
+.dim3d--h{
+  width:0;height:var(--bh);
+  left:calc(var(--bw) / -2);
+  top:calc(var(--bh) / -2);
+  transform:translate3d(calc(var(--off-x) * -1),0,calc(var(--bd) / 2));
+}
+.dim3d--h .dim3d__line{left:0;top:0;bottom:0;width:1px;background:#4FA4D3}
+.dim3d--h .dim3d__line::before{left:-4px;top:0;width:9px;height:1px}
+.dim3d--h .dim3d__line::after{left:-4px;bottom:0;width:9px;height:1px}
+.dim3d--h .dim3d__ext{position:absolute;height:1px;width:calc(var(--off-x) - 3px);
+  background:rgba(79,164,211,.45);left:3px}
+.dim3d--h .dim3d__ext--a{top:0}
+.dim3d--h .dim3d__ext--b{bottom:0}
+.dim3d--h .dim3d__label{
+  position:absolute;left:0;top:50%;
+  transform:translate(-50%,-50%) rotate(-90deg);
+  background:rgba(255,255,255,.94);border:1px solid #D6E4EE;border-radius:4px;
+  padding:1px 6px;font:600 11.5px/1.4 "Inter",sans-serif;color:#1E5A8A;white-space:nowrap;
+}
+
+/* ---- глубина: линия по оси Z справа, отступ по X ---- */
+.dim3d--w{
+  width:var(--bd);height:0;
+  left:0;top:calc(var(--bh) / 2);
+  transform:translate3d(calc(var(--bw) / 2 + var(--off-x)),0,calc(var(--bd) / 2))
+            rotateY(90deg);
+  transform-origin:left top;
+}
+.dim3d--w .dim3d__line{left:0;right:0;top:0;height:1px;background:#4FA4D3}
+.dim3d--w .dim3d__line::before{left:0;top:-4px;width:1px;height:9px}
+.dim3d--w .dim3d__line::after{right:0;top:-4px;width:1px;height:9px}
+.dim3d--w .dim3d__ext{position:absolute;width:1px;height:calc(var(--off-x) - 3px);
+  background:rgba(79,164,211,.45);top:-3px}
+.dim3d--w .dim3d__ext--a{left:0}
+.dim3d--w .dim3d__ext--b{right:0}
+.dim3d--w .dim3d__label{
+  position:absolute;left:50%;top:0;
+  transform:translate(-50%,-50%) rotate(0deg);
+  background:rgba(255,255,255,.94);border:1px solid #D6E4EE;border-radius:4px;
+  padding:1px 6px;font:600 11.5px/1.4 "Inter",sans-serif;color:#1E5A8A;white-space:nowrap;
+}
+
+/* старые линейки — скрыть, если остались */
+.mline,.mlabel{display:none !important}
+</style>
 </head>
 
 <body>
@@ -1717,13 +1799,27 @@ document.addEventListener("keydown", function(e){
               <div class="door" id="door"><span class="door-handle"></span></div>
             </div>
 
-            <div class="mline mline--len"></div>
-            <div class="mline mline--h"></div>
-            <div class="mline mline--w"></div>
+            <!-- размерные линии: выноски + линия + подпись по центру -->
+            <div class="dim3d dim3d--len">
+              <i class="dim3d__ext dim3d__ext--a"></i>
+              <i class="dim3d__ext dim3d__ext--b"></i>
+              <i class="dim3d__line"></i>
+              <span class="dim3d__label" id="labLen">5 м</span>
+            </div>
 
-            <span class="mlabel mlabel--len" id="labLen">5 м</span>
-            <span class="mlabel mlabel--h" id="labH">3 м</span>
-            <span class="mlabel mlabel--w" id="labW">4 м</span>
+            <div class="dim3d dim3d--h">
+              <i class="dim3d__ext dim3d__ext--a"></i>
+              <i class="dim3d__ext dim3d__ext--b"></i>
+              <i class="dim3d__line"></i>
+              <span class="dim3d__label" id="labH">3 м</span>
+            </div>
+
+            <div class="dim3d dim3d--w">
+              <i class="dim3d__ext dim3d__ext--a"></i>
+              <i class="dim3d__ext dim3d__ext--b"></i>
+              <i class="dim3d__line"></i>
+              <span class="dim3d__label" id="labW">4 м</span>
+            </div>
           </div>
         </div>
       </div>
@@ -2966,9 +3062,14 @@ document.addEventListener("keydown", function(e){
     /* подписи линеек не растягиваются */
     var invX = (1 / sx).toFixed(4);
     var invY = (1 / sy).toFixed(4);
-    labLen.style.transform = "translate3d(-50%,0,calc(var(--bd) / 2 + 1px)) scale3d(" + invX + "," + invY + ",1)";
-    labH.style.transform = "translate3d(0,-50%,calc(var(--bd) / 2 + 1px)) scale3d(" + invX + "," + invY + ",1)";
-    labW.style.transform = "translate3d(0,0,calc(var(--bd) / 2)) scale3d(" + invX + "," + invY + ",1)";
+    /* отступ линеек от объекта — 18 px на экране при любом масштабе */
+    room.style.setProperty("--off-x", (18 / sx).toFixed(2) + "px");
+    room.style.setProperty("--off-z", (18 / sz).toFixed(2) + "px");
+
+    /* подписи: центр линии + компенсация масштаба */
+    labLen.style.transform = "translate(-50%,-50%) scale3d(" + invX + "," + invY + ",1)";
+    labH.style.transform = "translate(-50%,-50%) rotate(-90deg) scale3d(" + invX + "," + invY + ",1)";
+    labW.style.transform = "translate(-50%,-50%) scale3d(" + invX + "," + invY + ",1)";
 
     labLen.textContent = l + " м";
     labH.textContent = h + " м";
