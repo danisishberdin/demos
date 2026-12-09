@@ -1282,6 +1282,31 @@ html{scroll-behavior:smooth}
 @media(min-width:760px){.proto-grid{grid-template-columns:1fr 1fr !important}}
 .proto__media img{aspect-ratio:16/11}
 </style>
+<style>
+/* эскизы и чертежи */
+.sec-sketch{background:#F5F7FA}
+.sk-list{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;max-width:720px}
+.sk-list li{position:relative;padding-left:22px;font-size:14.5px;color:#4A5567}
+.sk-list li::before{content:"";position:absolute;left:0;top:7px;width:10px;height:2px;background:#08182B}
+.sk-grid{display:grid;gap:16px;margin-top:26px}
+.sk{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  text-decoration:none;transition:transform .28s ease,box-shadow .28s ease}
+.sk:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(8,24,43,.14)}
+.sk__media{position:relative;overflow:hidden;background:#EDF1F5}
+.sk__media img{width:100%;aspect-ratio:4/3;object-fit:contain;transition:transform .4s ease;
+  background:#fff}
+.sk:hover .sk__media img{transform:scale(1.03)}
+.sk__tag{position:absolute;left:10px;top:10px;background:rgba(8,24,43,.88);color:#fff;
+  font-family:"Montserrat",sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;padding:5px 9px;border-radius:5px}
+.sk__body{padding:12px 14px 14px;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.sk__body h3{margin:0;font-size:14.5px;font-weight:700;color:#08182B;line-height:1.3}
+.sk__body span{font-size:12px;color:#5B6675;white-space:nowrap}
+.sk-foot{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:24px}
+.sk-foot p{margin:0;color:#5B6675;font-size:13.5px}
+@media(min-width:700px){.sk-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){.sk-grid{grid-template-columns:repeat(3,1fr)}}
+</style>
 </head>
 
 <body>
@@ -1901,6 +1926,63 @@ html{scroll-behavior:smooth}
   </div>
 
 </section>
+
+<section class="section sec-sketch" id="sketches">
+  <div class="wrap">
+    <span class="label">Проектирование</span>
+    <h2>Полный пакет эскизов и чертежей</h2>
+    <p class="sub">К каждой камере готовим комплект документации: планировка, разрезы,
+    раскладка панелей, узлы и спецификация. По этим листам монтажники собирают объект
+    без вопросов, а заказчик видит, что получит.</p>
+
+    <ul class="sk-list">
+      <li>План и разрез с высотными отметками</li>
+      <li>Раскладка панелей и схема дверей</li>
+      <li>Узлы примыкания пола, стен и потолка</li>
+      <li>Спецификация панелей, агрегатов и фурнитуры</li>
+      <li>3D-визуализация до монтажа</li>
+    </ul>
+
+    <div class="sk-grid">
+        <a class="sk" href="img/sketch-1.jpg" target="_blank" rel="noopener">
+          <div class="sk__media"><img src="img/sketch-1.jpg" alt="Планировка камеры" loading="lazy">
+            <span class="sk__tag">Лист 01</span></div>
+          <div class="sk__body"><h3>Планировка камеры</h3><span>Открыть лист →</span></div>
+        </a>
+        <a class="sk" href="img/sketch-2.jpg" target="_blank" rel="noopener">
+          <div class="sk__media"><img src="img/sketch-2.jpg" alt="Разрез и высотные отметки" loading="lazy">
+            <span class="sk__tag">Лист 02</span></div>
+          <div class="sk__body"><h3>Разрез и высотные отметки</h3><span>Открыть лист →</span></div>
+        </a>
+        <a class="sk" href="img/sketch-3.jpg" target="_blank" rel="noopener">
+          <div class="sk__media"><img src="img/sketch-3.jpg" alt="Раскладка сэндвич-панелей" loading="lazy">
+            <span class="sk__tag">Лист 03</span></div>
+          <div class="sk__body"><h3>Раскладка сэндвич-панелей</h3><span>Открыть лист →</span></div>
+        </a>
+        <a class="sk" href="img/sketch-4.jpg" target="_blank" rel="noopener">
+          <div class="sk__media"><img src="img/sketch-4.jpg" alt="Узлы примыкания и двери" loading="lazy">
+            <span class="sk__tag">Лист 04</span></div>
+          <div class="sk__body"><h3>Узлы примыкания и двери</h3><span>Открыть лист →</span></div>
+        </a>
+        <a class="sk" href="img/sketch-5.jpg" target="_blank" rel="noopener">
+          <div class="sk__media"><img src="img/sketch-5.jpg" alt="Схема оборудования" loading="lazy">
+            <span class="sk__tag">Лист 05</span></div>
+          <div class="sk__body"><h3>Схема оборудования</h3><span>Открыть лист →</span></div>
+        </a>
+        <a class="sk" href="img/sketch-6.jpg" target="_blank" rel="noopener">
+          <div class="sk__media"><img src="img/sketch-6.jpg" alt="Спецификация материалов" loading="lazy">
+            <span class="sk__tag">Лист 06</span></div>
+          <div class="sk__body"><h3>Спецификация материалов</h3><span>Открыть лист →</span></div>
+        </a>
+    </div>
+
+    <div class="sk-foot">
+      <p>Нажмите на лист, чтобы открыть крупно.</p>
+      <a class="btn btn--accent" href="#contacts">Запросить пример пакета</a>
+    </div>
+  </div>
+</section>
+
 
 
 
