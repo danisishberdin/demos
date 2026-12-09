@@ -871,6 +871,201 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
   .scene{height:480px}
 }
 </style>
+<style>
+/* ==========================================================
+   3D-КАЛЬКУЛЯТОР v5
+   Оси: X — длина, Y — высота (вниз), Z — глубина (на зрителя)
+   База: 300 × 180 × 240 px  =  5 × 3 × 4 м
+   ========================================================== */
+#calc3d{background:#F4F8FB}
+.calc3d-grid{display:grid;gap:22px;margin-top:26px}
+
+.scene{
+  position:relative;height:420px;border-radius:18px;overflow:hidden;
+  background:radial-gradient(120% 90% at 50% 0%,#FFFFFF 0%,#E8F1F8 62%,#D6E4EF 100%);
+  border:1px solid #D6E4EE;
+  display:flex;align-items:center;justify-content:center;
+  perspective:1500px;
+}
+.scene__fit{transform-style:preserve-3d}
+
+.room{
+  --bw:300px; --bh:180px; --bd:240px;
+  position:relative;width:0;height:0;
+  transform-style:preserve-3d;
+  transform-origin:50% 50%;
+  transform:rotateX(-20deg) rotateY(-35deg) scale3d(1,1,1);
+  will-change:transform;
+  /* без transition — дверь и комната двигаются синхронно */
+}
+.face{
+  position:absolute;backface-visibility:hidden;transform-origin:center center;
+}
+
+/* ---------- панели PIR ---------- */
+.wall{
+  background-color:#cbd5e1;
+  background-image:
+    linear-gradient(105deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,.05) 45%,rgba(0,0,0,.14) 100%),
+    repeating-linear-gradient(90deg,
+      rgba(255,255,255,0) 0 46px,
+      #a0aec0 46px 48px);
+  box-shadow:
+    inset 0 0 20px rgba(0,0,0,.30),
+    inset 0 0 2px rgba(255,255,255,.55),
+    inset 0 0 0 1px rgba(30,90,138,.22);
+}
+/* бетонный пол */
+.floor{
+  background-color:#6f767c;
+  background-image:
+    repeating-linear-gradient(90deg,rgba(0,0,0,.16) 0 2px,transparent 2px 96px),
+    repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 2px,transparent 2px 80px),
+    radial-gradient(120% 120% at 28% 18%,#939ba1 0%,#767d83 55%,#5b6268 100%);
+  box-shadow:inset 0 0 70px rgba(0,0,0,.55);
+}
+.roof{
+  background:#E2E8F0;
+  box-shadow:inset 0 0 36px rgba(30,90,138,.14), 0 0 0 1px rgba(30,90,138,.16);
+}
+
+/* ---------- геометрия ---------- */
+.back{
+  width:var(--bw);height:var(--bh);
+  left:calc(var(--bw) / -2);top:calc(var(--bh) / -2);
+  transform:translate3d(0,0,calc(var(--bd) / -2));
+  filter:brightness(1.10);
+}
+.left{
+  width:var(--bd);height:var(--bh);
+  left:calc(var(--bd) / -2);top:calc(var(--bh) / -2);
+  transform:translate3d(calc(var(--bw) / -2),0,0) rotateY(90deg);
+  filter:brightness(.68);
+}
+.right{
+  width:var(--bd);height:var(--bh);
+  left:calc(var(--bd) / -2);top:calc(var(--bh) / -2);
+  transform:translate3d(calc(var(--bw) / 2),0,0) rotateY(90deg);
+  filter:brightness(.90);
+}
+.floor{
+  width:var(--bw);height:var(--bd);
+  left:calc(var(--bw) / -2);top:calc(var(--bd) / -2);
+  transform:translate3d(0,calc(var(--bh) / 2),0) rotateX(90deg);
+}
+.roof{
+  width:var(--bw);height:var(--bd);
+  left:calc(var(--bw) / -2);top:calc(var(--bd) / -2);
+  transform:translate3d(0,calc(var(--bh) / -2),0) rotateX(90deg);
+}
+
+/* передние стены: непрозрачные, с вырезом по центру */
+.front{
+  width:calc(var(--bw) * .3);height:var(--bh);
+  top:calc(var(--bh) / -2);
+  transform:translate3d(0,0,calc(var(--bd) / 2));
+}
+.front-left{left:calc(var(--bw) / -2);filter:brightness(.96)}
+.front-right{left:calc(var(--bw) / 2 - var(--bw) * .3);filter:brightness(.86)}
+
+/* ---------- дверь ---------- */
+.door-wrap{
+  position:absolute;
+  left:calc(var(--bw) / 2 - var(--bw) * .3 + 12px);
+  top:calc(var(--bh) / 2);
+  transform-origin:left bottom;
+  transform:translate3d(0,0,calc(var(--bd) / 2 + 1px));
+  will-change:transform;
+}
+.door{
+  position:absolute;left:0;bottom:0;
+  width:46px;height:116px;
+  background-color:#2d3748;
+  background-image:repeating-linear-gradient(90deg,#2d3748 0 10px,#26303f 10px 12px);
+  border:2px solid #1a202c;
+  border-radius:2px;
+  box-shadow:0 4px 12px rgba(0,0,0,.35);
+}
+.door-handle{
+  position:absolute;right:5px;top:50%;transform:translateY(-50%);
+  width:7px;height:22px;border-radius:3px;background:#e2e8f0;
+  box-shadow:0 1px 2px rgba(0,0,0,.5);
+}
+.sill{
+  position:absolute;
+  left:calc(var(--bw) / 2 - var(--bw) * .3 + 12px);
+  top:calc(var(--bh) / 2);
+  width:46px;height:6px;
+  transform:translate3d(0,-2px,calc(var(--bd) / 2 + 3px));
+  background:#4a5568;border-radius:1px;
+}
+
+/* ---------- линейки (внутри 3D) ---------- */
+.mline{position:absolute;transform-origin:left top}
+.mline--len{
+  width:var(--bw);height:0;
+  left:calc(var(--bw) / -2);top:0;
+  border-top:2px dashed #4FA4D3;
+  transform:translate3d(0,calc(var(--bh) / 2),calc(var(--bd) / 2));
+}
+.mline--h{
+  width:0;height:var(--bh);
+  left:calc(var(--bw) / -2 + 16px);top:calc(var(--bh) / -2);
+  border-left:2px dashed #4FA4D3;
+  transform:translate3d(0,0,calc(var(--bd) / 2));
+}
+.mline--w{
+  width:var(--bd);height:0;
+  left:0;top:0;
+  border-top:2px dashed #4FA4D3;
+  transform:translate3d(calc(var(--bw) / 2),calc(var(--bh) / 2),calc(var(--bd) / 2)) rotateY(90deg);
+}
+
+.mlabel{
+  position:absolute;
+  padding:1px 6px;border-radius:4px;
+  background:rgba(255,255,255,.94);
+  color:#1E5A8A;font:600 11.5px/1.4 "Inter",sans-serif;
+  white-space:nowrap;transform-origin:center center;
+  will-change:transform;
+}
+.mlabel--len{left:50%;top:calc(var(--bh) / 2 - 18px);
+  transform:translate3d(-50%,0,calc(var(--bd) / 2 + 1px))}
+.mlabel--h{left:calc(var(--bw) / -2 + 22px);top:0;
+  transform:translate3d(0,-50%,calc(var(--bd) / 2 + 1px))}
+.mlabel--w{left:calc(var(--bw) / 2 + 6px);top:calc(var(--bh) / 2 - 18px);
+  transform:translate3d(0,0,calc(var(--bd) / 2))}
+
+/* ---------- панель управления ---------- */
+.calc-panel{background:#fff;border:1px solid #D6E4EE;border-radius:18px;padding:22px}
+.calc-panel h3{margin:0 0 16px;font-size:19px;font-weight:800;color:#1E5A8A;
+  font-family:"Montserrat",sans-serif}
+.slider{margin-bottom:18px}
+.slider__top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.slider__top label{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:#4A4F53;
+  font-weight:600}
+.slider__top output{font-family:"Montserrat",sans-serif;font-weight:700;color:#1E5A8A;font-size:15px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:99px;
+  background:linear-gradient(90deg,#4FA4D3 0%,#4FA4D3 var(--fill,40%),#DCE7EF var(--fill,40%),#DCE7EF 100%);
+  outline:0;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;
+  background:#fff;border:3px solid #4FA4D3;box-shadow:0 2px 8px rgba(30,90,138,.25);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;
+  border:3px solid #4FA4D3;cursor:pointer}
+.calc-out{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 16px}
+.calc-out div{background:#F4F8FB;border-radius:12px;padding:14px}
+.calc-out span{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:#4A4F53}
+.calc-out b{display:block;font-family:"Montserrat",sans-serif;font-size:20px;color:#1E5A8A;margin-top:4px}
+.calc-panel .btn{width:100%}
+.calc-hot{display:inline-flex;align-items:center;gap:6px;background:#FBEDF1;color:#821936;
+  border:1px solid #F0C9D4;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:99px;
+  margin-bottom:12px}
+
+@media(min-width:1024px){
+  .calc3d-grid{grid-template-columns:1.05fr .95fr;gap:26px;align-items:start}
+  .scene{height:500px}
+}
+</style>
 </head>
 
 <body>
@@ -1608,41 +1803,34 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
   <div class="wrap">
     <span class="label">Онлайн-расчёт</span>
     <h2>Рассчитайте стоимость холодильной камеры</h2>
-    <p class="sub">15 000 ₽ за 1 м³. Двигайте ползунки: коробка меняется, дверь остаётся стандартной.</p>
+    <p class="sub">15 000 ₽ за 1 м³. Размерные линии поворачиваются вместе с камерой.</p>
 
     <div class="calc3d-grid">
       <div class="scene" id="scene">
         <div class="scene__fit" id="sceneFit">
           <div class="room" id="room">
-            <!-- непрозрачные грани -->
             <div class="face wall back"></div>
             <div class="face wall left"></div>
             <div class="face wall right"></div>
-            <!-- пол и крыша -->
             <div class="face floor"></div>
             <div class="face roof"></div>
-            <!-- полупрозрачные передние стены -->
             <div class="face wall front front-left"></div>
             <div class="face wall front front-right"></div>
-            <!-- дверь -->
-            <div class="door-wrapper" id="doorWrapper">
+
+            <div class="door-wrap" id="doorWrap">
               <div class="door"><span class="door-handle"></span></div>
             </div>
             <div class="sill"></div>
-          </div>
-        </div>
 
-        <div class="ruler ruler--len">
-          <div class="ruler__bar" id="rulerLenBar"></div>
-          <span class="ruler__label" id="rulerLenLabel">5 м</span>
-        </div>
-        <div class="ruler ruler--h">
-          <div class="ruler__bar" id="rulerHBar"></div>
-          <span class="ruler__label" id="rulerHLabel">3 м</span>
-        </div>
-        <div class="ruler ruler--d">
-          <div class="ruler__bar" id="rulerDBar"></div>
-          <span class="ruler__label" id="rulerDLabel">4 м</span>
+            <!-- размерные линии в 3D -->
+            <div class="mline mline--len"></div>
+            <div class="mline mline--h"></div>
+            <div class="mline mline--w"></div>
+
+            <span class="mlabel mlabel--len" id="labLen">5 м</span>
+            <span class="mlabel mlabel--h" id="labH">3 м</span>
+            <span class="mlabel mlabel--w" id="labW">4 м</span>
+          </div>
         </div>
       </div>
 
@@ -2250,18 +2438,22 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 
 
 
+
+
 <script>
 (function(){
   "use strict";
 
-  var BASE = { l: 5, h: 3, w: 4 };   /* метры, соответствуют базе 300×180×240 px */
-  var BASE_PX = { l: 300, h: 180, w: 240 };
+  var BASE = { l: 5, h: 3, w: 4 };
   var RATE = 15000;
 
   var room = document.getElementById("room");
   var fitBox = document.getElementById("sceneFit");
   var scene = document.getElementById("scene");
-  var doorWrapper = document.getElementById("doorWrapper");
+  var doorWrap = document.getElementById("doorWrap");
+  var labLen = document.getElementById("labLen");
+  var labH = document.getElementById("labH");
+  var labW = document.getElementById("labW");
 
   var L = document.getElementById("range-length");
   var W = document.getElementById("range-width");
@@ -2273,15 +2465,6 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
   var resP = document.getElementById("res-price");
   var comment = document.getElementById("user-comment");
 
-  var rLenBar = document.getElementById("rulerLenBar");
-  var rLenLab = document.getElementById("rulerLenLabel");
-  var rHBar = document.getElementById("rulerHBar");
-  var rHLab = document.getElementById("rulerHLabel");
-  var rDBar = document.getElementById("rulerDBar");
-  var rDLab = document.getElementById("rulerDLabel");
-
-  var fit = 1;
-
   function fmt(n){ return n.toLocaleString("ru-RU"); }
   function fill(el){
     var p = (el.value - el.min) / (el.max - el.min) * 100;
@@ -2289,12 +2472,13 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
   }
 
   function fitScene(){
-    var maxW = scene.clientWidth - 120;
-    var maxH = scene.clientHeight - 120;
-    fit = Math.min(1, maxW / 430, maxH / 330);
-    fitBox.style.transform = "scale(" + fit.toFixed(3) + ")";
+    var maxW = scene.clientWidth - 90;
+    var maxH = scene.clientHeight - 90;
+    var k = Math.min(1, maxW / 430, maxH / 330);
+    fitBox.style.transform = "scale(" + k.toFixed(3) + ")";
   }
 
+  /* единственная функция обновления: комната, дверь и подписи в одном кадре */
   function update(){
     var l = parseFloat(L.value);
     var w = parseFloat(W.value);
@@ -2304,15 +2488,25 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
     var sy = h / BASE.h;
     var sz = w / BASE.w;
 
-    /* масштабируем комнату только трансформом */
     room.style.transform =
-      "rotateX(-18deg) rotateY(-34deg) scale3d(" +
+      "rotateX(-20deg) rotateY(-35deg) scale3d(" +
       sx.toFixed(4) + "," + sy.toFixed(4) + "," + sz.toFixed(4) + ")";
 
-    /* дверь гасит масштаб родителя: остаётся 0.8 × 2 м */
-    doorWrapper.style.transform =
+    /* дверь гасит масштаб комнаты — всегда 46 × 116 px */
+    doorWrap.style.transform =
       "translate3d(0,0,calc(var(--bd) / 2 + 1px)) scale3d(" +
       (1 / sx).toFixed(4) + "," + (1 / sy).toFixed(4) + ",1)";
+
+    /* подписи линеек не растягиваются */
+    var invX = (1 / sx).toFixed(4);
+    var invY = (1 / sy).toFixed(4);
+    labLen.style.transform = "translate3d(-50%,0,calc(var(--bd) / 2 + 1px)) scale3d(" + invX + "," + invY + ",1)";
+    labH.style.transform = "translate3d(0,-50%,calc(var(--bd) / 2 + 1px)) scale3d(" + invX + "," + invY + ",1)";
+    labW.style.transform = "translate3d(0,0,calc(var(--bd) / 2)) scale3d(" + invX + "," + invY + ",1)";
+
+    labLen.textContent = l + " м";
+    labH.textContent = h + " м";
+    labW.textContent = w + " м";
 
     outL.textContent = l + " м";
     outW.textContent = w + " м";
@@ -2322,16 +2516,6 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
     var price = volume * RATE;
     resV.textContent = fmt(Math.round(volume * 10) / 10) + " м³";
     resP.textContent = fmt(Math.round(price)) + " ₽";
-
-    /* линейки: пропорционально габаритам и вписыванию сцены */
-    rLenBar.style.width = Math.round(BASE_PX.l * sx * fit) + "px";
-    rLenLab.textContent = l + " м";
-
-    rHBar.style.height = Math.round(BASE_PX.h * sy * fit) + "px";
-    rHLab.textContent = h + " м";
-
-    rDBar.style.height = Math.round(BASE_PX.w * sz * fit) + "px";
-    rDLab.textContent = w + " м";
 
     [L, W, H].forEach(fill);
 
@@ -2343,12 +2527,11 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
   }
 
   [L, W, H].forEach(function(el){ el.addEventListener("input", update); });
-  window.addEventListener("resize", function(){ fitScene(); update(); });
+  window.addEventListener("resize", function(){ fitScene(); });
   fitScene();
   update();
 
   document.getElementById("btn-fix-calc").addEventListener("click", function(){
-    update();
     var target = document.getElementById("order-form-section");
     if (target) target.scrollIntoView({behavior:"smooth", block:"start"});
     setTimeout(function(){
@@ -2357,7 +2540,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
     }, 500);
   });
 
-  /* ---------- телефон ---------- */
+  /* телефон */
   var phone = document.getElementById("user-phone");
   function dg(v){ return (v || "").replace(/\D/g, ""); }
   function bp(d){
