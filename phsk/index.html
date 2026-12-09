@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Карта партнёра — ООО «ПХСК», Казань</title>
+<meta name="description" content="Карта партнёра ООО «ПХСК»: реквизиты, банковские данные, контакты. Монтаж промышленного оборудования в Казани.">
+<meta name="theme-color" content="#111417">
+<style>
+@font-face{font-family:"Lora";src:url("fonts/lora-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Lora";src:url("fonts/lora-500.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Playfair";src:url("fonts/playfair-500.woff2") format("woff2");font-weight:500;font-display:swap}
+
+:root{
+  --paper:#F2F5F6; --ink:#111417; --deep:#12171B; --steel:#7C8B96;
+  --muted:#5F6A72; --line:rgba(17,20,23,.14); --pad:clamp(20px,4vw,56px);
+  --sec:clamp(52px,6vw,92px);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Lora",Georgia,serif;
+ font-size:18px;line-height:1.62;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
+header{border-bottom:1px solid var(--line);background:rgba(242,245,246,.92);
+ position:sticky;top:0;z-index:10;backdrop-filter:blur(6px)}
+.header__in{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px var(--pad)}
+.logo{font-family:"Playfair",Georgia,serif;font-size:20px;letter-spacing:.02em}
+.logo span{color:var(--steel)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border:1px solid var(--ink);
+ background:var(--ink);color:#F6F2EC;text-decoration:none;font-family:"Lora",serif;
+ font-size:14px;letter-spacing:.06em;text-transform:uppercase;transition:opacity .25s ease}
+.btn:hover{opacity:.84}
+.btn--line{background:none;color:var(--ink)}
+.hero{padding:clamp(56px,7vw,96px) 0 var(--sec);border-bottom:1px solid var(--line)}
+.label{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--steel)}
+h1{font-family:"Playfair",Georgia,serif;font-weight:500;font-size:clamp(34px,5.2vw,64px);
+ line-height:1.06;margin:18px 0 0;letter-spacing:-.01em}
+.hero p{font-size:clamp(17px,1.4vw,20px);color:var(--muted);max-width:640px;margin:20px 0 0}
+.hero__actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;
+ background:var(--line);margin-top:48px;border:1px solid var(--line)}
+.fact{background:var(--paper);padding:20px 22px}
+.fact b{display:block;font-family:"Playfair",Georgia,serif;font-size:24px;font-weight:500}
+.fact span{font-size:13px;color:var(--muted);letter-spacing:.04em}
+section.sec{padding:var(--sec) 0}
+h2{font-family:"Playfair",Georgia,serif;font-weight:500;font-size:clamp(26px,3.4vw,40px);
+ line-height:1.14;margin:14px 0 0}
+.rows{margin-top:32px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:280px 1fr;gap:24px;padding:16px 0;
+ border-bottom:1px solid var(--line)}
+.k{color:var(--muted);font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+.v{font-size:17px}
+.mono{font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.dark{background:var(--deep);color:#F6F2EC}
+.dark .label,.dark .k{color:#9FB0BC}
+.dark .row{border-color:rgba(255,255,255,.16)}
+.dark .rows{border-color:rgba(255,255,255,.16)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,64px)}
+ul.plain{margin:18px 0 0;padding-left:18px;color:var(--muted)}
+ul.plain li{margin-bottom:10px}
+footer{padding:40px 0;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.footer__in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:baseline}
+@media(max-width:780px){
+ .row{grid-template-columns:1fr;gap:6px}
+ .grid2{grid-template-columns:1fr}
+ .header__in{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header__in wrap">
+    <div class="logo">ПХСК <span>Казань</span></div>
+    <a class="btn btn--line" href="docs/phsk-partner-card.pdf" download>Скачать карту партнёра</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="label">Карта партнёра</div>
+      <h1>ООО «ПХСК»<br>монтаж промышленного оборудования</h1>
+      <p>Реквизиты, банковские данные и контакты для договоров и оплат — на одной странице.
+      Ссылку можно отправить вместо PDF.</p>
+      <div class="hero__actions">
+        <a class="btn" href="docs/phsk-partner-card.pdf" download>Скачать PDF</a>
+        <a class="btn btn--line" href="#requisites">Реквизиты</a>
+      </div>
+
+      <div class="facts">
+        <div class="fact"><b>ИНН</b><span>1655514810 / 165501001</span></div>
+        <div class="fact"><b>ОГРН</b><span>1261600028942</span></div>
+        <div class="fact"><b>ОКВЭД</b><span>33.20</span></div>
+        <div class="fact"><b>Казань</b><span>ул. Вишневского, 22</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="about">
+    <div class="wrap grid2">
+      <div>
+        <div class="label">О компании</div>
+        <h2>Монтаж промышленного оборудования</h2>
+        <p style="margin-top:20px;color:var(--muted)">Основной вид деятельности — монтаж
+        промышленного оборудования. Работаем с юридическими лицами по договору,
+        оплата по безналичному расчёту.</p>
+      </div>
+      <div>
+        <div class="label">Партнёрам</div>
+        <ul class="plain">
+          <li>Реквизиты и банковские данные — открыто на странице</li>
+          <li>Карта партнёра в PDF — по кнопке</li>
+          <li>Договор и закрывающие документы — по запросу</li>
+          <li>Счёт в течение рабочего дня</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="requisites">
+    <div class="wrap">
+      <div class="label">Реквизиты</div>
+      <h2>Данные организации</h2>
+      <div class="rows"><div class="row"><div class="k">Полное наименование</div><div class="v">Общество с ограниченной ответственностью «ПХСК»</div></div><div class="row"><div class="k">Краткое наименование</div><div class="v">ООО «ПХСК»</div></div><div class="row"><div class="k">Юридический адрес</div><div class="v">420043, Республика Татарстан, г. Казань, ул. Вишневского, д. 22</div></div><div class="row"><div class="k">Фактический адрес</div><div class="v">420043, Республика Татарстан, г. Казань, ул. Вишневского, д. 22</div></div><div class="row"><div class="k">ИНН / КПП</div><div class="v">1655514810 / 165501001</div></div><div class="row"><div class="k">ОГРН</div><div class="v">1261600028942</div></div><div class="row"><div class="k">Руководитель</div><div class="v">Савченков Илья Сергеевич</div></div><div class="row"><div class="k">Основной ОКВЭД</div><div class="v">33.20 — монтаж промышленного оборудования</div></div></div>
+    </div>
+  </section>
+
+  <section class="sec dark" id="bank">
+    <div class="wrap grid2">
+      <div>
+        <div class="label">Банковские данные</div>
+        <h2>Счёт для оплаты</h2>
+        <p style="margin-top:18px;color:#B9C6CE;font-size:15px">При оплате указывайте номер
+        счёта и назначение платежа из договора или счёта.</p>
+      </div>
+      <div class="rows"><div class="row"><div class="k">Наименование банка</div><div class="v mono">ПАО Сбербанк</div></div><div class="row"><div class="k">БИК</div><div class="v mono">049205603</div></div><div class="row"><div class="k">Корреспондентский счёт</div><div class="v mono">30101810600000000603</div></div><div class="row"><div class="k">Расчётный счёт</div><div class="v mono">40702810962710009517</div></div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="contacts">
+    <div class="wrap grid2">
+      <div>
+        <div class="label">Контакты</div>
+        <h2>Связаться</h2>
+        <div class="rows" style="margin-top:24px">
+          <div class="row"><div class="k">Адрес</div>
+            <div class="v">420043, г. Казань, ул. Вишневского, д. 22</div></div>
+          <div class="row"><div class="k">Руководитель</div>
+            <div class="v">Савченков Илья Сергеевич</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="label">Запрос</div>
+        <h2 style="font-size:clamp(22px,2.4vw,30px)">Пришлите реквизиты — выставим счёт</h2>
+        <p style="margin-top:16px;color:var(--muted);font-size:16px">Форма подключим, как только
+        пришлёте почту и телефон для заявок.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer__in">
+    <div>© 2026 ООО «ПХСК» · ИНН 1655514810</div>
+    <a href="docs/phsk-partner-card.pdf" download style="color:inherit">Карта партнёра PDF</a>
+  </div>
+</footer>
+
+</body>
+</html>
