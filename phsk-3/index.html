@@ -1237,6 +1237,45 @@ html{scroll-behavior:smooth}
 #equipment .cat img{transition:transform .5s ease}
 #equipment .cat:hover img{transform:scale(1.05)}
 </style>
+<style>
+/* ---------- подвал с анимацией ---------- */
+.footer{position:relative;overflow:hidden;background:#08182B}
+.footer-bg{position:absolute;inset:-3%;z-index:0;pointer-events:none}
+.footer-bg span{position:absolute;inset:0;background-size:cover;background-position:center;
+  opacity:0;animation:kbFade5 15s ease-in-out infinite;will-change:opacity,transform}
+.footer-bg span:nth-child(1){animation-delay:0s}
+.footer-bg span:nth-child(2){animation-delay:3s}
+.footer-bg span:nth-child(3){animation-delay:6s}
+.footer-bg span:nth-child(4){animation-delay:9s}
+.footer-bg span:nth-child(5){animation-delay:12s}
+.footer-veil{position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(8,24,43,.94),rgba(8,24,43,.97))}
+.footer > .wrap{position:relative;z-index:2}
+.footer .logo,.footer a,.footer div{position:relative;z-index:2}
+
+/* ---------- все слайдшоу: 3 секунды на кадр ---------- */
+.hero__bg span,.calc-bg span,.proc-bg span,.footer-bg span{
+  animation:kbFade5 15s ease-in-out infinite !important;
+}
+.hero__bg span:nth-child(1),.calc-bg span:nth-child(1),.proc-bg span:nth-child(1),.footer-bg span:nth-child(1){animation-delay:0s !important}
+.hero__bg span:nth-child(2),.calc-bg span:nth-child(2),.proc-bg span:nth-child(2),.footer-bg span:nth-child(2){animation-delay:3s !important}
+.hero__bg span:nth-child(3),.calc-bg span:nth-child(3),.proc-bg span:nth-child(3),.footer-bg span:nth-child(3){animation-delay:6s !important}
+.hero__bg span:nth-child(4),.calc-bg span:nth-child(4),.proc-bg span:nth-child(4),.footer-bg span:nth-child(4){animation-delay:9s !important}
+.hero__bg span:nth-child(5),.calc-bg span:nth-child(5),.proc-bg span:nth-child(5),.footer-bg span:nth-child(5){animation-delay:12s !important}
+
+/* 5 кадров по 3 секунды = 15 секунд */
+@keyframes kbFade5{
+  0%{opacity:0;transform:scale(1)}
+  2%{opacity:.55}
+  18%{opacity:.55;transform:scale(1.05)}
+  20%{opacity:0;transform:scale(1.07)}
+  100%{opacity:0;transform:scale(1.07)}
+}
+@media(prefers-reduced-motion:reduce){
+  .footer-bg span{animation:none}
+  .footer-bg span:first-child{opacity:.4}
+}
+</style>
 </head>
 
 <body>
@@ -2074,7 +2113,7 @@ html{scroll-behavior:smooth}
 
 
 <!-- ================= ФУТЕР ================= -->
-<footer class="footer">
+<footer class="footer"><div class="footer-bg"><span style="background-image:url('img/hero-5.jpg')"></span><span style="background-image:url('img/hero-1.jpg')"></span><span style="background-image:url('img/hero-2.jpg')"></span><span style="background-image:url('img/hero-3.jpg')"></span><span style="background-image:url('img/hero-4.jpg')"></span></div><div class="footer-veil"></div>
 
   <div class="wrap">
 
