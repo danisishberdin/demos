@@ -634,106 +634,19 @@ h2{
 
 
 
+
+
 <style>
-/* =========================================================
-   ДИЗАЙН-СИСТЕМА v2: синий 70% / металлик 25% / бордовый 5%
-   ========================================================= */
-:root{
-  --blue-300:#6FBBE3; --blue-400:#4FA4D3; --blue-600:#2E7CAB; --blue-700:#1E5A8A;
-  --grad-blue:linear-gradient(135deg,#4FA4D3 0%,#1E5A8A 100%);
-  --burgundy:#821936; --burgundy-hover:#6B1429;
-  --silver:#9EA4A9; --silver-100:#EDF0F2; --silver-200:#C9CED2;
-  --ink:#111111; --ink-70:#4A4F53;
-
-  /* переключаем старые токены на новую систему */
-  --navy:#1E5A8A; --navy-2:#17496F; --navy-3:#1E5A8A;
-  --accent:#4FA4D3; --accent-2:#6FBBE3;
-  --paper:#FFFFFF; --grey:#F4F8FB; --line:#9EA4A9;
-  --text:#111111; --muted:#4A4F53;
-  --shadow:0 4px 16px rgba(30,90,138,.08);
-  --shadow-h:0 12px 30px rgba(30,90,138,.16);
-}
-
-body{font-family:"Inter","Segoe UI",sans-serif;color:#111111;background:#fff}
-h1,h2,h3,h4{font-family:"Montserrat",sans-serif}
-
-/* ---------- логотип ---------- */
-.header{background:#fff;border-bottom:1px solid var(--silver-100)}
-.logo{display:flex;align-items:center;gap:0}
-.logo__img{height:40px;width:auto;display:block}
-.logo__fallback{display:none}
-@media(max-width:520px){.logo__img{height:32px}}
-
-/* ---------- главный экран ---------- */
-.hero{
-  background:linear-gradient(135deg,rgba(79,164,211,.90) 0%,rgba(30,90,138,.96) 60%,rgba(23,73,111,.98) 100%),
-             url("img/hero.jpg") center/cover no-repeat;
-}
-.hero h1{color:#fff;font-family:"Montserrat",sans-serif}
-.hero p{color:#E3F1F9}
-.hero .label{color:#DCEFF9}
-
-/* ---------- кнопки: синий — основной ---------- */
-.btn--accent{background:#4FA4D3;color:#fff;box-shadow:0 6px 18px rgba(79,164,211,.28)}
-.btn--accent:hover{background:#6FBBE3;transform:translateY(-2px);
-  box-shadow:0 12px 26px rgba(79,164,211,.34)}
-.btn--ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.65)}
-.btn--ghost:hover{background:rgba(255,255,255,.12)}
-.btn--dark{background:#1E5A8A;color:#fff}
-
-/* ---------- бейджи: голубые ---------- */
-.badge,span.badge{background:#E7F3FA;color:#1E5A8A;border:1px solid #CFE6F4;
-  text-transform:none;letter-spacing:.02em;font-weight:700}
-
-/* ---------- карточки ---------- */
-.card,.item,.form-box,.acc{background:#fff;border:1px solid var(--silver);border-radius:16px;
-  box-shadow:var(--shadow);transition:box-shadow .25s,transform .25s,border-color .25s}
-.card:hover,.item:hover{border-color:#4FA4D3;box-shadow:var(--shadow-h);transform:translateY(-2px)}
-.specs,.spec{color:#4A4F53}
-.specs b,.spec b{color:#111}
-.label{color:#1E5A8A}
-.tab{border-color:var(--silver-200);color:#4A4F53}
-.tab.is-active{background:#1E5A8A;border-color:#1E5A8A;color:#fff}
-
-/* ---------- тёмные блоки — глубокий синий ---------- */
-.why,.dealer,.footer{background:#1E5A8A !important;color:#fff}
-.why p,.dealer p,.footer{color:#D6E8F4}
-.footer a{color:#fff}
-.adv i{border-color:#8FC6E8;color:#BEE3F6}
-.why__item,.adv li{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14)}
-
-/* ---------- поля ---------- */
-.field input:focus,.field textarea:focus,.field select:focus{
-  border-color:#4FA4D3;box-shadow:0 0 0 3px rgba(79,164,211,.18)}
-
-/* ---------- БОРДОВЫЙ: 5%, только точка внимания ---------- */
-.chip--hot{background:#FBEDF1;color:#821936;border:1px solid #F0C9D4}
-.dot-hot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#821936;
-  margin-right:7px;vertical-align:1px}
-.mark-hot{color:#821936;font-weight:700}
-</style>
-<style>
-/* шапка белая — под логотип с белым фоном */
-.topbar{background:#1E5A8A;color:#DCEFF9}
-.topbar b{color:#fff}
-.header{background:#fff;border-bottom:1px solid #EDF0F2;box-shadow:none}
+/* минимальная правка шапки под логотип с белым фоном */
+.header{background:#fff;border-bottom:1px solid #E2E7EC;box-shadow:none}
 .header__in{padding:10px 0}
-.header .logo__text b{color:#111111}
-.header .logo__text span{color:#71787D}
-.nav a{color:#33465E}
-.nav a:hover{color:#1E5A8A;border-bottom-color:#4FA4D3}
-.header .btn--accent{background:#4FA4D3;color:#fff}
-.burger{border-color:#C9CED2}
-.burger svg{stroke:#111111}
-.header .icon-btn,.header .burger{color:#111}
-.header svg{stroke:#1E5A8A}
-
-/* бордовая точка «на связи» — единственный бордовый акцент */
-.phone-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#821936;
-  margin-right:6px;vertical-align:1px}
-@media(min-width:1024px){
-  .header__in{gap:22px}
-}
+.logo__img{height:40px;width:auto;display:block}
+.header .nav a{color:#33465E}
+.header .nav a:hover{color:#0A1628;border-bottom-color:#FF6B1A}
+.header .burger{border-color:#E2E7EC}
+.header .burger svg{stroke:#0A1628}
+.header svg{stroke:#0A1628}
+@media(max-width:520px){.logo__img{height:32px}}
 </style>
 </head>
 
