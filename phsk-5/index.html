@@ -1613,6 +1613,47 @@ document.addEventListener("keydown", function(e){
 .burger span{display:none !important}
 .burger svg{width:20px !important;height:20px !important;stroke:#08182B !important}
 </style>
+<style>
+/* ===== мобильная шапка: левая группа слева, телефон справа ===== */
+@media(max-width:1023px){
+  .topbar__in{
+    display:flex !important;
+    justify-content:space-between !important;
+    align-items:flex-start !important;
+    text-align:left !important;
+    padding:10px 16px !important;
+    gap:12px !important;
+  }
+  .topbar__left{
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:flex-start !important;
+    text-align:left !important;
+    gap:3px !important;
+    min-width:0;
+  }
+  .topbar__left span{text-align:left !important;white-space:normal;line-height:1.35}
+  .topbar__right{
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:flex-end !important;
+    text-align:right !important;
+    gap:2px !important;
+    border:0 !important;
+    padding:0 !important;
+    width:auto !important;
+    flex:0 0 auto;
+  }
+  .topbar__right a{font-size:13px;white-space:nowrap}
+  .topbar__right span{font-size:11px;opacity:.8;white-space:nowrap}
+
+  /* герой: воздух между заголовком и описанием */
+  .hero h1{margin-bottom:0 !important}
+  .hero p{margin-top:24px !important;line-height:1.62 !important;font-size:15.5px !important}
+  .hero__kicker{margin-bottom:10px !important;display:block}
+  .hero__actions{margin-top:26px !important;gap:12px !important}
+}
+</style>
 </head>
 
 <body>
