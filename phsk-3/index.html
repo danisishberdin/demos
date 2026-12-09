@@ -1196,6 +1196,27 @@ html{scroll-behavior:smooth}
 .process-dark .step h3{margin:0 0 6px !important}
 .process-dark .step p{margin:0 !important}
 </style>
+<style>
+/* разработка прототипов */
+.sec-proto{background:#fff}
+.proto-grid{display:grid;gap:16px;margin-top:26px}
+.proto{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  box-shadow:0 6px 20px rgba(8,24,43,.07);transition:transform .28s ease,box-shadow .28s ease}
+.proto:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(8,24,43,.16)}
+.proto__media{position:relative;overflow:hidden}
+.proto__media img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .5s ease}
+.proto:hover .proto__media img{transform:scale(1.05)}
+.proto__tag{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.94);color:#08182B;
+  font-family:"Montserrat",sans-serif;font-size:11px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;padding:6px 10px;border-radius:6px}
+.proto__body{padding:16px}
+.proto__body h3{margin:0;font-size:16px;font-weight:800;color:#08182B;line-height:1.25}
+.proto__body p{margin:6px 0 0;font-size:13.5px;color:var(--muted)}
+.proto-foot{display:flex;justify-content:flex-start;margin-top:26px}
+@media(min-width:760px){.proto-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){.proto-grid{grid-template-columns:repeat(3,1fr)}
+  .proto:nth-child(4),.proto:nth-child(5){grid-column:span 1}}
+</style>
 </head>
 
 <body>
@@ -1729,6 +1750,63 @@ html{scroll-behavior:smooth}
   </div>
 
 </section>
+
+<section class="section sec-proto" id="prototypes">
+  <div class="wrap">
+    <span class="label">Разработка</span>
+    <h2>Разработка прототипов складского инвентаря</h2>
+    <p class="sub">Проектируем и собираем прототипы под маркетплейсы и склады:
+    от эскиза до конструкции, которую можно ставить в работу.</p>
+
+    <div class="proto-grid">
+        <article class="proto">
+          <div class="proto__media"><img src="img/proto-1.jpg" alt="Стеллаж для маркетплейса" loading="lazy">
+            <span class="proto__tag">Прототип 01</span></div>
+          <div class="proto__body">
+            <h3>Стеллаж для маркетплейса</h3>
+            <p>Разборная конструкция под паллеты и короба</p>
+          </div>
+        </article>
+        <article class="proto">
+          <div class="proto__media"><img src="img/proto-2.jpg" alt="Лоток-органайзер" loading="lazy">
+            <span class="proto__tag">Прототип 02</span></div>
+          <div class="proto__body">
+            <h3>Лоток-органайзер</h3>
+            <p>Секции под мелкий товар и комплектацию заказов</p>
+          </div>
+        </article>
+        <article class="proto">
+          <div class="proto__media"><img src="img/proto-3.jpg" alt="Мобильная тележка" loading="lazy">
+            <span class="proto__tag">Прототип 03</span></div>
+          <div class="proto__body">
+            <h3>Мобильная тележка</h3>
+            <p>Перемещение партий между зонами склада</p>
+          </div>
+        </article>
+        <article class="proto">
+          <div class="proto__media"><img src="img/proto-4.jpg" alt="Контейнер хранения" loading="lazy">
+            <span class="proto__tag">Прототип 04</span></div>
+          <div class="proto__body">
+            <h3>Контейнер хранения</h3>
+            <p>Закрытая тара для сезонного товара</p>
+          </div>
+        </article>
+        <article class="proto">
+          <div class="proto__media"><img src="img/proto-5.jpg" alt="Система ячеек" loading="lazy">
+            <span class="proto__tag">Прототип 05</span></div>
+          <div class="proto__body">
+            <h3>Система ячеек</h3>
+            <p>Модульные ячейки под размер товара</p>
+          </div>
+        </article>
+    </div>
+
+    <div class="proto-foot">
+      <a class="btn btn--accent" href="#contacts">Обсудить прототип</a>
+    </div>
+  </div>
+</section>
+
 
 
 
