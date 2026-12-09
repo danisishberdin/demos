@@ -891,6 +891,64 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 .tab.is-active{background:#08182B;border-color:#08182B}
 .calc-panel h3,.section__head h2,h1,h2,h3{color:#08182B}
 </style>
+<style>
+/* ================= ДИНАМИКА ================= */
+
+/* 1. фотофон героя: медленная смена кадров */
+.hero{position:relative;overflow:hidden;background:#08182B}
+.hero__bg{position:absolute;inset:-2%;z-index:0}
+.hero__bg span{
+  position:absolute;inset:0;background-size:cover;background-position:center;
+  opacity:0;animation:bgFade 32s infinite;transform:scale(1.04);
+  animation-timing-function:ease-in-out;
+}
+.hero__bg span:nth-child(1){animation-delay:0s}
+.hero__bg span:nth-child(2){animation-delay:8s}
+.hero__bg span:nth-child(3){animation-delay:16s}
+.hero__bg span:nth-child(4){animation-delay:24s}
+@keyframes bgFade{
+  0%{opacity:0;transform:scale(1.04)}
+  5%{opacity:.42}
+  25%{opacity:.42;transform:scale(1.09)}
+  33%{opacity:0;transform:scale(1.12)}
+  100%{opacity:0}
+}
+.hero__veil{position:absolute;inset:0;z-index:0;
+  background:linear-gradient(135deg,rgba(8,24,43,.92) 0%,rgba(11,34,57,.88) 55%,rgba(8,24,43,.94) 100%)}
+.hero__in{position:relative;z-index:2}
+
+/* 2. бегущая строка */
+.ticker{background:#0B2239;border-top:1px solid rgba(255,255,255,.08);
+  border-bottom:1px solid rgba(255,255,255,.08);overflow:hidden;padding:14px 0}
+.ticker--light{background:#fff;border-color:var(--line)}
+.ticker__row{display:flex;width:max-content;animation:tick 34s linear infinite}
+.ticker:hover .ticker__row{animation-play-state:paused}
+.ticker__row span{display:inline-flex;align-items:center;gap:26px;padding-right:26px;
+  font-family:"Montserrat",sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+  color:#9FC0DC;white-space:nowrap}
+.ticker--light .ticker__row span{color:var(--navy)}
+.ticker__row span::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* 3. появление блоков */
+[data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+[data-reveal].is-in{opacity:1;transform:none}
+
+/* 4. контраст на тёмном */
+.hero p{color:#D3E1EE}
+.hero__kicker{color:#A8C6DE}
+.why .label,.dealer .label,.why .eyebrow,.dealer .eyebrow{color:#8FB8D6}
+.why p,.dealer p{color:#D3E1EE}
+.why__item span,.adv li{color:#DCE8F3}
+.section__head p,.sub{color:#4A4F53}
+
+/* 5. лёгкая живость карточек */
+.card,.item,.tile,.step{transition:transform .25s ease,box-shadow .25s ease}
+@media(prefers-reduced-motion:reduce){
+  .hero__bg span,.ticker__row{animation:none}
+  [data-reveal]{opacity:1;transform:none}
+}
+</style>
 </head>
 
 <body>
@@ -1025,7 +1083,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 
 <!-- ================= ГАЛЕРЕЯ ОБЪЕКТОВ ================= -->
 
-<section class="section" id="objects">
+<section data-reveal class="section" id="objects">
 
   <div class="wrap">
 
@@ -1054,50 +1112,50 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
     <div class="grid" id="gallery">
 
             <article class="card" data-cat="logistics">
-        <div class="card__media"><span class="badge">Логистический РЦ</span><img src="img/obj-1.jpg" alt="Холодильный склад распределительного центра"></div>
-        <div class="card__body">
+        <div data-reveal class="card__media"><span class="badge">Логистический РЦ</span><img src="img/obj-1.jpg" alt="Холодильный склад распределительного центра"></div>
+        <div data-reveal class="card__body">
           <h3>Распределительный центр 3 200 м²</h3>
-          <div class="card__meta">Казань • Монтаж под ключ за 24 дня</div>
+          <div data-reveal class="card__meta">Казань • Монтаж под ключ за 24 дня</div>
           <ul class="specs"><li><b>Режим:</b> −18 °C</li><li><b>Панели:</b> PIR 100 мм</li><li><b>Площадь:</b> 3 200 м²</li></ul>
         </div>
       </article>
       <article class="card" data-cat="dairy">
-        <div class="card__media"><span class="badge">Сыры и молочка</span><img src="img/obj-2.jpg" alt="Камера созревания сыров"></div>
-        <div class="card__body">
+        <div data-reveal class="card__media"><span class="badge">Сыры и молочка</span><img src="img/obj-2.jpg" alt="Камера созревания сыров"></div>
+        <div data-reveal class="card__body">
           <h3>Комплекс созревания сыров (4 камеры)</h3>
-          <div class="card__meta">Татарстан • Высокоточное увлажнение Carel</div>
+          <div data-reveal class="card__meta">Татарстан • Высокоточное увлажнение Carel</div>
           <ul class="specs"><li><b>Режим:</b> +10…+12 °C</li><li><b>Влажность:</b> 88%</li><li><b>Камер:</b> 4</li></ul>
         </div>
       </article>
       <article class="card" data-cat="meat">
-        <div class="card__media"><span class="badge">Мясопереработка</span><img src="img/obj-3.jpg" alt="Камера охлаждения туш"></div>
-        <div class="card__body">
+        <div data-reveal class="card__media"><span class="badge">Мясопереработка</span><img src="img/obj-3.jpg" alt="Камера охлаждения туш"></div>
+        <div data-reveal class="card__body">
           <h3>Камера охлаждения туш с подвесными путями</h3>
-          <div class="card__meta">Нагрузка до 15 тонн мяса в сутки</div>
+          <div data-reveal class="card__meta">Нагрузка до 15 тонн мяса в сутки</div>
           <ul class="specs"><li><b>Режим:</b> −2…+2 °C</li><li><b>Монорельс:</b> 42 метра</li><li><b>Фермы:</b> усиленные</li></ul>
         </div>
       </article>
       <article class="card" data-cat="veg">
-        <div class="card__media"><span class="badge">Агрокомплекс</span><img src="img/obj-4.jpg" alt="Хранилище моркови и яблок"></div>
-        <div class="card__body">
+        <div data-reveal class="card__media"><span class="badge">Агрокомплекс</span><img src="img/obj-4.jpg" alt="Хранилище моркови и яблок"></div>
+        <div data-reveal class="card__body">
           <h3>Хранилище моркови и яблок 1 800 м³</h3>
-          <div class="card__meta">Поволжье • Сезонное хранение без потерь</div>
+          <div data-reveal class="card__meta">Поволжье • Сезонное хранение без потерь</div>
           <ul class="specs"><li><b>Режим:</b> +1…+3 °C</li><li><b>Объём:</b> 1 800 м³</li><li><b>Закладка:</b> 650 тонн</li></ul>
         </div>
       </article>
       <article class="card" data-cat="pharma">
-        <div class="card__media"><span class="badge">Фармацевтика</span><img src="img/obj-5.jpg" alt="Фарм-камера хранения лекарств"></div>
-        <div class="card__body">
+        <div data-reveal class="card__media"><span class="badge">Фармацевтика</span><img src="img/obj-5.jpg" alt="Фарм-камера хранения лекарств"></div>
+        <div data-reveal class="card__body">
           <h3>Фарм-камера хранения лекарств Polair</h3>
-          <div class="card__meta">Казань • 100% дублирование агрегатов</div>
+          <div data-reveal class="card__meta">Казань • 100% дублирование агрегатов</div>
           <ul class="specs"><li><b>Режим:</b> +2…+8 °C</li><li><b>Стандарт:</b> GDP / СанПиН</li><li><b>Резерв:</b> 2N</li></ul>
         </div>
       </article>
       <article class="card" data-cat="logistics">
-        <div class="card__media"><span class="badge">Дверные системы</span><img src="img/obj-6.jpg" alt="Откатные холодильные ворота"></div>
-        <div class="card__body">
+        <div data-reveal class="card__media"><span class="badge">Дверные системы</span><img src="img/obj-6.jpg" alt="Откатные холодильные ворота"></div>
+        <div data-reveal class="card__body">
           <h3>Откатные холодильные ворота 2.4 × 2.8 м</h3>
-          <div class="card__meta">Электрообогрев контура, отбойник из алюминия</div>
+          <div data-reveal class="card__meta">Электрообогрев контура, отбойник из алюминия</div>
           <ul class="specs"><li><b>Изоляция:</b> 100 мм</li><li><b>Тип:</b> Откатной</li><li><b>Привод:</b> автоматический</li></ul>
         </div>
       </article>
@@ -1142,7 +1200,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 
 <!-- ================= АНАТОМИЯ ================= -->
 
-<section class="section" id="anatomy">
+<section data-reveal class="section" id="anatomy">
 
   <div class="wrap">
 
@@ -1416,7 +1474,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 
 <!-- ================= О КОМПАНИИ + КОНТАКТЫ ================= -->
 
-<section class="section" id="about">
+<section data-reveal class="section" id="about">
 
   <div class="wrap">
 
@@ -1524,7 +1582,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 
 
 
-<section class="section" id="contacts">
+<section data-reveal class="section" id="contacts">
 
   <div class="wrap">
 
@@ -1624,7 +1682,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 
 <!-- ================= ФУТЕР ================= -->
 
-<section class="section" id="calc3d">
+<section data-reveal class="section" id="calc3d">
   <div class="wrap">
     <span class="label">Онлайн-расчёт</span>
     <h2>Рассчитайте стоимость холодильной камеры</h2>
@@ -1683,7 +1741,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
     </div>
   </div>
 </section>
-<section class="section" id="order-form-section">
+<section data-reveal class="section" id="order-form-section">
   <div class="wrap">
     <span class="label">Заявка</span>
     <h2>Обсудим вашу задачу</h2>
@@ -2446,6 +2504,21 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
     window.open("https://t.me/share/url?url=" + encodeURIComponent("https://phsk-holod.ru") +
                 "&text=" + encodeURIComponent(text()), "_blank");
   });
+})();
+</script>
+
+<script>
+(function(){
+  if (!("IntersectionObserver" in window)) {
+    document.querySelectorAll("[data-reveal]").forEach(function(el){ el.classList.add("is-in"); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting){ e.target.classList.add("is-in"); io.unobserve(e.target); }
+    });
+  }, {threshold:.12, rootMargin:"0px 0px -40px 0px"});
+  document.querySelectorAll("[data-reveal]").forEach(function(el){ io.observe(el); });
 })();
 </script>
 </body>
