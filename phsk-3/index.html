@@ -978,6 +978,68 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
   .why,.dealer{background-attachment:fixed}
 }
 </style>
+<style>
+/* ================= ДИНАМИКА v2 ================= */
+html{scroll-behavior:smooth}
+
+/* --- слайдшоу: 3 кадра, 5 секунд каждый, Ken Burns --- */
+.hero{position:relative;overflow:hidden;background:#08182B}
+.hero__bg{position:absolute;inset:-3%;z-index:0}
+.hero__bg span{
+  position:absolute;inset:0;background-size:cover;background-position:center;
+  opacity:0;animation:kbFade 15s ease-in-out infinite;will-change:opacity,transform;
+}
+.hero__bg span:nth-child(1){animation-delay:0s}
+.hero__bg span:nth-child(2){animation-delay:5s}
+.hero__bg span:nth-child(3){animation-delay:10s}
+@keyframes kbFade{
+  0%{opacity:0;transform:scale(1)}
+  4%{opacity:.55}
+  29%{opacity:.55;transform:scale(1.07)}
+  33%{opacity:0;transform:scale(1.1)}
+  100%{opacity:0;transform:scale(1.1)}
+}
+.hero__veil{position:absolute;inset:0;z-index:0;
+  background:linear-gradient(135deg,rgba(8,24,43,.92),rgba(11,34,57,.86) 55%,rgba(8,24,43,.94))}
+.hero .wrap{position:relative;z-index:2}
+
+/* --- бегущая строка --- */
+.ticker{background:#08182B;border-top:1px solid rgba(255,255,255,.08);
+  border-bottom:1px solid rgba(255,255,255,.08);overflow:hidden;padding:13px 0}
+.ticker__row{display:flex;width:max-content;animation:tick 30s linear infinite}
+.ticker:hover .ticker__row{animation-play-state:paused}
+.ticker__row span{display:inline-flex;align-items:center;gap:22px;padding-right:22px;
+  font-family:"Montserrat",sans-serif;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:#EAF3FA;white-space:nowrap}
+.ticker__row span::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold)}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* --- появление при скролле --- */
+[data-reveal]{opacity:0;transform:translateY(18px);
+  transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
+[data-reveal].is-in{opacity:1;transform:none}
+
+/* --- hover микроинтерактив --- */
+.card,.item,.tile,.step,.shot{transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+.card:hover,.item:hover,.tile:hover,.shot:hover{transform:translateY(-5px);
+  box-shadow:0 18px 40px rgba(8,24,43,.16)}
+.card img,.item img,.tile img,.shot img{transition:transform .5s cubic-bezier(.22,.61,.36,1)}
+.card:hover img,.item:hover img,.tile:hover img,.shot:hover img{transform:scale(1.05)}
+.card,.item,.tile{overflow:hidden}
+
+.btn{transition:transform .18s ease,background .18s ease,box-shadow .18s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.97)}
+
+/* --- доступность --- */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero__bg span,.ticker__row{animation:none}
+  .hero__bg span:first-child{opacity:.55}
+  [data-reveal]{opacity:1;transform:none;transition:none}
+  .card:hover,.item:hover,.tile:hover,.shot:hover{transform:none}
+}
+</style>
 </head>
 
 <body>
@@ -1074,7 +1136,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 
 <!-- ================= HERO ================= -->
 
-<section class="hero" id="top">
+<section class="hero" id="top"><div class="hero__bg"><span style="background-image:url('img/bg-1.jpg')"></span><span style="background-image:url('img/bg-2.jpg')"></span><span style="background-image:url('img/bg-3.jpg')"></span></div><div class="hero__veil"></div>
 
   <div class="wrap">
 
@@ -1094,11 +1156,11 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 
     <div class="stats">
 
-      <div class="stat"><b>12+</b><span>лет опыта</span></div>
+      <div class="stat"><b data-count="12" data-suffix="+">0</b><span>лет опыта</span></div>
 
-      <div class="stat"><b>350+</b><span>объектов сдано</span></div>
+      <div class="stat"><b data-count="350" data-suffix="+">0</b><span>объектов сдано</span></div>
 
-      <div class="stat"><b>3 года</b><span>официальной гарантии</span></div>
+      <div class="stat"><b data-count="3" data-suffix=" года">0</b><span>официальной гарантии</span></div>
 
       <div class="stat"><b>24/7</b><span>сервис</span></div>
 
@@ -1107,6 +1169,15 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
   </div>
 
 </section>
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__row">
+    <span>350+ сданных объектов</span><span>12 лет опыта</span><span>гарантия 3 года</span>
+    <span>монтаж под ключ</span><span>работаем по всей России</span>
+    <span>350+ сданных объектов</span><span>12 лет опыта</span><span>гарантия 3 года</span>
+    <span>монтаж под ключ</span><span>работаем по всей России</span>
+  </div>
+</div>
+
 
 
 
@@ -1118,7 +1189,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 
     <span class="label">Реализованные проекты</span>
 
-    <h2>Фотогалерея сданных объектов</h2>
+    <h2 data-reveal>Фотогалерея сданных объектов</h2>
 
     <div class="tabs" id="tabs">
 
@@ -1205,7 +1276,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 
     <span class="label">Как мы работаем</span>
 
-    <h2>От заявки до пуска за 5 шагов</h2>
+    <h2 data-reveal>От заявки до пуска за 5 шагов</h2>
 
     <div class="steps">
 
@@ -1235,7 +1306,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 
     <span class="label">Интерактивная схема</span>
 
-    <h2>Анатомия современной холодильной камеры</h2>
+    <h2 data-reveal>Анатомия современной холодильной камеры</h2>
 
     <div class="anatomy">
 
@@ -1363,7 +1434,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 
     <span class="label">Решения под задачи</span>
 
-    <h2>Категории оборудования</h2>
+    <h2 data-reveal>Категории оборудования</h2>
 
     <div class="cats">
 
@@ -1459,7 +1530,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 
       <span class="label">Статус и гарантии</span>
 
-      <h2>Официальный дилер завода «Технологии холода»</h2>
+      <h2 data-reveal>Официальный дилер завода «Технологии холода»</h2>
 
       <p style="margin-top:18px">Работаем напрямую с производителем: заводские цены, аттестованный монтаж
 
@@ -1509,7 +1580,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 
     <span class="label">О компании</span>
 
-    <h2>ПХСК Холод — производство и монтаж в Казани</h2>
+    <h2 data-reveal>ПХСК Холод — производство и монтаж в Казани</h2>
 
     <p class="sub">Собственное производство сэндвич-панелей, инженерный отдел и монтажные бригады.
 
@@ -1529,7 +1600,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 
     <span class="label">Вопросы</span>
 
-    <h2>Часто задаваемые вопросы</h2>
+    <h2 data-reveal>Часто задаваемые вопросы</h2>
 
     <div class="faq">
 
@@ -1617,7 +1688,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 
     <span class="label">Контакты</span>
 
-    <h2>Обсудим вашу задачу</h2>
+    <h2 data-reveal>Обсудим вашу задачу</h2>
 
     <p class="sub" style="margin-top:12px">Позвоните или оставьте заявку — инженер перезвонит
 
@@ -1714,11 +1785,11 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 <section data-reveal class="section" id="calc3d">
   <div class="wrap">
     <span class="label">Онлайн-расчёт</span>
-    <h2>Рассчитайте стоимость холодильной камеры</h2>
+    <h2 data-reveal>Рассчитайте стоимость холодильной камеры</h2>
     <p class="sub">15 000 ₽ за 1 м³. Панели сохраняют размер при любой длине камеры.</p>
 
     <div class="calc3d-grid">
-      <div class="scene" id="scene">
+      <div class="scene" data-reveal id="scene">
         <div class="camera-wrapper" id="cameraWrapper">
           <div class="room" id="room">
             <div class="face wall back"></div>
@@ -1743,7 +1814,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
         </div>
       </div>
 
-      <div class="calc-panel">
+      <div class="calc-panel" data-reveal>
         <h3>Параметры камеры</h3>
 
         <div class="slider">
@@ -1773,7 +1844,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 <section data-reveal class="section" id="order-form-section">
   <div class="wrap">
     <span class="label">Заявка</span>
-    <h2>Обсудим вашу задачу</h2>
+    <h2 data-reveal>Обсудим вашу задачу</h2>
     <p class="sub">Расчёт из калькулятора уже подставлен — проверьте параметры и отправьте в удобный мессенджер.</p>
 
     <div class="form-grid">
@@ -2536,18 +2607,53 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 })();
 </script>
 
+
+
 <script>
 (function(){
-  if (!("IntersectionObserver" in window)) {
-    document.querySelectorAll("[data-reveal]").forEach(function(el){ el.classList.add("is-in"); });
-    return;
+  "use strict";
+
+  /* счётчики */
+  var counters = document.querySelectorAll("[data-count]");
+  function animate(el){
+    var target = parseFloat(el.getAttribute("data-count"));
+    var suffix = el.getAttribute("data-suffix") || "";
+    var dur = 1200, start = null;
+    function step(ts){
+      if (!start) start = ts;
+      var p = Math.min(1, (ts - start) / dur);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased) + suffix;
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
   }
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if (e.isIntersecting){ e.target.classList.add("is-in"); io.unobserve(e.target); }
+
+  if (!("IntersectionObserver" in window)){
+    counters.forEach(function(el){
+      el.textContent = el.getAttribute("data-count") + (el.getAttribute("data-suffix") || "");
     });
-  }, {threshold:.12, rootMargin:"0px 0px -40px 0px"});
-  document.querySelectorAll("[data-reveal]").forEach(function(el){ io.observe(el); });
+  } else {
+    var co = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ animate(e.target); co.unobserve(e.target); }
+      });
+    }, {threshold:.4});
+    counters.forEach(function(el){ co.observe(el); });
+
+    /* появление блоков */
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add("is-in"); io.unobserve(e.target); }
+      });
+    }, {threshold:.12, rootMargin:"0px 0px -40px 0px"});
+    document.querySelectorAll("[data-reveal]").forEach(function(el){ io.observe(el); });
+  }
+
+  /* если анимации отключены — сразу показываем */
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    document.querySelectorAll("[data-reveal]").forEach(function(el){ el.classList.add("is-in"); });
+  }
 })();
 </script>
 </body>
