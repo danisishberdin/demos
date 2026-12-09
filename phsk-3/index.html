@@ -1276,6 +1276,12 @@ html{scroll-behavior:smooth}
   .footer-bg span:first-child{opacity:.4}
 }
 </style>
+<style>
+/* в разделе прототипов осталось две карточки */
+.proto-grid{grid-template-columns:1fr !important;gap:20px !important;max-width:900px}
+@media(min-width:760px){.proto-grid{grid-template-columns:1fr 1fr !important}}
+.proto__media img{aspect-ratio:16/11}
+</style>
 </head>
 
 <body>
@@ -1826,30 +1832,9 @@ html{scroll-behavior:smooth}
             <p>Разборная конструкция под паллеты и короба</p>
           </div>
         </article>
-        <article class="proto">
-          <div class="proto__media"><img src="img/proto-2.jpg" alt="Лоток-органайзер" loading="lazy">
-            <span class="proto__tag">Прототип 02</span></div>
-          <div class="proto__body">
-            <h3>Лоток-органайзер</h3>
-            <p>Секции под мелкий товар и комплектацию заказов</p>
-          </div>
-        </article>
-        <article class="proto">
-          <div class="proto__media"><img src="img/proto-3.jpg" alt="Мобильная тележка" loading="lazy">
-            <span class="proto__tag">Прототип 03</span></div>
-          <div class="proto__body">
-            <h3>Мобильная тележка</h3>
-            <p>Перемещение партий между зонами склада</p>
-          </div>
-        </article>
-        <article class="proto">
-          <div class="proto__media"><img src="img/proto-4.jpg" alt="Контейнер хранения" loading="lazy">
-            <span class="proto__tag">Прототип 04</span></div>
-          <div class="proto__body">
-            <h3>Контейнер хранения</h3>
-            <p>Закрытая тара для сезонного товара</p>
-          </div>
-        </article>
+        
+        
+        
         <article class="proto">
           <div class="proto__media"><img src="img/proto-5.jpg" alt="Система ячеек" loading="lazy">
             <span class="proto__tag">Прототип 05</span></div>
