@@ -2429,7 +2429,8 @@ html{scroll-behavior:smooth}
 
       var text = "Здравствуйте! Заявка с сайта ПХСК холод.\n" +
         "Имя: " + name + "\n" +
-        "Телефон: " + phone + "\n\n" +
+        "Телефон: " + phone + "\n" +
+        "Задача: " + ((document.getElementById("problemType") || {}).value || "не выбрана") + "\n\n" +
         (commentEl.value ? commentEl.value + "\n\n" : "") +
         "Комментарий клиента: " + (commentEl.value || "—");
 
