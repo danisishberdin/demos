@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ПРОМХОЛОД — дизайн-система</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+/* ============================================================
+   ПАЛИТРА И ТОКЕНЫ
+   ============================================================ */
+:root{
+  /* Primary Blue — «Холод» */
+  --blue-300:#6FBBE3;
+  --blue-400:#4FA4D3;
+  --blue-600:#2E7CAB;
+  --blue-700:#1E5A8A;
+  --blue-900:#12395A;
+  --grad-blue:linear-gradient(135deg,#4FA4D3 0%,#1E5A8A 100%);
+
+  /* Accent Burgundy — «Склад» (только CTA) */
+  --burgundy:#821936;
+  --burgundy-hover:#6B1429;
+  --burgundy-soft:#F6E9ED;
+
+  /* Industrial Silver — «Пром» */
+  --silver:#9EA4A9;
+  --silver-200:#C9CED2;
+  --silver-100:#EDF0F2;
+
+  /* Base */
+  --ink:#111111;
+  --ink-70:#4A4F53;
+  --ink-50:#71787D;
+
+  /* Backgrounds */
+  --bg:#FFFFFF;
+  --bg-ice:#F4F8FB;
+
+  /* Служебное */
+  --r-sm:8px; --r:12px; --r-lg:16px;
+  --pad: 20px;
+  --sh:0 4px 16px rgba(17,17,17,.06);
+  --sh-h:0 10px 28px rgba(17,17,17,.10);
+  --font-head:"Montserrat",sans-serif;
+  --font-body:"Inter",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--font-head);letter-spacing:-.02em;margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--pad)}
+.sec{padding:56px 0;border-bottom:1px solid var(--silver-100)}
+.sec--ice{background:var(--bg-ice)}
+.num{font-family:var(--font-head);font-size:12px;letter-spacing:.16em;color:var(--silver);
+  text-transform:uppercase;margin-bottom:8px}
+h2{font-size:clamp(22px,4vw,32px);font-weight:800;color:var(--ink)}
+p.lead{color:var(--ink-70);margin:10px 0 0;max-width:760px}
+
+/* ================= ПАЛИТРА ================= */
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:24px}
+.sw{border:1px solid var(--silver-100);border-radius:var(--r);overflow:hidden;background:#fff}
+.sw__chip{height:88px}
+.sw__body{padding:10px 12px}
+.sw__body b{display:block;font-size:13.5px;font-family:var(--font-head)}
+.sw__body span{display:block;font-size:12px;color:var(--ink-50);font-family:ui-monospace,monospace}
+.grad{background:var(--grad-blue)}
+
+/* ================= ТИПОГРАФИКА ================= */
+.type-row{display:grid;gap:18px;margin-top:24px}
+.type-sample{border-left:3px solid var(--blue-400);padding-left:16px}
+.type-sample .meta{font-size:12px;color:var(--ink-50);font-family:ui-monospace,monospace;margin-bottom:6px}
+.h-hero{font-family:var(--font-head);font-weight:800;font-size:clamp(26px,5vw,44px);line-height:1.08;
+  letter-spacing:-.02em}
+.h-sec{font-family:var(--font-head);font-weight:800;font-size:clamp(20px,3.4vw,28px);line-height:1.16}
+.h-card{font-family:var(--font-head);font-weight:700;font-size:17px}
+.t-body{font-size:16px;color:var(--ink-70)}
+.t-small{font-size:13px;color:var(--ink-50)}
+
+/* ================= КНОПКИ ================= */
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:15px 26px;border-radius:var(--r-sm);font-family:var(--font-head);font-size:15px;
+  font-weight:700;cursor:pointer;border:1.5px solid transparent;transition:all .2s ease;
+  text-decoration:none}
+.btn--cta{background:var(--burgundy);color:#fff;box-shadow:0 6px 18px rgba(130,25,54,.22)}
+.btn--cta:hover{background:var(--burgundy-hover);transform:translateY(-2px);
+  box-shadow:0 12px 26px rgba(130,25,54,.28)}
+.btn--sec{background:transparent;color:var(--blue-700);border-color:var(--blue-400)}
+.btn--sec:hover{background:rgba(79,164,211,.08);border-color:var(--blue-600);transform:translateY(-1px)}
+.btn--ghost{background:#fff;color:var(--ink);border-color:var(--silver-200)}
+.btn--ghost:hover{border-color:var(--silver);background:var(--bg-ice)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+
+/* ================= КАРТОЧКИ ================= */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:24px}
+.card{background:#fff;border:1px solid var(--silver);border-radius:var(--r-lg);overflow:hidden;
+  box-shadow:var(--sh);transition:box-shadow .2s,transform .2s}
+.card:hover{box-shadow:var(--sh-h);transform:translateY(-2px)}
+.card__media{position:relative}
+.card__media img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.card__temp{position:absolute;left:12px;top:12px;background:#E7F3FA;color:var(--blue-700);
+  font-family:var(--font-head);font-size:12px;font-weight:700;padding:6px 10px;border-radius:6px}
+.card__body{padding:16px 18px 18px}
+.card__body h3{font-size:17px;font-weight:700;font-family:var(--font-head)}
+.card__body p{margin:6px 0 0;font-size:14px;color:var(--ink-70)}
+.spec{margin-top:14px;border-top:1px solid var(--silver-100);padding-top:12px}
+.spec div{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:4px 0}
+.spec span{color:var(--ink-50)}
+.spec b{font-weight:600;color:var(--ink)}
+.card__btn{margin-top:14px;width:100%}
+
+/* ================= БЕЙДЖИ ================= */
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.badge-t{background:#E7F3FA;color:var(--blue-700);font-family:var(--font-head);font-size:12.5px;
+  font-weight:700;padding:6px 11px;border-radius:6px}
+.badge-s{background:var(--silver-100);color:var(--ink-70);font-size:12.5px;padding:6px 11px;
+  border-radius:6px}
+.badge-b{background:var(--burgundy-soft);color:var(--burgundy);font-family:var(--font-head);
+  font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:6px}
+
+/* ================= ГЕРОЙ ================= */
+.hero{background:var(--grad-blue);color:#fff;border-radius:var(--r-lg);padding:34px 26px;margin-top:22px}
+.hero h1{margin:0;font-family:var(--font-head);font-weight:800;text-transform:uppercase;
+  font-size:clamp(22px,4.6vw,38px);line-height:1.1}
+.hero p{margin:14px 0 0;color:#D9ECF7;max-width:560px;font-size:15px}
+.hero .btns{margin-top:22px}
+.hero .btn--cta{box-shadow:0 8px 20px rgba(0,0,0,.18)}
+
+/* ================= ТЁМНЫЙ БЛОК ================= */
+.dark{background:var(--ink);color:#fff;border-radius:var(--r-lg);padding:30px 26px;margin-top:22px}
+.dark h3{font-size:20px;font-weight:800}
+.dark p{color:#B9BFC4;font-size:14.5px;margin:10px 0 0}
+.dark .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:20px}
+.dark .cell{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+  border-radius:var(--r);padding:14px}
+.dark .cell b{font-family:var(--font-head);font-size:14.5px}
+.dark .cell span{display:block;color:#B9BFC4;font-size:13px;margin-top:4px}
+
+/* ================= КОД ================= */
+pre{background:#0D1117;color:#E6EDF3;border-radius:var(--r);padding:18px;overflow:auto;
+  font-size:12.5px;line-height:1.65;margin-top:20px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.tok-c{color:#8B949E}
+.tok-v{color:#79C0FF}
+.tok-k{color:#FFA657}
+
+/* ================= ТАБЛИЦА ПРАВИЛ ================= */
+table{width:100%;border-collapse:collapse;margin-top:20px;font-size:14px}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--silver-100);vertical-align:top}
+th{font-family:var(--font-head);font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink-50);font-weight:700}
+td b{font-weight:600}
+
+@media(min-width:760px){
+  :root{--pad:32px}
+  .sec{padding:72px 0}
+  .hero{padding:52px 48px}
+  .type-row{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap sec">
+  <div class="num">Дизайн-система · v1</div>
+  <h1 style="font-size:clamp(26px,5vw,40px);font-weight:800">ПРОМХОЛОД — цвет, шрифт, элементы</h1>
+  <p class="lead">Палитра собрана из логотипа: металлический серый «ПРОМ», ледяной синий «ХОЛОД»,
+  бордовый «склад-комплект». В вебе каждый цвет получил одну роль — чтобы страница не пестрела.</p>
+</div>
+
+<!-- ================= 1. ПАЛИТРА ================= -->
+<section class="sec sec--ice">
+  <div class="wrap">
+    <div class="num">01</div>
+    <h2>Цветовая система</h2>
+    <p class="lead">Пять групп. Синий — основа, бордовый — только кнопка действия,
+    серый — каркас, графит — текст и тёмные блоки, белый и ледяной — фоны.</p>
+
+    <div class="swatches">
+      <div class="sw"><div class="sw__chip grad"></div><div class="sw__body">
+        <b>Primary Blue</b><span>#4FA4D3 → #1E5A8A</span></div></div>
+      <div class="sw"><div class="sw__chip" style="background:#1E5A8A"></div><div class="sw__body">
+        <b>Blue Deep</b><span>#1E5A8A</span></div></div>
+      <div class="sw"><div class="sw__chip" style="background:#821936"></div><div class="sw__body">
+        <b>Accent Burgundy</b><span>#821936</span></div></div>
+      <div class="sw"><div class="sw__chip" style="background:#9EA4A9"></div><div class="sw__body">
+        <b>Industrial Silver</b><span>#9EA4A9</span></div></div>
+      <div class="sw"><div class="sw__chip" style="background:#111111"></div><div class="sw__body">
+        <b>Dark Base</b><span>#111111</span></div></div>
+      <div class="sw"><div class="sw__chip" style="background:#F4F8FB;border-bottom:1px solid #E3EAEF"></div>
+        <div class="sw__body"><b>Ice Background</b><span>#F4F8FB</span></div></div>
+    </div>
+
+    <table>
+      <tr><th>Цвет</th><th>Где применять</th><th>Где нельзя</th></tr>
+      <tr><td><b>Синий</b></td><td>Заголовки, иконки, ссылки, бейджи температур</td>
+        <td>Крупные заливки на всю ширину</td></tr>
+      <tr><td><b>Бордовый</b></td><td>Только главные кнопки: «Оставить заявку», «Запросить расчёт»</td>
+        <td>Фоны блоков, второстепенные кнопки, иконки</td></tr>
+      <tr><td><b>Серебристый</b></td><td>Обводки карточек, плашки характеристик, разделители</td>
+        <td>Текст — контраст недостаточный</td></tr>
+      <tr><td><b>Графит</b></td><td>Основной текст, тёмные блоки гарантий, подвал</td>
+        <td>Мелкий текст на ледяном фоне — хуже читается, чем #4A4F53</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ================= 2. ТИПОГРАФИКА ================= -->
+<section class="sec">
+  <div class="wrap">
+    <div class="num">02</div>
+    <h2>Типографика</h2>
+    <p class="lead">Montserrat в заголовках — плотный, техничный. Inter в тексте — читается на любом экране.
+    Оба с кириллицей и лежат на сервере, без обращения к Google.</p>
+
+    <div class="type-row">
+      <div class="type-sample">
+        <div class="meta">Montserrat 800 · 44/1.08 · капс</div>
+        <div class="h-hero">Промышленный холод под ключ</div>
+      </div>
+      <div class="type-sample">
+        <div class="meta">Montserrat 800 · 28/1.16</div>
+        <div class="h-sec">Фотогалерея сданных объектов</div>
+      </div>
+      <div class="type-sample">
+        <div class="meta">Montserrat 700 · 17/1.3</div>
+        <div class="h-card">Камера охлаждения туш</div>
+      </div>
+      <div class="type-sample">
+        <div class="meta">Inter 400 · 16/1.6</div>
+        <div class="t-body">Проектирование, производство сэндвич-панелей PIR/PUR, сборка камер
+        от 10 до 15 000 м³.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3. КНОПКИ ================= -->
+<section class="sec sec--ice">
+  <div class="wrap">
+    <div class="num">03</div>
+    <h2>Кнопки</h2>
+    <p class="lead">Бордовая — одна на экран. Если бордовых две, акцент перестаёт работать.</p>
+
+    <div class="btns">
+      <a class="btn btn--cta" href="#">Оставить заявку</a>
+      <a class="btn btn--sec" href="#">Запросить расчёт</a>
+      <a class="btn btn--ghost" href="#">Скачать PDF</a>
+      <button class="btn btn--cta" disabled>Отправлено</button>
+    </div>
+
+    <pre><code><span class="tok-c">/* главная кнопка — бордовая, только она */</span>
+.btn--cta {
+  <span class="tok-k">background</span>: <span class="tok-v">var(--burgundy)</span>;        <span class="tok-c">/* #821936 */</span>
+  <span class="tok-k">color</span>: <span class="tok-v">#fff</span>;
+  <span class="tok-k">border-radius</span>: <span class="tok-v">8px</span>;
+  <span class="tok-k">padding</span>: <span class="tok-v">15px 26px</span>;
+  <span class="tok-k">font-family</span>: <span class="tok-v">"Montserrat", sans-serif</span>;
+  <span class="tok-k">font-weight</span>: <span class="tok-v">700</span>;
+}
+.btn--cta:hover {
+  <span class="tok-k">background</span>: <span class="tok-v">var(--burgundy-hover)</span>;   <span class="tok-c">/* #6B1429 */</span>
+  <span class="tok-k">transform</span>: <span class="tok-v">translateY(-2px)</span>;
+}
+
+<span class="tok-c">/* вторичная — обводка синим */</span>
+.btn--sec {
+  <span class="tok-k">background</span>: <span class="tok-v">transparent</span>;
+  <span class="tok-k">color</span>: <span class="tok-v">var(--blue-700)</span>;
+  <span class="tok-k">border</span>: <span class="tok-v">1.5px solid var(--blue-400)</span>;
+}</code></pre>
+  </div>
+</section>
+
+<!-- ================= 4. ГЕРОЙ ================= -->
+<section class="sec">
+  <div class="wrap">
+    <div class="num">04</div>
+    <h2>Главный экран</h2>
+    <p class="lead">Тёмно-синий градиент, крупный капс, две кнопки: бордовая и прозрачная с обводкой.</p>
+
+    <div class="hero">
+      <h1>Промышленный холод и камеры под ключ</h1>
+      <p>Проектирование, производство панелей PIR/PUR, сборка камер от 10 до 15 000 м³
+      в Казани и по всей России.</p>
+      <div class="btns">
+        <a class="btn btn--cta" href="#">Рассчитать стоимость</a>
+        <a class="btn btn--sec" style="color:#fff;border-color:rgba(255,255,255,.6)" href="#">Замер бесплатно</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5. КАРТОЧКИ ================= -->
+<section class="sec sec--ice">
+  <div class="wrap">
+    <div class="num">05</div>
+    <h2>Карточки оборудования</h2>
+    <p class="lead">Белый фон, обводка серебристым #9EA4A9, лёгкая тень. Температура — голубым бейджем.</p>
+
+    <div class="cards">
+      <article class="card">
+        <div class="card__media">
+          <img src="card.jpg" alt="Промышленный холодильник">
+          <span class="card__temp">−18 °C</span>
+        </div>
+        <div class="card__body">
+          <h3>Промышленные холодильники</h3>
+          <p>Нержавейка, вентиляторное охлаждение, объём от 600 до 2000+ л.</p>
+          <div class="spec">
+            <div><span>Объём</span><b>600–2000 л</b></div>
+            <div><span>Панели</span><b>PIR 80 мм</b></div>
+          </div>
+          <a class="btn btn--cta card__btn" href="#">Запросить цены</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card__media">
+          <img src="card.jpg" alt="Бонеты">
+          <span class="card__temp">0 … +6 °C</span>
+        </div>
+        <div class="card__body">
+          <h3>Бонеты</h3>
+          <p>Открытая выкладка, подбор по размеру и RAL, подсветка и корзины.</p>
+          <div class="spec">
+            <div><span>Режим</span><b>0…+6 °C</b></div>
+            <div><span>Стекло</span><b>триплекс</b></div>
+          </div>
+          <a class="btn btn--sec card__btn" href="#">Запросить цены</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card__media">
+          <img src="card.jpg" alt="Лари">
+          <span class="card__temp">−25 °C</span>
+        </div>
+        <div class="card__body">
+          <h3>Лари</h3>
+          <p>Минимальные потери холода, колёса и корзины в комплекте.</p>
+          <div class="spec">
+            <div><span>Режим</span><b>−18…−25 °C</b></div>
+            <div><span>Изоляция</span><b>100 мм</b></div>
+          </div>
+          <a class="btn btn--sec card__btn" href="#">Запросить цены</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 6. БЕЙДЖИ ================= -->
+<section class="sec">
+  <div class="wrap">
+    <div class="num">06</div>
+    <h2>Бейджи и плашки</h2>
+    <p class="lead">Голубой — температура и режимы. Серый — технические характеристики.
+    Бордовый — только статусные отметки, не чаще одной на экран.</p>
+    <div class="badges">
+      <span class="badge-t">−18 °C</span>
+      <span class="badge-t">+2…+8 °C</span>
+      <span class="badge-t">PIR 100 мм</span>
+      <span class="badge-s">Монорельс 42 м</span>
+      <span class="badge-s">Влажность 88%</span>
+      <span class="badge-s">3 200 м²</span>
+      <span class="badge-b">Под ключ</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 7. ТЁМНЫЙ БЛОК ================= -->
+<section class="sec sec--ice">
+  <div class="wrap">
+    <div class="num">07</div>
+    <h2>Тёмные блоки</h2>
+    <p class="lead">Графит #111111 для гарантий, преимуществ и подвала. Внутри — карточки
+    с прозрачностью 6%.</p>
+
+    <div class="dark">
+      <h3>Отвечаем за поставку от завода до запуска</h3>
+      <p>Работаем напрямую с проверенными заводами, отбираем то, что работает годами.</p>
+      <div class="row">
+        <div class="cell"><b>Прямые цены</b><span>Без посредников</span></div>
+        <div class="cell"><b>Гарантия 3 года</b><span>Оборудование и монтаж</span></div>
+        <div class="cell"><b>Монтаж</b><span>Аттестованные инженеры</span></div>
+        <div class="cell"><b>Сервис 24/7</b><span>Склад запчастей</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 8. CSS ================= -->
+<section class="sec">
+  <div class="wrap">
+    <div class="num">08</div>
+    <h2>CSS-переменные</h2>
+    <p class="lead">Скопируй в начало стилей — дальше верстальщик работает только с токенами.</p>
+
+    <pre><code><span class="tok-k">:root</span> {
+  <span class="tok-c">/* Primary Blue — «Холод» */</span>
+  <span class="tok-k">--blue-300</span>: <span class="tok-v">#6FBBE3</span>;
+  <span class="tok-k">--blue-400</span>: <span class="tok-v">#4FA4D3</span>;
+  <span class="tok-k">--blue-600</span>: <span class="tok-v">#2E7CAB</span>;
+  <span class="tok-k">--blue-700</span>: <span class="tok-v">#1E5A8A</span>;
+  <span class="tok-k">--blue-900</span>: <span class="tok-v">#12395A</span>;
+  <span class="tok-k">--grad-blue</span>: <span class="tok-v">linear-gradient(135deg, #4FA4D3 0%, #1E5A8A 100%)</span>;
+
+  <span class="tok-c">/* Accent Burgundy — «Склад», только CTA */</span>
+  <span class="tok-k">--burgundy</span>: <span class="tok-v">#821936</span>;
+  <span class="tok-k">--burgundy-hover</span>: <span class="tok-v">#6B1429</span>;
+  <span class="tok-k">--burgundy-soft</span>: <span class="tok-v">#F6E9ED</span>;
+
+  <span class="tok-c">/* Industrial Silver — «Пром» */</span>
+  <span class="tok-k">--silver</span>: <span class="tok-v">#9EA4A9</span>;
+  <span class="tok-k">--silver-200</span>: <span class="tok-v">#C9CED2</span>;
+  <span class="tok-k">--silver-100</span>: <span class="tok-v">#EDF0F2</span>;
+
+  <span class="tok-c">/* Base */</span>
+  <span class="tok-k">--ink</span>: <span class="tok-v">#111111</span>;
+  <span class="tok-k">--ink-70</span>: <span class="tok-v">#4A4F53</span>;
+  <span class="tok-k">--ink-50</span>: <span class="tok-v">#71787D</span>;
+
+  <span class="tok-c">/* Backgrounds */</span>
+  <span class="tok-k">--bg</span>: <span class="tok-v">#FFFFFF</span>;
+  <span class="tok-k">--bg-ice</span>: <span class="tok-v">#F4F8FB</span>;
+
+  <span class="tok-c">/* Форма и тени */</span>
+  <span class="tok-k">--r-sm</span>: <span class="tok-v">8px</span>;
+  <span class="tok-k">--r</span>: <span class="tok-v">12px</span>;
+  <span class="tok-k">--r-lg</span>: <span class="tok-v">16px</span>;
+  <span class="tok-k">--sh</span>: <span class="tok-v">0 4px 16px rgba(17,17,17,.06)</span>;
+  <span class="tok-k">--sh-h</span>: <span class="tok-v">0 10px 28px rgba(17,17,17,.10)</span>;
+
+  <span class="tok-c">/* Шрифты */</span>
+  <span class="tok-k">--font-head</span>: <span class="tok-v">"Montserrat", sans-serif</span>;
+  <span class="tok-k">--font-body</span>: <span class="tok-v">"Inter", sans-serif</span>;
+}</code></pre>
+  </div>
+</section>
+
+<footer style="background:var(--ink);color:#9EA4A9;padding:36px 0;font-size:13.5px">
+  <div class="wrap">ПРОМХОЛОД · дизайн-система v1 · палитра из логотипа, применённая в вебе</div>
+</footer>
+
+</body>
+</html>
