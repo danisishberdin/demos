@@ -1217,6 +1217,26 @@ html{scroll-behavior:smooth}
 @media(min-width:1024px){.proto-grid{grid-template-columns:repeat(3,1fr)}
   .proto:nth-child(4),.proto:nth-child(5){grid-column:span 1}}
 </style>
+<style>
+/* категории оборудования в стиле этапов */
+#equipment.process-dark{padding:clamp(56px,7vw,96px) 0 !important}
+#equipment > .wrap{position:relative;z-index:2}
+#equipment h2{color:#fff !important}
+#equipment .label{color:#8FB8D6 !important}
+#equipment .cat{
+  background:#FFFFFF !important;
+  border:1px solid rgba(255,255,255,.55) !important;
+  border-radius:12px !important;
+  box-shadow:0 14px 34px rgba(0,0,0,.35) !important;
+  overflow:hidden;
+}
+#equipment .cat:hover{transform:translateY(-5px)}
+#equipment .cat__body h3{color:#08182B !important;font-weight:800}
+#equipment .cat__body li,#equipment .cat__body ul{color:#4A5567 !important}
+#equipment .cat__body{background:#fff}
+#equipment .cat img{transition:transform .5s ease}
+#equipment .cat:hover img{transform:scale(1.05)}
+</style>
 </head>
 
 <body>
@@ -1663,7 +1683,7 @@ html{scroll-behavior:smooth}
 
 <!-- ================= КАТЕГОРИИ ================= -->
 
-<section class="section section--grey" id="equipment">
+<section class="section process-dark" id="equipment"><div class="proc-bg"><span style="background-image:url('img/hero-4.jpg')"></span><span style="background-image:url('img/hero-5.jpg')"></span><span style="background-image:url('img/hero-1.jpg')"></span><span style="background-image:url('img/hero-2.jpg')"></span><span style="background-image:url('img/hero-3.jpg')"></span></div><div class="proc-veil"></div>
 
   <div class="wrap">
 
