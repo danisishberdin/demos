@@ -671,9 +671,16 @@ body{color:#111111}
 
 
 
+
 <style>
 /* ==========================================================
-   3D-КАЛЬКУЛЯТОР v7
+   3D-КАЛЬКУЛЯТОР v8 — финальная версия
+   ----------------------------------------------------------
+   Текстуры панелей управляются CSS-переменными:
+   --scale-x, --scale-y, --scale-z — коэффициенты растяжения комнаты.
+   Ширина одной панели в CSS: calc(50px / var(--scale-x)).
+   Стопы градиента заданы В ПРОЦЕНТАХ, поэтому шов не «выпадает»
+   даже при микроскопической плитке.
    ========================================================== */
 #calc3d{background:#F4F8FB}
 .calc3d-grid{display:grid;gap:22px;margin-top:26px}
@@ -686,7 +693,7 @@ body{color:#111111}
   perspective:2000px;
 }
 
-/* обёртка камеры: zoom-out и плавность */
+/* камера: плавный zoom-out */
 .camera-wrapper{
   transform-style:preserve-3d;
   transform-origin:center center;
@@ -696,6 +703,7 @@ body{color:#111111}
 
 .room{
   --bw:300px; --bh:180px; --bd:240px;
+  --scale-x:1; --scale-y:1; --scale-z:1;
   position:relative;width:0;height:0;
   transform-style:preserve-3d;
   transform-origin:50% 50%;
@@ -705,26 +713,36 @@ body{color:#111111}
 }
 .face{position:absolute;backface-visibility:hidden;transform-origin:center center}
 
-/* ---------- панели ---------- */
+/* ---------- панели PIR ---------- */
+/* градиент: 96% — тело панели, 4% — шов. В процентах, не в пикселях */
 .wall{
   background-color:#cbd5e1;
   background-image:
-    linear-gradient(105deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,.05) 45%,rgba(0,0,0,.16) 100%),
+    linear-gradient(105deg,rgba(255,255,255,.45) 0%,rgba(255,255,255,.05) 45%,rgba(0,0,0,.14) 100%),
     repeating-linear-gradient(90deg,
-      rgba(255,255,255,0) 0 46px,
-      #a0aec0 46px 48px);
-  background-size:100% 100%, 48px 100%;
+      #cbd5e1 0 96%,
+      #94a3b8 96% 100%);
+  /* ширина плитки = 50px в мировом масштабе; max() не даёт уйти в 0 */
+  background-size:100% 100%, max(4px, calc(50px / var(--scale-x))) 100%;
+  background-repeat:repeat;
   box-shadow:
     inset 0 0 20px rgba(0,0,0,.28),
     inset 0 0 2px rgba(255,255,255,.55),
     inset 0 0 0 1px rgba(30,90,138,.22);
 }
+/* боковые стены тянутся по глубине */
+.wall--side{
+  background-size:100% 100%, max(4px, calc(50px / var(--scale-z))) 100%;
+}
+
+/* ---------- пол: бетон, паттерн не зависит от масштаба ---------- */
 .floor{
   background-color:#6f767c;
   background-image:
-    repeating-linear-gradient(90deg,rgba(0,0,0,.16) 0 2px,transparent 2px 96px),
-    repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 2px,transparent 2px 80px),
+    repeating-linear-gradient(90deg,#5f666c 0 2px,#6f767c 2px 96px),
+    repeating-linear-gradient(0deg,#5f666c 0 2px,#6f767c 2px 80px),
     radial-gradient(120% 120% at 28% 18%,#939ba1 0%,#767d83 55%,#5b6268 100%);
+  background-size:96px 96px, 96px 96px, 100% 100%;
   box-shadow:inset 0 0 70px rgba(0,0,0,.55);
 }
 .roof{
@@ -732,6 +750,7 @@ body{color:#111111}
   box-shadow:inset 0 0 36px rgba(30,90,138,.14), 0 0 0 1px rgba(30,90,138,.16);
 }
 
+/* ---------- геометрия ---------- */
 .back{
   width:var(--bw);height:var(--bh);
   left:calc(var(--bw) / -2);top:calc(var(--bh) / -2);
@@ -768,7 +787,7 @@ body{color:#111111}
   filter:brightness(.95);
 }
 
-/* ---------- дверь по центру, без шва снизу ---------- */
+/* ---------- дверь ---------- */
 .door-wrap{
   position:absolute;left:0;top:0;width:0;height:0;
   transform-style:preserve-3d;
@@ -779,9 +798,10 @@ body{color:#111111}
   width:48px;height:120px;
   transform-origin:center bottom;
   background-color:#334155;
-  background-image:repeating-linear-gradient(90deg,#334155 0 10px,#2b3747 10px 12px);
+  background-image:repeating-linear-gradient(90deg,#334155 0 88%,#26303f 88% 100%);
+  background-size:12px 100%;
   border:2px solid #1e293b;
-  border-top-left-radius:2px;border-top-right-radius:2px;
+  border-radius:2px 2px 0 0;
   box-shadow:none;
   opacity:1;
   transition:transform .2s cubic-bezier(.25,.46,.45,.94);
@@ -822,7 +842,7 @@ body{color:#111111}
 .mlabel--w{left:calc(var(--bw) / 2 + 6px);top:calc(var(--bh) / 2 - 18px);
   transform:translate3d(0,0,calc(var(--bd) / 2))}
 
-/* ---------- панель ---------- */
+/* ---------- панель управления ---------- */
 .calc-panel{background:#fff;border:1px solid #D6E4EE;border-radius:18px;padding:22px}
 .calc-panel h3{margin:0 0 16px;font-size:19px;font-weight:800;color:#1E5A8A;
   font-family:"Montserrat",sans-serif}
@@ -1589,18 +1609,18 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
   <div class="wrap">
     <span class="label">Онлайн-расчёт</span>
     <h2>Рассчитайте стоимость холодильной камеры</h2>
-    <p class="sub">15 000 ₽ за 1 м³. Модель подстраивает масштаб, панели сохраняют размер.</p>
+    <p class="sub">15 000 ₽ за 1 м³. Панели сохраняют размер при любой длине камеры.</p>
 
     <div class="calc3d-grid">
       <div class="scene" id="scene">
         <div class="camera-wrapper" id="cameraWrapper">
           <div class="room" id="room">
-            <div class="face wall back" id="wallBack"></div>
-            <div class="face wall left" id="wallLeft"></div>
-            <div class="face wall right" id="wallRight"></div>
+            <div class="face wall back"></div>
+            <div class="face wall wall--side left"></div>
+            <div class="face wall wall--side right"></div>
             <div class="face floor"></div>
             <div class="face roof"></div>
-            <div class="face wall front" id="wallFront"></div>
+            <div class="face wall front"></div>
 
             <div class="door-wrap">
               <div class="door" id="door"><span class="door-handle"></span></div>
@@ -2229,23 +2249,21 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 
 
 
+
+
 <script>
 (function(){
   "use strict";
 
-  var BASE = { l: 5, h: 3, w: 4 };
-  var BASE_PX = { l: 300, h: 180, w: 240 };
-  var DOOR_PX = { w: 48, h: 120 };
-  var PANEL_PX = 48;          /* одна панель — 48 px при базе */
+  /* ---------- константы ---------- */
+  var BASE = { l: 5, h: 3, w: 4 };          /* метры */
+  var BASE_PX = { l: 300, h: 180, w: 240 }; /* пиксели базовой модели */
+  var DOOR_PX = { w: 48, h: 120 };          /* 0.8 × 2 м при 60 px/м */
   var RATE = 15000;
 
   var room = document.getElementById("room");
   var cameraWrapper = document.getElementById("cameraWrapper");
   var door = document.getElementById("door");
-  var wallBack = document.getElementById("wallBack");
-  var wallFront = document.getElementById("wallFront");
-  var wallLeft = document.getElementById("wallLeft");
-  var wallRight = document.getElementById("wallRight");
   var labLen = document.getElementById("labLen");
   var labH = document.getElementById("labH");
   var labW = document.getElementById("labW");
@@ -2275,37 +2293,30 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
     var sy = h / BASE.h;
     var sz = w / BASE.w;
 
-    var pxL = BASE_PX.l * sx;
-    var pxH = BASE_PX.h * sy;
+    /* CSS-переменные управляют текстурой: ширина панели = 50px / масштаб */
+    room.style.setProperty("--scale-x", sx.toFixed(4));
+    room.style.setProperty("--scale-y", sy.toFixed(4));
+    room.style.setProperty("--scale-z", sz.toFixed(4));
 
-    /* --- 5. умная камера: отдаление от максимального габарита --- */
-    var maxDim = Math.max(l, w, h);
-    var zoomOut = Math.min(1, 6 / maxDim);
-    cameraWrapper.style.transform = "scale(" + zoomOut.toFixed(4) + ")";
-
-    /* --- комната --- */
     room.style.transform =
       "rotateX(-20deg) rotateY(-35deg) scale3d(" +
       sx.toFixed(4) + "," + sy.toFixed(4) + "," + sz.toFixed(4) + ")";
 
-    /* --- 3. динамическая текстура: панели не растягиваются --- */
-    var panelH = (PANEL_PX / sx).toFixed(2) + "px 100%";
-    var panelD = (PANEL_PX / sz).toFixed(2) + "px 100%";
-    wallBack.style.backgroundSize = "100% 100%, " + panelH;
-    wallFront.style.backgroundSize = "100% 100%, " + panelH;
-    wallLeft.style.backgroundSize = "100% 100%, " + panelD;
-    wallRight.style.backgroundSize = "100% 100%, " + panelD;
+    /* камера отъезжает от максимального габарита */
+    var maxDim = Math.max(l, w, h);
+    var zoomOut = Math.min(1, 6 / maxDim);
+    cameraWrapper.style.transform = "scale(" + zoomOut.toFixed(4) + ")";
 
-    /* --- 2. дверь по центру, с ограничением габаритов стены --- */
-    var capW = (pxL * 0.8) / DOOR_PX.w;
-    var capH = (pxH * 0.8) / DOOR_PX.h;
-    var cap = Math.min(1, capW, capH);
+    /* дверь: по центру, не больше 80% стены */
+    var pxL = BASE_PX.l * sx;
+    var pxH = BASE_PX.h * sy;
+    var cap = Math.min(1, (pxL * 0.8) / DOOR_PX.w, (pxH * 0.8) / DOOR_PX.h);
 
     door.style.transform =
       "translateX(-50%) scale3d(" +
       (cap / sx).toFixed(4) + "," + (cap / sy).toFixed(4) + ",1)";
 
-    /* подписи линеек */
+    /* подписи линеек не растягиваются */
     var invX = (1 / sx).toFixed(4);
     var invY = (1 / sy).toFixed(4);
     labLen.style.transform = "translate3d(-50%,0,calc(var(--bd) / 2 + 1px)) scale3d(" + invX + "," + invY + ",1)";
@@ -2346,6 +2357,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
     }, 500);
   });
 
+  /* телефон */
   var phone = document.getElementById("user-phone");
   function dg(v){ return (v || "").replace(/\D/g, ""); }
   function bp(d){
