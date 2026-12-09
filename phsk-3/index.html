@@ -2344,18 +2344,37 @@ html{scroll-behavior:smooth}
 
 
   var form = document.getElementById("contactForm");
-
   if (form){
-
     form.addEventListener("submit", function(e){
-
       e.preventDefault();
 
-      var b = form.querySelector("button[type=submit]");
+      var nameEl = document.getElementById("cname");
+      var phoneEl = document.getElementById("cphone");
+      var commentEl = document.getElementById("comment");
 
-      b.textContent = "Заявка отправлена"; b.disabled = true; b.style.opacity = ".7";
+      var name = (nameEl.value || "").trim();
+      var phone = (phoneEl.value || "").trim();
+      var digits = phone.replace(/\D/g, "");
 
+      nameEl.classList.remove("err");
+      phoneEl.classList.remove("err");
+
+      if (!name){ nameEl.classList.add("err"); nameEl.focus(); return; }
+      if (digits.length < 11){ phoneEl.classList.add("err"); phoneEl.focus(); return; }
+
+      var btn = form.querySelector("button[type=submit]");
+
+      var text = "Здравствуйте! Заявка с сайта ПХСК холод.\n" +
+        "Имя: " + name + "\n" +
+        "Телефон: " + phone + "\n\n" +
+        (commentEl.value ? commentEl.value + "\n\n" : "") +
+        "Комментарий клиента: " + (commentEl.value || "—");
+
+      window.open("https://wa.me/79372934728?text=" + encodeURIComponent(text), "_blank");
+      btn.textContent = "Заявка сформирована";
+      btn.disabled = true;
     });
+  }
 
   }
 
@@ -2407,7 +2426,7 @@ html{scroll-behavior:smooth}
   var outH = document.getElementById("out-h");
   var resV = document.getElementById("res-volume");
   var resP = document.getElementById("res-price");
-  var comment = document.getElementById("fComment");
+  var comment = document.getElementById("comment");
 
   function fmt(n){ return n.toLocaleString("ru-RU"); }
   function fill(el){
@@ -2482,7 +2501,7 @@ html{scroll-behavior:smooth}
   document.getElementById("btn-fix-calc").addEventListener("click", function(){
     var target = document.getElementById("contacts");
     if (target) target.scrollIntoView({behavior:"smooth", block:"start"});
-    var box = document.getElementById("fComment");
+    var box = document.getElementById("comment");
     if (box){
       box.value = comment ? comment.value : box.value;
       box.style.borderColor = "#1E5A8A";
