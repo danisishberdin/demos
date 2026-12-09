@@ -1307,6 +1307,22 @@ html{scroll-behavior:smooth}
 @media(min-width:700px){.sk-grid{grid-template-columns:1fr 1fr}}
 @media(min-width:1024px){.sk-grid{grid-template-columns:repeat(3,1fr)}}
 </style>
+<style>
+/* светлый анимированный фон в разделе эскизов */
+.sec-sketch{position:relative;overflow:hidden;background:#F5F7FA}
+.sketch-bg{position:absolute;inset:-3%;z-index:0;pointer-events:none}
+.sketch-bg span{position:absolute;inset:0;background-size:cover;background-position:center;
+  opacity:0;animation:kbFade5 15s ease-in-out infinite;will-change:opacity,transform}
+.sketch-bg span:nth-child(1){animation-delay:0s}
+.sketch-bg span:nth-child(2){animation-delay:3s}
+.sketch-bg span:nth-child(3){animation-delay:6s}
+.sketch-bg span:nth-child(4){animation-delay:9s}
+.sketch-bg span:nth-child(5){animation-delay:12s}
+.sketch-veil{position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(245,247,250,.93),rgba(245,247,250,.96))}
+.sec-sketch > .wrap{position:relative;z-index:2}
+@media(prefers-reduced-motion:reduce){.sketch-bg span{animation:none}.sketch-bg span:first-child{opacity:.3}}
+</style>
 </head>
 
 <body>
@@ -1927,7 +1943,7 @@ html{scroll-behavior:smooth}
 
 </section>
 
-<section class="section sec-sketch" id="sketches">
+<section class="section sec-sketch" id="sketches"><div class="sketch-bg"><span style="background-image:url(&#39;img/hero-3.jpg&#39;)"></span><span style="background-image:url(&#39;img/hero-4.jpg&#39;)"></span><span style="background-image:url(&#39;img/hero-5.jpg&#39;)"></span><span style="background-image:url(&#39;img/hero-1.jpg&#39;)"></span><span style="background-image:url(&#39;img/hero-2.jpg&#39;)"></span></div><div class="sketch-veil"></div>
   <div class="wrap">
     <span class="label">Проектирование</span>
     <h2>Полный пакет эскизов и чертежей</h2>
