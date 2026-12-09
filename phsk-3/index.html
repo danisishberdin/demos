@@ -1295,6 +1295,66 @@ html{scroll-behavior:smooth}
   </div>
 
 </section>
+<section data-reveal class="section" id="calc3d">
+  <div class="wrap">
+    <span class="label">Онлайн-расчёт</span>
+    <h2 data-reveal>Рассчитайте стоимость холодильной камеры</h2>
+    <p class="sub">15 000 ₽ за 1 м³. Панели сохраняют размер при любой длине камеры.</p>
+
+    <div class="calc3d-grid">
+      <div class="scene" data-reveal id="scene">
+        <div class="camera-wrapper" id="cameraWrapper">
+          <div class="room" id="room">
+            <div class="face wall back"></div>
+            <div class="face wall wall--side left"></div>
+            <div class="face wall wall--side right"></div>
+            <div class="face floor"></div>
+            <div class="face roof"></div>
+            <div class="face wall front"></div>
+
+            <div class="door-wrap">
+              <div class="door" id="door"><span class="door-handle"></span></div>
+            </div>
+
+            <div class="mline mline--len"></div>
+            <div class="mline mline--h"></div>
+            <div class="mline mline--w"></div>
+
+            <span class="mlabel mlabel--len" id="labLen">5 м</span>
+            <span class="mlabel mlabel--h" id="labH">3 м</span>
+            <span class="mlabel mlabel--w" id="labW">4 м</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="calc-panel" data-reveal>
+        <h3>Параметры камеры</h3>
+
+        <div class="slider">
+          <div class="slider__top"><label for="range-length">Длина (L)</label><output id="out-l">5 м</output></div>
+          <input type="range" id="range-length" min="2" max="20" step="0.5" value="5">
+        </div>
+        <div class="slider">
+          <div class="slider__top"><label for="range-width">Ширина (W)</label><output id="out-w">4 м</output></div>
+          <input type="range" id="range-width" min="2" max="20" step="0.5" value="4">
+        </div>
+        <div class="slider">
+          <div class="slider__top"><label for="range-height">Высота (H)</label><output id="out-h">3 м</output></div>
+          <input type="range" id="range-height" min="2" max="6" step="0.1" value="3">
+        </div>
+
+        <div class="calc-out">
+          <div><span>Объём</span><b id="res-volume">60 м³</b></div>
+          <div><span>Стоимость</span><b id="res-price">900 000 ₽</b></div>
+        </div>
+
+        <div class="calc-hot">Срочно</div>
+        <button class="btn btn--accent" id="btn-fix-calc" type="button">Зафиксировать расчёт</button>
+      </div>
+    </div>
+  </div>
+</section>
+
 
 
 
@@ -1781,112 +1841,6 @@ html{scroll-behavior:smooth}
 
 
 <!-- ================= ФУТЕР ================= -->
-
-<section data-reveal class="section" id="calc3d">
-  <div class="wrap">
-    <span class="label">Онлайн-расчёт</span>
-    <h2 data-reveal>Рассчитайте стоимость холодильной камеры</h2>
-    <p class="sub">15 000 ₽ за 1 м³. Панели сохраняют размер при любой длине камеры.</p>
-
-    <div class="calc3d-grid">
-      <div class="scene" data-reveal id="scene">
-        <div class="camera-wrapper" id="cameraWrapper">
-          <div class="room" id="room">
-            <div class="face wall back"></div>
-            <div class="face wall wall--side left"></div>
-            <div class="face wall wall--side right"></div>
-            <div class="face floor"></div>
-            <div class="face roof"></div>
-            <div class="face wall front"></div>
-
-            <div class="door-wrap">
-              <div class="door" id="door"><span class="door-handle"></span></div>
-            </div>
-
-            <div class="mline mline--len"></div>
-            <div class="mline mline--h"></div>
-            <div class="mline mline--w"></div>
-
-            <span class="mlabel mlabel--len" id="labLen">5 м</span>
-            <span class="mlabel mlabel--h" id="labH">3 м</span>
-            <span class="mlabel mlabel--w" id="labW">4 м</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="calc-panel" data-reveal>
-        <h3>Параметры камеры</h3>
-
-        <div class="slider">
-          <div class="slider__top"><label for="range-length">Длина (L)</label><output id="out-l">5 м</output></div>
-          <input type="range" id="range-length" min="2" max="20" step="0.5" value="5">
-        </div>
-        <div class="slider">
-          <div class="slider__top"><label for="range-width">Ширина (W)</label><output id="out-w">4 м</output></div>
-          <input type="range" id="range-width" min="2" max="20" step="0.5" value="4">
-        </div>
-        <div class="slider">
-          <div class="slider__top"><label for="range-height">Высота (H)</label><output id="out-h">3 м</output></div>
-          <input type="range" id="range-height" min="2" max="6" step="0.1" value="3">
-        </div>
-
-        <div class="calc-out">
-          <div><span>Объём</span><b id="res-volume">60 м³</b></div>
-          <div><span>Стоимость</span><b id="res-price">900 000 ₽</b></div>
-        </div>
-
-        <div class="calc-hot">Срочно</div>
-        <button class="btn btn--accent" id="btn-fix-calc" type="button">Зафиксировать расчёт</button>
-      </div>
-    </div>
-  </div>
-</section>
-<section data-reveal class="section" id="order-form-section">
-  <div class="wrap">
-    <span class="label">Заявка</span>
-    <h2 data-reveal>Обсудим вашу задачу</h2>
-    <p class="sub">Расчёт из калькулятора уже подставлен — проверьте параметры и отправьте в удобный мессенджер.</p>
-
-    <div class="form-grid">
-      <div class="form-side">
-        <b>Что будет в заявке</b>
-        <ul>
-          <li>Ваше имя и телефон</li>
-          <li>Размеры камеры из калькулятора</li>
-          <li>Объём и ориентировочная стоимость</li>
-          <li>Ответ инженера в рабочее время</li>
-        </ul>
-        <p style="margin:14px 0 0;font-size:13px;color:#4A4F53">
-          Нужен нестандартный проект? Позвоните: <a href="tel:+79372934728" style="color:#1E5A8A;font-weight:600">+7 (937) 293-47-28</a>
-        </p>
-      </div>
-
-      <div>
-        <div class="field">
-          <label for="user-name">Имя</label>
-          <input id="user-name" type="text" placeholder="Как к вам обращаться" required>
-        </div>
-        <div class="field">
-          <label for="user-phone">Телефон</label>
-          <input id="user-phone" type="tel" inputmode="tel" value="+7 " placeholder="+7 (___) ___-__-__" required>
-        </div>
-        <div class="field">
-          <label for="user-comment">Комментарий</label>
-          <textarea id="user-comment" readonly></textarea>
-        </div>
-
-        <input type="hidden" id="calc-data" value="">
-
-        <div class="send-btns">
-          <button class="btn btn-wa btn--full" id="send-wa" type="button">Отправить в WhatsApp</button>
-          <button class="btn btn-tg btn--full" id="send-tg" type="button">Отправить в Telegram</button>
-        </div>
-        <p style="font-size:12px;color:#4A4F53;margin:10px 0 0;text-align:center">
-          Нажимая кнопку, вы соглашаетесь с политикой конфиденциальности</p>
-      </div>
-    </div>
-  </div>
-</section>
 <footer class="footer">
 
   <div class="wrap">
@@ -2526,10 +2480,10 @@ html{scroll-behavior:smooth}
   update();
 
   document.getElementById("btn-fix-calc").addEventListener("click", function(){
-    var target = document.getElementById("order-form-section");
+    var target = document.getElementById("contacts");
     if (target) target.scrollIntoView({behavior:"smooth", block:"start"});
     setTimeout(function(){
-      var n = document.getElementById("user-name");
+      var n = document.getElementById("fName");
       if (n) n.focus({preventScroll:true});
     }, 500);
   });
