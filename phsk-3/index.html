@@ -1559,6 +1559,25 @@ document.addEventListener("keydown", function(e){
 /* стены чуть ниже крыши, чтобы не перекрывать её торец */
 .room .back,.room .left,.room .right{transform-origin:center center}
 </style>
+<style>
+/* кнопка «Разделы» — видимая, с иконкой и подписью */
+.burger{
+  display:inline-flex !important;align-items:center;justify-content:center;gap:7px;
+  width:auto !important;min-width:0;height:42px;padding:0 14px;
+  border:1px solid #D8DFE7 !important;border-radius:10px;
+  background:#fff !important;color:#08182B !important;
+  font-family:"Inter",sans-serif;font-size:13px;font-weight:600;
+  cursor:pointer;margin-left:0 !important;transition:border-color .2s,background .2s;
+}
+.burger:hover{border-color:#08182B !important;background:#F5F7FA !important}
+.burger svg{width:18px;height:18px;stroke:#08182B !important;flex:0 0 18px}
+.burger span{white-space:nowrap}
+@media(min-width:1024px){.burger{display:none !important}}
+/* на мобилке кнопка сметы компактнее */
+@media(max-width:640px){
+  .header__cta-mobile{padding:11px 14px;font-size:12.5px}
+}
+</style>
 </head>
 
 <body>
@@ -1621,9 +1640,10 @@ document.addEventListener("keydown", function(e){
 
     </nav>
 
-    <button class="burger" id="burger" aria-label="Меню">☰</button>
-
     <a class="btn btn--accent" href="#calc3d" data-modal-open>Получить смету</a>
+    <button class="burger" id="burger" aria-label="Разделы" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Разделы</span></button>
+
+    
 
   </div>
 
