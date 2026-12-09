@@ -1049,6 +1049,22 @@ html{scroll-behavior:smooth}
 .cert figcaption{color:#08182B;font-size:11px;text-align:center;padding-top:8px}
 @media(min-width:1024px){.cert{max-width:380px}}
 </style>
+<style>
+/* слайдшоу героя: 5 кадров по 5 секунд */
+.hero__bg span{animation:kbFade5 25s ease-in-out infinite !important;will-change:opacity,transform}
+.hero__bg span:nth-child(1){animation-delay:0s !important}
+.hero__bg span:nth-child(2){animation-delay:5s !important}
+.hero__bg span:nth-child(3){animation-delay:10s !important}
+.hero__bg span:nth-child(4){animation-delay:15s !important}
+.hero__bg span:nth-child(5){animation-delay:20s !important}
+@keyframes kbFade5{
+  0%{opacity:0;transform:scale(1)}
+  3%{opacity:.55}
+  17%{opacity:.55;transform:scale(1.05)}
+  20%{opacity:0;transform:scale(1.07)}
+  100%{opacity:0;transform:scale(1.07)}
+}
+</style>
 </head>
 
 <body>
@@ -1145,7 +1161,7 @@ html{scroll-behavior:smooth}
 
 <!-- ================= HERO ================= -->
 
-<section class="hero" id="top"><div class="hero__bg"><span style="background-image:url('img/bg-1.jpg')"></span><span style="background-image:url('img/bg-2.jpg')"></span><span style="background-image:url('img/bg-3.jpg')"></span></div><div class="hero__veil"></div>
+<section class="hero" id="top"><div class="hero__bg"><span style="background-image:url('img/hero-1.jpg')"></span><span style="background-image:url('img/hero-2.jpg')"></span><span style="background-image:url('img/hero-3.jpg')"></span><span style="background-image:url('img/hero-4.jpg')"></span><span style="background-image:url('img/hero-5.jpg')"></span></div><div class="hero__veil"></div>
 
   <div class="wrap">
 
