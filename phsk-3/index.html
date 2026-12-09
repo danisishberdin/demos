@@ -1323,6 +1323,58 @@ html{scroll-behavior:smooth}
 .sec-sketch > .wrap{position:relative;z-index:2}
 @media(prefers-reduced-motion:reduce){.sketch-bg span{animation:none}.sketch-bg span:first-child{opacity:.3}}
 </style>
+<style>
+/* ===== пакет эскизов ===== */
+.sec-sketch{position:relative;overflow:hidden;background:#F5F7FA;
+  padding:clamp(56px,7vw,96px) 0 !important}
+.sec-sketch > .wrap{position:relative;z-index:2}
+
+.sk-head{text-align:center;max-width:760px;margin:0 auto}
+.sk-kicker{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;
+  letter-spacing:.16em;text-transform:uppercase;color:#5B6675}
+.sk-kicker svg{width:16px;height:16px;stroke:#1E5A8A}
+.sk-head h2{margin:14px 0 0;font-size:clamp(24px,5.4vw,38px);line-height:1.12;color:#08182B}
+.sk-head p{margin:14px 0 0;color:#5B6675;font-size:15.5px;line-height:1.6}
+
+.sk-grid{display:grid;gap:18px;margin-top:34px}
+.sk-card{background:#fff;border:1px solid #E2E8F0;border-radius:18px;overflow:hidden;
+  box-shadow:0 6px 20px rgba(8,24,43,.07);
+  transition:transform .3s cubic-bezier(.22,.61,.36,1),box-shadow .3s ease}
+.sk-card:hover{transform:translateY(-6px);box-shadow:0 22px 46px rgba(8,24,43,.16)}
+.sk-card__media{position:relative;overflow:hidden;background:#EDF1F5}
+.sk-card__media img{width:100%;aspect-ratio:16/10;object-fit:cover;
+  transition:transform .5s cubic-bezier(.22,.61,.36,1)}
+.sk-card:hover .sk-card__media img{transform:scale(1.06)}
+.sk-card__badge{position:absolute;left:14px;top:14px;font-family:"Montserrat",sans-serif;
+  font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  padding:6px 11px;border-radius:6px}
+.sk-card__badge--navy{background:#08182B;color:#fff}
+.sk-card__badge--gold{background:#F5B301;color:#08182B}
+.sk-card__badge--blue{background:#1E5A8A;color:#fff}
+.sk-card__body{padding:20px 20px 22px}
+.sk-card__body h3{margin:0;font-size:17px;font-weight:800;color:#08182B;line-height:1.3}
+.sk-card__body p{margin:8px 0 0;font-size:14px;color:#5B6675;line-height:1.55}
+
+.sk-pack{margin-top:26px;background:#EEF2F6;border:1px solid #E2E8F0;border-radius:18px;
+  padding:24px}
+.sk-pack h3{margin:0 0 16px;font-size:15px;font-weight:800;color:#08182B}
+.sk-pack ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.sk-pack li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:#2D3A4A}
+.sk-pack svg{flex:0 0 18px;width:18px;height:18px;stroke:#1E9E6A;margin-top:2px}
+
+.sk-cta{text-align:center;margin-top:30px}
+.sk-cta .btn{min-width:min(100%,320px)}
+.sk-cta p{margin:12px 0 0;font-size:13px;color:#5B6675}
+
+@media(min-width:760px){
+  .sk-pack ul{grid-template-columns:1fr 1fr}
+}
+@media(min-width:1024px){
+  .sk-grid{grid-template-columns:repeat(3,1fr);gap:22px}
+  .sk-pack ul{grid-template-columns:repeat(4,1fr);gap:14px}
+  .sk-pack{padding:30px}
+}
+</style>
 </head>
 
 <body>
@@ -1943,61 +1995,86 @@ html{scroll-behavior:smooth}
 
 </section>
 
-<section class="section sec-sketch" id="sketches"><div class="sketch-bg"><span style="background-image:url(&#39;img/hero-3.jpg&#39;)"></span><span style="background-image:url(&#39;img/hero-4.jpg&#39;)"></span><span style="background-image:url(&#39;img/hero-5.jpg&#39;)"></span><span style="background-image:url(&#39;img/hero-1.jpg&#39;)"></span><span style="background-image:url(&#39;img/hero-2.jpg&#39;)"></span></div><div class="sketch-veil"></div>
+
+<section class="section sec-sketch" id="sketches">
+  <div class="sketch-bg">
+    <span style="background-image:url('img/hero-3.jpg')"></span>
+    <span style="background-image:url('img/hero-4.jpg')"></span>
+    <span style="background-image:url('img/hero-5.jpg')"></span>
+    <span style="background-image:url('img/hero-1.jpg')"></span>
+    <span style="background-image:url('img/hero-2.jpg')"></span>
+  </div>
+  <div class="sketch-veil"></div>
+
   <div class="wrap">
-    <span class="label">Проектирование</span>
-    <h2>Полный пакет эскизов и чертежей</h2>
-    <p class="sub">К каждой камере готовим комплект документации: планировка, разрезы,
-    раскладка панелей, узлы и спецификация. По этим листам монтажники собирают объект
-    без вопросов, а заказчик видит, что получит.</p>
-
-    <ul class="sk-list">
-      <li>План и разрез с высотными отметками</li>
-      <li>Раскладка панелей и схема дверей</li>
-      <li>Узлы примыкания пола, стен и потолка</li>
-      <li>Спецификация панелей, агрегатов и фурнитуры</li>
-      <li>3D-визуализация до монтажа</li>
-    </ul>
-
-    <div class="sk-grid">
-        <a class="sk" href="img/sketch-1.jpg" target="_blank" rel="noopener">
-          <div class="sk__media"><img src="img/sketch-1.jpg" alt="Планировка камеры" loading="lazy">
-            <span class="sk__tag">Лист 01</span></div>
-          <div class="sk__body"><h3>Планировка камеры</h3><span>Открыть лист →</span></div>
-        </a>
-        <a class="sk" href="img/sketch-2.jpg" target="_blank" rel="noopener">
-          <div class="sk__media"><img src="img/sketch-2.jpg" alt="Разрез и высотные отметки" loading="lazy">
-            <span class="sk__tag">Лист 02</span></div>
-          <div class="sk__body"><h3>Разрез и высотные отметки</h3><span>Открыть лист →</span></div>
-        </a>
-        <a class="sk" href="img/sketch-3.jpg" target="_blank" rel="noopener">
-          <div class="sk__media"><img src="img/sketch-3.jpg" alt="Раскладка сэндвич-панелей" loading="lazy">
-            <span class="sk__tag">Лист 03</span></div>
-          <div class="sk__body"><h3>Раскладка сэндвич-панелей</h3><span>Открыть лист →</span></div>
-        </a>
-        <a class="sk" href="img/sketch-4.jpg" target="_blank" rel="noopener">
-          <div class="sk__media"><img src="img/sketch-4.jpg" alt="Узлы примыкания и двери" loading="lazy">
-            <span class="sk__tag">Лист 04</span></div>
-          <div class="sk__body"><h3>Узлы примыкания и двери</h3><span>Открыть лист →</span></div>
-        </a>
-        <a class="sk" href="img/sketch-5.jpg" target="_blank" rel="noopener">
-          <div class="sk__media"><img src="img/sketch-5.jpg" alt="Схема оборудования" loading="lazy">
-            <span class="sk__tag">Лист 05</span></div>
-          <div class="sk__body"><h3>Схема оборудования</h3><span>Открыть лист →</span></div>
-        </a>
-        <a class="sk" href="img/sketch-6.jpg" target="_blank" rel="noopener">
-          <div class="sk__media"><img src="img/sketch-6.jpg" alt="Спецификация материалов" loading="lazy">
-            <span class="sk__tag">Лист 06</span></div>
-          <div class="sk__body"><h3>Спецификация материалов</h3><span>Открыть лист →</span></div>
-        </a>
+    <div class="sk-head">
+      <span class="sk-kicker">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 17l6-6 4 4 8-8"/><path d="M3 21h18"/>
+        </svg>
+        Инженерное проектирование
+      </span>
+      <h2>Полный пакет эскизов и чертежей</h2>
+      <p>Разрабатываем проектную документацию под ключ: от планировочных решений
+      и теплорасчётов до рабочих чертежей и 3D-визуализаций. Вы получаете готовый
+      проект, который остаётся только реализовать.</p>
     </div>
 
-    <div class="sk-foot">
-      <p>Нажмите на лист, чтобы открыть крупно.</p>
-      <a class="btn btn--accent" href="#contacts">Запросить пример пакета</a>
+    <div class="sk-grid">
+      <article class="sk-card">
+        <div class="sk-card__media">
+          <img src="img/sketch-3.jpg" alt="Эскизный проект холодильного склада" loading="lazy">
+          <span class="sk-card__badge sk-card__badge--navy">Чертёж</span>
+        </div>
+        <div class="sk-card__body">
+          <h3>Эскизный проект холодильного склада</h3>
+          <p>Полный пакет чертежей: планировочное решение, расстановка стеллажных систем
+          и карта температурных зон.</p>
+        </div>
+      </article>
+
+      <article class="sk-card">
+        <div class="sk-card__media">
+          <img src="img/obj-1.jpg" alt="Среднетемпературная камера хранения" loading="lazy">
+          <span class="sk-card__badge sk-card__badge--gold">Реализация</span>
+        </div>
+        <div class="sk-card__body">
+          <h3>Среднетемпературная камера хранения</h3>
+          <p>Воплощение проекта по эскизам: смонтированы сэндвич-панели, стеллажная система
+          и потолочные испарители.</p>
+        </div>
+      </article>
+
+      <article class="sk-card">
+        <div class="sk-card__media">
+          <img src="img/obj-6.jpg" alt="Схема расстановки оборудования" loading="lazy">
+          <span class="sk-card__badge sk-card__badge--blue">3D-модель</span>
+        </div>
+        <div class="sk-card__body">
+          <h3>Схема расстановки оборудования</h3>
+          <p>Проработка логистических потоков, расчёт проходов и зоны установки
+          центрального холодильного агрегата.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="sk-pack">
+      <h3>Что входит в пакет документации:</h3>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Теплотехнический расчёт</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Планировка с привязкой оборудования</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Спецификация материалов</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>3D-визуализация объекта</li>
+      </ul>
+    </div>
+
+    <div class="sk-cta">
+      <a class="btn btn--gold" href="#contacts">Заказать разработку проекта</a>
+      <p>Ответим в рабочее время, покажем примеры листов и состав пакета.</p>
     </div>
   </div>
 </section>
+
 
 
 
