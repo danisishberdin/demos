@@ -1401,6 +1401,15 @@ html{scroll-behavior:smooth}
   background:rgba(8,24,43,.08);font-size:24px;line-height:1;cursor:pointer;color:#08182B;z-index:3}
 .lb__close:hover{background:rgba(8,24,43,.16)}
 </style>
+<style>
+/* прототипы: шире по странице */
+.proto-grid{max-width:1200px !important;gap:22px !important}
+.proto__media img{aspect-ratio:16/10 !important}
+.proto__body{padding:20px 22px 22px !important}
+.proto__body h3{font-size:17.5px !important}
+.proto__body p{font-size:14px !important}
+@media(min-width:1024px){.proto-grid{grid-template-columns:1fr 1fr !important}}
+</style>
 </head>
 
 <body>
@@ -1960,19 +1969,19 @@ html{scroll-behavior:smooth}
           </div>
         </article>
         <article class="proto">
-          <div class="proto__media"><img src="img/proto-3.jpg" alt="Система ячеек" loading="lazy">
-            <span class="proto__tag">Прототип 03</span></div>
-          <div class="proto__body">
-            <h3>Система ячеек</h3>
-            <p>Модульные ячейки под мелкий товар</p>
-          </div>
-        </article>
-        <article class="proto">
           <div class="proto__media"><img src="img/proto-4.jpg" alt="Мобильная тележка" loading="lazy">
             <span class="proto__tag">Прототип 04</span></div>
           <div class="proto__body">
             <h3>Мобильная тележка</h3>
             <p>Перемещение партий между зонами склада</p>
+          </div>
+        </article>
+        <article class="proto">
+          <div class="proto__media"><img src="img/proto-3.jpg" alt="Система ячеек" loading="lazy">
+            <span class="proto__tag">Прототип 03</span></div>
+          <div class="proto__body">
+            <h3>Система ячеек</h3>
+            <p>Модульные ячейки под мелкий товар</p>
           </div>
         </article>
       </div>
