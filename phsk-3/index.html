@@ -1437,6 +1437,10 @@ document.addEventListener("keydown", function(e){
 .lb{display:none}
 .lb.is-open{display:flex !important}
 </style>
+<style>
+.zoomable{cursor:zoom-in;transition:transform .3s ease}
+.zoomable:hover{filter:brightness(1.03)}
+</style>
 </head>
 
 <body>
@@ -1609,7 +1613,7 @@ document.addEventListener("keydown", function(e){
     <div class="grid" id="gallery">
 
             <article class="card" data-cat="logistics">
-        <div data-reveal class="card__media"><span class="badge">Логистический РЦ</span><img src="img/obj-1.jpg" alt="Холодильный склад распределительного центра"></div>
+        <div data-reveal class="card__media"><span class="badge">Логистический РЦ</span><img src="img/obj-1.jpg" alt="Холодильный склад распределительного центра" class="zoomable" data-zoom="img/obj-1.jpg" onclick="openLb('img/obj-1.jpg', 'Холодильный склад распределительного центра')"></div>
         <div data-reveal class="card__body">
           <h3>Распределительный центр 3 200 м²</h3>
           <div data-reveal class="card__meta">Казань • Монтаж под ключ за 24 дня</div>
@@ -1617,7 +1621,7 @@ document.addEventListener("keydown", function(e){
         </div>
       </article>
       <article class="card" data-cat="dairy">
-        <div data-reveal class="card__media"><span class="badge">Сыры и молочка</span><img src="img/obj-2.jpg" alt="Камера созревания сыров"></div>
+        <div data-reveal class="card__media"><span class="badge">Сыры и молочка</span><img src="img/obj-2.jpg" alt="Камера созревания сыров" class="zoomable" data-zoom="img/obj-2.jpg" onclick="openLb('img/obj-2.jpg', 'Камера созревания сыров')"></div>
         <div data-reveal class="card__body">
           <h3>Комплекс созревания сыров (4 камеры)</h3>
           <div data-reveal class="card__meta">Татарстан • Высокоточное увлажнение Carel</div>
@@ -1625,7 +1629,7 @@ document.addEventListener("keydown", function(e){
         </div>
       </article>
       <article class="card" data-cat="meat">
-        <div data-reveal class="card__media"><span class="badge">Мясопереработка</span><img src="img/obj-3.jpg" alt="Камера охлаждения туш"></div>
+        <div data-reveal class="card__media"><span class="badge">Мясопереработка</span><img src="img/obj-3.jpg" alt="Камера охлаждения туш" class="zoomable" data-zoom="img/obj-3.jpg" onclick="openLb('img/obj-3.jpg', 'Камера охлаждения туш')"></div>
         <div data-reveal class="card__body">
           <h3>Камера охлаждения туш с подвесными путями</h3>
           <div data-reveal class="card__meta">Нагрузка до 15 тонн мяса в сутки</div>
@@ -1633,7 +1637,7 @@ document.addEventListener("keydown", function(e){
         </div>
       </article>
       <article class="card" data-cat="veg">
-        <div data-reveal class="card__media"><span class="badge">Агрокомплекс</span><img src="img/obj-4.jpg" alt="Хранилище моркови и яблок"></div>
+        <div data-reveal class="card__media"><span class="badge">Агрокомплекс</span><img src="img/obj-4.jpg" alt="Хранилище моркови и яблок" class="zoomable" data-zoom="img/obj-4.jpg" onclick="openLb('img/obj-4.jpg', 'Хранилище моркови и яблок')"></div>
         <div data-reveal class="card__body">
           <h3>Хранилище моркови и яблок 1 800 м³</h3>
           <div data-reveal class="card__meta">Поволжье • Сезонное хранение без потерь</div>
@@ -1641,7 +1645,7 @@ document.addEventListener("keydown", function(e){
         </div>
       </article>
       <article class="card" data-cat="pharma">
-        <div data-reveal class="card__media"><span class="badge">Фармацевтика</span><img src="img/obj-5.jpg" alt="Фарм-камера хранения лекарств"></div>
+        <div data-reveal class="card__media"><span class="badge">Фармацевтика</span><img src="img/obj-5.jpg" alt="Фарм-камера хранения лекарств" class="zoomable" data-zoom="img/obj-5.jpg" onclick="openLb('img/obj-5.jpg', 'Фарм-камера хранения лекарств')"></div>
         <div data-reveal class="card__body">
           <h3>Фарм-камера хранения лекарств Polair</h3>
           <div data-reveal class="card__meta">Казань • 100% дублирование агрегатов</div>
@@ -1649,7 +1653,7 @@ document.addEventListener("keydown", function(e){
         </div>
       </article>
       <article class="card" data-cat="logistics">
-        <div data-reveal class="card__media"><span class="badge">Дверные системы</span><img src="img/obj-6.jpg" alt="Откатные холодильные ворота"></div>
+        <div data-reveal class="card__media"><span class="badge">Дверные системы</span><img src="img/obj-6.jpg" alt="Откатные холодильные ворота" class="zoomable" data-zoom="img/obj-6.jpg" onclick="openLb('img/obj-6.jpg', 'Откатные холодильные ворота')"></div>
         <div data-reveal class="card__body">
           <h3>Откатные холодильные ворота 2.4 × 2.8 м</h3>
           <div data-reveal class="card__meta">Электрообогрев контура, отбойник из алюминия</div>
@@ -1895,7 +1899,7 @@ document.addEventListener("keydown", function(e){
 
       <article class="cat">
 
-        <img src="img/cat-1.jpg" alt="Мясокомбинат">
+        <img src="img/cat-1.jpg" alt="Мясокомбинат" class="zoomable" data-zoom="img/cat-1.jpg" onclick="openLb('img/cat-1.jpg', 'Мясокомбинат')">
 
         <div class="cat__body">
 
@@ -1919,7 +1923,7 @@ document.addEventListener("keydown", function(e){
 
       <article class="cat">
 
-        <img src="img/cat-2.jpg" alt="Овощехранилище">
+        <img src="img/cat-2.jpg" alt="Овощехранилище" class="zoomable" data-zoom="img/cat-2.jpg" onclick="openLb('img/cat-2.jpg', 'Овощехранилище')">
 
         <div class="cat__body">
 
@@ -1943,7 +1947,7 @@ document.addEventListener("keydown", function(e){
 
       <article class="cat">
 
-        <img src="img/cat-3.jpg" alt="Фармацевтическая камера">
+        <img src="img/cat-3.jpg" alt="Фармацевтическая камера" class="zoomable" data-zoom="img/cat-3.jpg" onclick="openLb('img/cat-3.jpg', 'Фармацевтическая камера')">
 
         <div class="cat__body">
 
@@ -1980,7 +1984,7 @@ document.addEventListener("keydown", function(e){
 
     <div class="proto-grid">
         <article class="proto">
-          <div class="proto__media"><img src="img/proto-1.jpg" alt="Стеллаж для маркетплейса" loading="lazy">
+          <div class="proto__media"><img src="img/proto-1.jpg" alt="Стеллаж для маркетплейса" loading="lazy" class="zoomable" data-zoom="img/proto-1.jpg" onclick="openLb('img/proto-1.jpg', 'Стеллаж для маркетплейса')">
             <span class="proto__tag">Прототип 01</span></div>
           <div class="proto__body">
             <h3>Стеллаж для маркетплейса</h3>
@@ -1988,7 +1992,7 @@ document.addEventListener("keydown", function(e){
           </div>
         </article>
         <article class="proto">
-          <div class="proto__media"><img src="img/proto-2.jpg" alt="Модульная секция" loading="lazy">
+          <div class="proto__media"><img src="img/proto-2.jpg" alt="Модульная секция" loading="lazy" class="zoomable" data-zoom="img/proto-2.jpg" onclick="openLb('img/proto-2.jpg', 'Модульная секция')">
             <span class="proto__tag">Прототип 02</span></div>
           <div class="proto__body">
             <h3>Модульная секция</h3>
@@ -1996,7 +2000,7 @@ document.addEventListener("keydown", function(e){
           </div>
         </article>
         <article class="proto">
-          <div class="proto__media"><img src="img/proto-4.jpg" alt="Мобильная тележка" loading="lazy">
+          <div class="proto__media"><img src="img/proto-4.jpg" alt="Мобильная тележка" loading="lazy" class="zoomable" data-zoom="img/proto-4.jpg" onclick="openLb('img/proto-4.jpg', 'Мобильная тележка')">
             <span class="proto__tag">Прототип 04</span></div>
           <div class="proto__body">
             <h3>Мобильная тележка</h3>
@@ -2004,7 +2008,7 @@ document.addEventListener("keydown", function(e){
           </div>
         </article>
         <article class="proto">
-          <div class="proto__media"><img src="img/proto-3.jpg" alt="Система ячеек" loading="lazy">
+          <div class="proto__media"><img src="img/proto-3.jpg" alt="Система ячеек" loading="lazy" class="zoomable" data-zoom="img/proto-3.jpg" onclick="openLb('img/proto-3.jpg', 'Система ячеек')">
             <span class="proto__tag">Прототип 03</span></div>
           <div class="proto__body">
             <h3>Система ячеек</h3>
@@ -2098,7 +2102,7 @@ document.addEventListener("keydown", function(e){
     <div class="sk-grid">
       <article class="sk-card" data-zoom="img/sketch-5.jpg" tabindex="0" role="button" onclick="openLb('img/sketch-5.jpg', '')">
         <div class="sk-card__media">
-          <img src="img/sketch-5.jpg" alt="Эскизный проект холодильного склада" loading="lazy">
+          <img src="img/sketch-5.jpg" alt="Эскизный проект холодильного склада" loading="lazy" class="zoomable" data-zoom="img/sketch-5.jpg" onclick="openLb('img/sketch-5.jpg', 'Эскизный проект холодильного склада')">
           <span class="sk-card__badge sk-card__badge--navy">Чертёж</span>
         </div>
         <div class="sk-card__body">
@@ -2110,7 +2114,7 @@ document.addEventListener("keydown", function(e){
 
       <article class="sk-card" data-zoom="img/sketch-4.jpg" tabindex="0" role="button" onclick="openLb('img/sketch-4.jpg', '')">
         <div class="sk-card__media">
-          <img src="img/sketch-4.jpg" alt="Среднетемпературная камера хранения" loading="lazy">
+          <img src="img/sketch-4.jpg" alt="Среднетемпературная камера хранения" loading="lazy" class="zoomable" data-zoom="img/sketch-4.jpg" onclick="openLb('img/sketch-4.jpg', 'Среднетемпературная камера хранения')">
           <span class="sk-card__badge sk-card__badge--gold">Реализация</span>
         </div>
         <div class="sk-card__body">
@@ -2122,7 +2126,7 @@ document.addEventListener("keydown", function(e){
 
       <article class="sk-card" data-zoom="img/sketch-3.jpg" tabindex="0" role="button" onclick="openLb('img/sketch-3.jpg', '')">
         <div class="sk-card__media">
-          <img src="img/sketch-3.jpg" alt="Схема расстановки оборудования" loading="lazy">
+          <img src="img/sketch-3.jpg" alt="Схема расстановки оборудования" loading="lazy" class="zoomable" data-zoom="img/sketch-3.jpg" onclick="openLb('img/sketch-3.jpg', 'Схема расстановки оборудования')">
           <span class="sk-card__badge sk-card__badge--blue">3D-модель</span>
         </div>
         <div class="sk-card__body">
