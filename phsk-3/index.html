@@ -665,64 +665,117 @@ body{color:#111111}
 .tab.is-active{background:#1E5A8A;border-color:#1E5A8A}
 </style>
 <style>
-/* ============ 3D-КАЛЬКУЛЯТОР ============ */
+/* ================= 3D-КАЛЬКУЛЯТОР ================= */
 #calc3d{background:#F4F8FB}
-.calc-grid{display:grid;gap:20px;margin-top:26px}
-.scene{position:relative;height:340px;display:flex;align-items:center;justify-content:center;
-  perspective:1100px;background:linear-gradient(180deg,#FFFFFF 0%,#E7F1F8 100%);
-  border-radius:16px;border:1px solid #D6E4EE;overflow:hidden}
-.box{position:relative;transform-style:preserve-3d;transform:rotateX(-22deg) rotateY(-32deg);
-  transition:width .15s linear,height .15s linear}
-.face{position:absolute;border:1.5px solid #4FA4D3;background:rgba(79,164,211,.14);
-  box-shadow:inset 0 0 24px rgba(30,90,138,.10)}
-.face--floor{left:0;bottom:0;width:100%;height:var(--d);transform-origin:bottom;
-  transform:rotateX(90deg);background:rgba(79,164,211,.20)}
-.face--back{left:0;bottom:0;width:100%;height:100%;transform:translateZ(calc(var(--d) * -1));
-  background:rgba(30,90,138,.14)}
-.face--side{left:0;bottom:0;width:var(--d);height:100%;transform-origin:left;
-  transform:rotateY(90deg) translateZ(0);background:rgba(79,164,211,.10)}
-.calc-legend{position:absolute;left:14px;bottom:12px;font-size:12.5px;color:#1E5A8A;
-  background:#fff;border:1px solid #D6E4EE;border-radius:8px;padding:6px 10px}
-.calc-legend b{font-weight:700}
-.calc-panel{background:#fff;border:1px solid #D6E4EE;border-radius:16px;padding:22px}
+.calc3d-grid{display:grid;gap:22px;margin-top:26px}
+
+/* сцена */
+.scene{position:relative;height:380px;border-radius:18px;overflow:hidden;
+  background:radial-gradient(120% 90% at 50% 0%,#FFFFFF 0%,#E6F0F7 60%,#D8E6F0 100%);
+  border:1px solid #D6E4EE;display:flex;align-items:center;justify-content:center;
+  perspective:1200px}
+.scene__inner{transform-style:preserve-3d;transition:transform .3s ease}
+
+/* коробка */
+.room{position:relative;width:0;height:0;transform-style:preserve-3d;
+  transform:rotateX(-20deg) rotateY(-35deg)}
+.face{position:absolute;box-shadow:inset 0 0 0 1px rgba(30,90,138,.25)}
+.face{transition:width .1s linear,height .1s linear,transform .1s linear}
+
+/* пол — бетон */
+.floor{
+  width:var(--w);height:var(--d);
+  left:calc(var(--w) / -2);top:calc(var(--d) / -2);
+  transform:translate3d(0,calc(var(--h) / 2),0) rotateX(90deg);
+  background:
+    repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 2px,transparent 2px 40px),
+    linear-gradient(135deg,#8E969C,#6E767C 60%,#7C848A);
+}
+/* панели: металл с рёбрами жёсткости */
+.panel{
+  background-image:
+    linear-gradient(to right,rgba(255,255,255,.45),rgba(0,0,0,.10)),
+    repeating-linear-gradient(0deg,#E4E7EA 0 10px,#D2D7DB 10px 12px);
+  background-blend-mode:overlay,normal;
+}
+.back{
+  width:var(--w);height:var(--h);
+  left:calc(var(--w) / -2);top:calc(var(--h) / -2);
+  transform:translate3d(0,0,calc(var(--d) / -2));
+  filter:brightness(1.08);
+}
+.left{
+  width:var(--d);height:var(--h);
+  left:calc(var(--d) / -2);top:calc(var(--h) / -2);
+  transform:translate3d(calc(var(--w) / -2),0,0) rotateY(90deg);
+  filter:brightness(.72);
+}
+.right{
+  width:var(--d);height:var(--h);
+  left:calc(var(--d) / -2);top:calc(var(--h) / -2);
+  transform:translate3d(calc(var(--w) / 2),0,0) rotateY(90deg);
+  filter:brightness(.92);
+}
+/* дверь спереди */
+.door{
+  width:calc(var(--door) * 1px);height:calc(var(--h) * .82);
+  left:calc(var(--w) / 2 - var(--door) * 1px - 6px);top:calc(var(--h) / 2 - var(--h) * .82);
+  transform:translate3d(0,0,calc(var(--d) / 2));
+  background:
+    linear-gradient(100deg,rgba(255,255,255,.35),rgba(0,0,0,.25)),
+    repeating-linear-gradient(0deg,#C7CCD0 0 12px,#B4BABF 12px 14px);
+  box-shadow:inset 0 0 0 2px #6E767C, 6px 0 18px rgba(0,0,0,.25);
+  filter:brightness(.94);
+}
+.door::after{
+  content:"";position:absolute;right:10%;top:48%;width:10px;height:34px;border-radius:6px;
+  background:linear-gradient(#5A6166,#3C4247);box-shadow:0 1px 3px rgba(0,0,0,.4);
+}
+/* порожек */
+.sill{
+  width:calc(var(--door) * 1px);height:8px;
+  left:calc(var(--w) / 2 - var(--door) * 1px - 6px);top:calc(var(--h) / 2 - 8px);
+  transform:translate3d(0,0,calc(var(--d) / 2 + 4px));
+  background:linear-gradient(#9AA1A6,#6E767C);
+}
+
+/* подпись размеров */
+.scene__tags{position:absolute;left:14px;bottom:12px;display:flex;gap:6px;flex-wrap:wrap}
+.scene__tags span{background:#fff;border:1px solid #D6E4EE;border-radius:8px;padding:5px 9px;
+  font-size:12px;color:#1E5A8A;font-weight:600}
+.scene__hint{position:absolute;right:14px;top:12px;font-size:11.5px;color:#6B7B89}
+
+/* панель управления */
+.calc-panel{background:#fff;border:1px solid #D6E4EE;border-radius:18px;padding:22px}
+.calc-panel h3{margin:0 0 16px;font-size:19px;font-weight:800;color:#1E5A8A;
+  font-family:"Montserrat",sans-serif}
 .slider{margin-bottom:18px}
 .slider__top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
 .slider__top label{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:#4A4F53;
   font-weight:600}
 .slider__top output{font-family:"Montserrat",sans-serif;font-weight:700;color:#1E5A8A;font-size:15px}
-input[type=range]{-webkit-appearance:none;width:100%;height:6px;border-radius:99px;
-  background:linear-gradient(90deg,#4FA4D3 var(--fill,40%),#DCE7EF var(--fill,40%));outline:0}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;
-  background:#fff;border:3px solid #4FA4D3;cursor:pointer;box-shadow:0 2px 8px rgba(30,90,138,.25)}
-input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:99px;
+  background:linear-gradient(90deg,#4FA4D3 0%,#4FA4D3 var(--fill,40%),#DCE7EF var(--fill,40%),#DCE7EF 100%);
+  outline:0;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;
+  background:#fff;border:3px solid #4FA4D3;box-shadow:0 2px 8px rgba(30,90,138,.25);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;
   border:3px solid #4FA4D3;cursor:pointer}
-.calc-result{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 18px}
-.calc-result div{background:#F4F8FB;border-radius:12px;padding:14px}
-.calc-result span{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;
-  color:#4A4F53}
-.calc-result b{display:block;font-family:"Montserrat",sans-serif;font-size:21px;color:#1E5A8A;
-  margin-top:4px;line-height:1.15}
-.calc-note{font-size:12.5px;color:#4A4F53;margin:0 0 14px}
-.badge-hot{display:inline-flex;align-items:center;gap:6px;background:#FBEDF1;color:#821936;
-  border:1px solid #F0C9D4;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:99px}
+.calc-out{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 16px}
+.calc-out div{background:#F4F8FB;border-radius:12px;padding:14px}
+.calc-out span{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:#4A4F53}
+.calc-out b{display:block;font-family:"Montserrat",sans-serif;font-size:20px;color:#1E5A8A;margin-top:4px}
+.calc-panel .btn{width:100%}
+.calc-hot{display:inline-flex;align-items:center;gap:6px;background:#FBEDF1;color:#821936;
+  border:1px solid #F0C9D4;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:99px;
+  margin-bottom:12px}
 
-/* ============ ФОРМА ============ */
-#order-form-section{background:#fff}
-.form-grid{display:grid;gap:24px;margin-top:24px}
-.form-side{background:#F4F8FB;border:1px solid #D6E4EE;border-radius:16px;padding:22px}
-.form-side b{display:block;font-family:"Montserrat",sans-serif;color:#1E5A8A;margin-bottom:10px}
-.form-side ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px;color:#111}
-.form-side li::before{content:"—";color:#4FA4D3;margin-right:8px}
-.send-btns{display:grid;gap:10px;margin-top:6px}
-.btn-wa{background:#25D366;color:#fff}
-.btn-wa:hover{background:#1EBE5A}
-.btn-tg{background:#2AABEE;color:#fff}
-.btn-tg:hover{background:#1F97D4}
-.err{border-color:#D93A4A !important;box-shadow:0 0 0 3px rgba(217,58,74,.15) !important}
-@media(min-width:1024px){.calc-grid{grid-template-columns:1.05fr .95fr;gap:26px}
-  .form-grid{grid-template-columns:1fr 1fr;gap:28px}
-  .scene{height:420px}}
-</style></head>
+@media(min-width:1024px){
+  .calc3d-grid{grid-template-columns:1.05fr .95fr;gap:26px;align-items:start}
+  .scene{height:460px}
+}
+</style>
+</head>
 
 <body>
 
@@ -1455,50 +1508,63 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 
 <!-- ================= ФУТЕР ================= -->
 
-
 <section class="section" id="calc3d">
   <div class="wrap">
     <span class="label">Онлайн-расчёт</span>
-    <h2>Рассчитайте стоимость вашей холодильной камеры</h2>
-    <p class="sub">15 000 ₽ за 1 м³ — панели, монтаж и пуск включены. Двигайте ползунки: объём и цена пересчитываются сразу.</p>
+    <h2>Рассчитайте стоимость холодильной камеры</h2>
+    <p class="sub">15 000 ₽ за 1 м³. Модель меняется пропорционально размерам камеры.</p>
 
-    <div class="calc-grid">
+    <div class="calc3d-grid">
+      <!-- сцена -->
       <div class="scene">
-        <div class="box" id="3d-room" style="--w: 80px; --d: 48px; --h: 40px; width:80px; height:40px">
-          <div class="face face--floor"></div>
-          <div class="face face--back"></div>
-          <div class="face face--side"></div>
+        <div class="scene__inner" id="sceneInner">
+          <div class="room" id="room">
+            <div class="face floor"></div>
+            <div class="face panel back"></div>
+            <div class="face panel left"></div>
+            <div class="face panel right"></div>
+            <div class="face door"></div>
+            <div class="face sill"></div>
+          </div>
         </div>
-        <div class="calc-legend">Д <b id="leg-l">5</b> · Ш <b id="leg-w">3</b> · В <b id="leg-h">2.5</b> м</div>
+        <div class="scene__tags">
+          <span>Д: <b id="tag-l">5</b> м</span>
+          <span>Ш: <b id="tag-w">4</b> м</span>
+          <span>В: <b id="tag-h">3</b> м</span>
+        </div>
+        <div class="scene__hint">1 м = 20 px</div>
       </div>
 
+      <!-- управление -->
       <div class="calc-panel">
+        <h3>Параметры камеры</h3>
+
         <div class="slider">
-          <div class="slider__top"><label for="range-length">Длина</label><output id="out-l">5 м</output></div>
+          <div class="slider__top"><label for="range-length">Длина (L)</label><output id="out-l">5 м</output></div>
           <input type="range" id="range-length" min="2" max="20" step="0.5" value="5">
         </div>
         <div class="slider">
-          <div class="slider__top"><label for="range-width">Ширина</label><output id="out-w">3 м</output></div>
-          <input type="range" id="range-width" min="2" max="20" step="0.5" value="3">
+          <div class="slider__top"><label for="range-width">Ширина (W)</label><output id="out-w">4 м</output></div>
+          <input type="range" id="range-width" min="2" max="20" step="0.5" value="4">
         </div>
         <div class="slider">
-          <div class="slider__top"><label for="range-height">Высота</label><output id="out-h">2.5 м</output></div>
-          <input type="range" id="range-height" min="2" max="6" step="0.1" value="2.5">
+          <div class="slider__top"><label for="range-height">Высота (H)</label><output id="out-h">3 м</output></div>
+          <input type="range" id="range-height" min="2" max="6" step="0.1" value="3">
         </div>
 
-        <div class="calc-result">
-          <div><span>Объём</span><b id="res-volume">37,5 м³</b></div>
-          <div><span>Стоимость</span><b id="res-price">562 500 ₽</b></div>
+        <div class="calc-out">
+          <div><span>Объём</span><b id="res-volume">60 м³</b></div>
+          <div><span>Стоимость</span><b id="res-price">900 000 ₽</b></div>
         </div>
-        <p class="calc-note"><span class="badge-hot">Срочно</span> Смета за 15 минут, монтаж от 5 дней.</p>
-        <button class="btn btn--accent btn--full" id="btn-fix-calc" type="button">
-          Зафиксировать расчёт и получить смету →
+
+        <div class="calc-hot">Срочно</div>
+        <button class="btn btn--accent" id="btn-fix-calc" type="button">
+          Зафиксировать расчёт
         </button>
       </div>
     </div>
   </div>
 </section>
-
 <section class="section" id="order-form-section">
   <div class="wrap">
     <span class="label">Заявка</span>
@@ -2068,14 +2134,19 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 </script>
 
 
+
+
 <script>
 (function(){
   "use strict";
 
+  var PX = 20;          /* 1 метр = 20 пикселей */
   var RATE = 15000;
-  var room = document.getElementById("3d-room");
-  if (!room) return;
+  var DOOR_M = 1.6;     /* ширина двери в метрах */
 
+  var room = document.getElementById("room");
+  var inner = document.getElementById("sceneInner");
+  var scene = document.querySelector(".scene");
   var L = document.getElementById("range-length");
   var W = document.getElementById("range-width");
   var H = document.getElementById("range-height");
@@ -2084,22 +2155,25 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
   var outH = document.getElementById("out-h");
   var resV = document.getElementById("res-volume");
   var resP = document.getElementById("res-price");
-  var legL = document.getElementById("leg-l");
-  var legW = document.getElementById("leg-w");
-  var legH = document.getElementById("leg-h");
-  var calcData = document.getElementById("calc-data");
+  var tagL = document.getElementById("tag-l");
+  var tagW = document.getElementById("tag-w");
+  var tagH = document.getElementById("tag-h");
   var comment = document.getElementById("user-comment");
 
-  var SCALE = 9;          /* пикселей на метр */
-  var BASE_H = 90;        /* высота модели при 2 м */
-
-  function fmt(n){
-    return n.toLocaleString("ru-RU").replace(/\.0$/, "");
-  }
-
+  function num(n){ return n.toLocaleString("ru-RU"); }
   function fill(el){
     var p = (el.value - el.min) / (el.max - el.min) * 100;
     el.style.setProperty("--fill", p + "%");
+  }
+
+  function fit(pxW, pxH, pxD){
+    /* вписываем модель в сцену без искажения пропорций */
+    var maxW = scene.clientWidth - 80;
+    var maxH = scene.clientHeight - 80;
+    var modelW = pxW + pxD * 0.75;
+    var modelH = pxH + pxD * 0.5;
+    var k = Math.min(1, maxW / modelW, maxH / modelH);
+    inner.style.transform = "scale(" + k.toFixed(3) + ")";
   }
 
   function update(){
@@ -2107,122 +2181,124 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
     var w = parseFloat(W.value);
     var h = parseFloat(H.value);
 
-    var volume = l * w * h;
-    var price = volume * RATE;
+    var pxL = Math.round(l * PX);
+    var pxW = Math.round(w * PX);
+    var pxH = Math.round(h * PX);
+
+    room.style.setProperty("--w", pxL + "px");
+    room.style.setProperty("--d", pxW + "px");
+    room.style.setProperty("--h", pxH + "px");
+    room.style.setProperty("--door", Math.min(pxL * 0.5, DOOR_M * PX));
 
     outL.textContent = l + " м";
     outW.textContent = w + " м";
     outH.textContent = h + " м";
-    legL.textContent = l;
-    legW.textContent = w;
-    legH.textContent = h;
+    tagL.textContent = l;
+    tagW.textContent = w;
+    tagH.textContent = h;
 
-    resV.textContent = fmt(Math.round(volume * 10) / 10) + " м³";
-    resP.textContent = fmt(Math.round(price)) + " ₽";
-
-    /* визуал: ширина и глубина модели в пикселях */
-    var pxW = Math.round(l * SCALE);
-    var pxD = Math.round(w * SCALE);
-    var pxH = Math.round(h * (BASE_H / 2));
-    room.style.width = pxW + "px";
-    room.style.height = pxH + "px";
-    room.style.setProperty("--w", pxW + "px");
-    room.style.setProperty("--d", pxD + "px");
-    room.style.setProperty("--h", pxH + "px");
+    var volume = l * w * h;
+    var price = volume * RATE;
+    resV.textContent = num(Math.round(volume * 10) / 10) + " м³";
+    resP.textContent = num(Math.round(price)) + " ₽";
 
     [L, W, H].forEach(fill);
+    fit(pxL, pxH, pxW);
 
-    var text = "Расчет: Д=" + l + "м, Ш=" + w + "м, В=" + h + "м. " +
-               "Объем=" + (Math.round(volume * 10) / 10) + "м³. " +
-               "Стоимость=" + Math.round(price) + "₽";
-    calcData.value = text;
-    comment.value = text;
+    if (comment){
+      comment.value = "Расчет: Д=" + l + "м, Ш=" + w + "м, В=" + h + "м. " +
+                      "Объем=" + (Math.round(volume * 10) / 10) + "м³. " +
+                      "Стоимость=" + Math.round(price) + "₽";
+    }
   }
 
   [L, W, H].forEach(function(el){ el.addEventListener("input", update); });
+  window.addEventListener("resize", update);
+  setTimeout(update, 60);
   update();
 
-  /* фиксация расчёта и переход к форме */
+  /* фиксация → скролл к форме */
   document.getElementById("btn-fix-calc").addEventListener("click", function(){
     update();
     var target = document.getElementById("order-form-section");
-    target.scrollIntoView({behavior:"smooth", block:"start"});
+    if (target) target.scrollIntoView({behavior:"smooth", block:"start"});
     setTimeout(function(){
-      document.getElementById("user-name").focus({preventScroll:true});
+      var n = document.getElementById("user-name");
+      if (n) n.focus({preventScroll:true});
     }, 500);
   });
 
   /* маска телефона */
-  var phoneInput = document.getElementById("user-phone");
-  function digits(v){ return (v || "").replace(/\D/g, ""); }
-  function buildPhone(d){
-    if (d.charAt(0) === "8") d = "7" + d.slice(1);
-    if (d === "") return "+7 ";
-    if (d.charAt(0) !== "7") d = "7" + d;
-    d = d.slice(0, 11);
-    var o = "+7";
-    if (d.length > 1) o += " (" + d.slice(1, 4);
-    if (d.length >= 4) o += ") " + d.slice(4, 7);
-    if (d.length >= 7) o += "-" + d.slice(7, 9);
-    if (d.length >= 9) o += "-" + d.slice(9, 11);
-    return o;
-  }
-  phoneInput.addEventListener("input", function(){
-    var caret = phoneInput.selectionStart || 0;
-    var left = digits(phoneInput.value.slice(0, caret)).length;
-    var next = buildPhone(digits(phoneInput.value));
-    phoneInput.value = next;
-    var pos = 0, seen = 0;
-    while (pos < next.length && seen < left){
-      if (/\d/.test(next.charAt(pos))) seen++;
-      pos++;
+  var phone = document.getElementById("user-phone");
+  if (phone){
+    function dg(v){ return (v || "").replace(/\D/g, ""); }
+    function bp(d){
+      if (d.charAt(0) === "8") d = "7" + d.slice(1);
+      if (!d) return "+7 ";
+      if (d.charAt(0) !== "7") d = "7" + d;
+      d = d.slice(0, 11);
+      var o = "+7";
+      if (d.length > 1) o += " (" + d.slice(1, 4);
+      if (d.length >= 4) o += ") " + d.slice(4, 7);
+      if (d.length >= 7) o += "-" + d.slice(7, 9);
+      if (d.length >= 9) o += "-" + d.slice(9, 11);
+      return o;
     }
-    try { phoneInput.setSelectionRange(pos, pos); } catch(e){}
-  });
-  phoneInput.addEventListener("keydown", function(e){
-    if (e.key === "Backspace" && (phoneInput.selectionStart || 0) <= 3) e.preventDefault();
-  });
+    phone.addEventListener("input", function(){
+      var caret = phone.selectionStart || 0;
+      var left = dg(phone.value.slice(0, caret)).length;
+      var next = bp(dg(phone.value));
+      phone.value = next;
+      var pos = 0, seen = 0;
+      while (pos < next.length && seen < left){
+        if (/\d/.test(next.charAt(pos))) seen++;
+        pos++;
+      }
+      try { phone.setSelectionRange(pos, pos); } catch(e){}
+    });
+    phone.addEventListener("keydown", function(e){
+      if (e.key === "Backspace" && (phone.selectionStart || 0) <= 3) e.preventDefault();
+    });
+  }
 
-  /* валидация и отправка */
-  var nameInput = document.getElementById("user-name");
+  /* отправка */
+  var nameField = document.getElementById("user-name");
 
-  function validate(){
+  function valid(){
     var ok = true;
-    [nameInput, phoneInput].forEach(function(el){ el.classList.remove("err"); });
-
-    if (!nameInput.value.trim()){ nameInput.classList.add("err"); ok = false; }
-    if (digits(phoneInput.value).length < 11){ phoneInput.classList.add("err"); ok = false; }
-
+    [nameField, phone].forEach(function(el){ if (el) el.classList.remove("err"); });
+    if (nameField && !nameField.value.trim()){ nameField.classList.add("err"); ok = false; }
+    if (phone && dg(phone.value).length < 11){ phone.classList.add("err"); ok = false; }
     if (!ok){
-      (nameInput.classList.contains("err") ? nameInput : phoneInput).focus();
+      var first = (nameField && nameField.classList.contains("err")) ? nameField : phone;
+      if (first) first.focus();
     }
     return ok;
   }
 
-  function buildText(){
+  function text(){
     var l = L.value, w = W.value, h = H.value;
-    var volume = Math.round(parseFloat(l) * parseFloat(w) * parseFloat(h) * 10) / 10;
-    var price = Math.round(volume * RATE);
+    var vol = Math.round(parseFloat(l) * parseFloat(w) * parseFloat(h) * 10) / 10;
+    var price = Math.round(vol * RATE);
     return "Здравствуйте! Хочу заказать холодильную камеру.\n" +
-           "Имя: " + nameInput.value.trim() + "\n" +
-           "Телефон: " + phoneInput.value + "\n" +
-           "Параметры: Д-" + l + "м, Ш-" + w + "м, В-" + h + "м. " +
-           "Объем: " + volume + "м³. Примерная стоимость: " + price + "₽.\n" +
-           "Комментарий: " + comment.value;
+      "Имя: " + (nameField ? nameField.value.trim() : "") + "\n" +
+      "Телефон: " + (phone ? phone.value : "") + "\n" +
+      "Параметры: Д-" + l + "м, Ш-" + w + "м, В-" + h + "м. " +
+      "Объем: " + vol + "м³. Примерная стоимость: " + price + "₽.\n" +
+      "Комментарий: " + (comment ? comment.value : "");
   }
 
-  document.getElementById("send-wa").addEventListener("click", function(){
-    if (!validate()) return;
-    var url = "https://wa.me/79372934728?text=" + encodeURIComponent(buildText());
-    window.open(url, "_blank");
+  var wa = document.getElementById("send-wa");
+  if (wa) wa.addEventListener("click", function(){
+    if (!valid()) return;
+    window.open("https://wa.me/79372934728?text=" + encodeURIComponent(text()), "_blank");
   });
 
-  document.getElementById("send-tg").addEventListener("click", function(){
-    if (!validate()) return;
-    var text = buildText();
-    var url = "https://t.me/share/url?url=" + encodeURIComponent("https://phsk-holod.ru") +
-              "&text=" + encodeURIComponent(text);
-    window.open(url, "_blank");
+  var tg = document.getElementById("send-tg");
+  if (tg) tg.addEventListener("click", function(){
+    if (!valid()) return;
+    window.open("https://t.me/share/url?url=" + encodeURIComponent("https://phsk-holod.ru") +
+                "&text=" + encodeURIComponent(text()), "_blank");
   });
 })();
 </script>
