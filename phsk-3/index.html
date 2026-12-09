@@ -1065,6 +1065,22 @@ html{scroll-behavior:smooth}
   100%{opacity:0;transform:scale(1.07)}
 }
 </style>
+<style>
+/* слайдшоу в блоке калькулятора */
+#calc3d{position:relative;overflow:hidden;background:#F4F8FB}
+.calc-bg{position:absolute;inset:-3%;z-index:0;pointer-events:none}
+.calc-bg span{position:absolute;inset:0;background-size:cover;background-position:center;
+  opacity:0;animation:kbFade5 25s ease-in-out infinite;will-change:opacity,transform}
+.calc-bg span:nth-child(1){animation-delay:0s}
+.calc-bg span:nth-child(2){animation-delay:5s}
+.calc-bg span:nth-child(3){animation-delay:10s}
+.calc-bg span:nth-child(4){animation-delay:15s}
+.calc-bg span:nth-child(5){animation-delay:20s}
+.calc-veil{position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(244,248,251,.90) 0%,rgba(244,248,251,.94) 60%,rgba(244,248,251,.96) 100%)}
+#calc3d > .wrap{position:relative;z-index:2}
+@media(prefers-reduced-motion:reduce){.calc-bg span{animation:none}.calc-bg span:first-child{opacity:.3}}
+</style>
 </head>
 
 <body>
@@ -1320,7 +1336,7 @@ html{scroll-behavior:smooth}
   </div>
 
 </section>
-<section data-reveal class="section" id="calc3d">
+<section data-reveal class="section" id="calc3d"><div class="calc-bg"><span style="background-image:url(&#39;img/hero-1.jpg&#39;)"></span><span style="background-image:url(&#39;img/hero-2.jpg&#39;)"></span><span style="background-image:url(&#39;img/hero-3.jpg&#39;)"></span><span style="background-image:url(&#39;img/hero-4.jpg&#39;)"></span><span style="background-image:url(&#39;img/hero-5.jpg&#39;)"></span></div><div class="calc-veil"></div>
   <div class="wrap">
     <span class="label">Онлайн-расчёт</span>
     <h2 data-reveal>Рассчитайте стоимость холодильной камеры</h2>
