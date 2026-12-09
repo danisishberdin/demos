@@ -1523,6 +1523,31 @@ document.addEventListener("keydown", function(e){
 /* старые линейки — скрыть, если остались */
 .mline,.mlabel{display:none !important}
 </style>
+<style>
+/* ===== мобильная адаптация шапки ===== */
+@media(max-width:640px){
+  /* верхняя полоса: аккуратные строки вместо сжатия влево */
+  .topbar{font-size:12px}
+  .topbar__in{display:grid;gap:6px;padding:10px 0;justify-items:stretch}
+  .topbar__left{display:grid;gap:4px;justify-items:start}
+  .topbar__left span{display:block;line-height:1.35;white-space:normal}
+  .topbar__right{display:flex;justify-content:space-between;align-items:center;gap:10px;
+    padding-top:6px;border-top:1px solid rgba(255,255,255,.12)}
+  .topbar__right a{font-size:13px}
+  .topbar__right span{font-size:11.5px;opacity:.8}
+
+  /* логотип крупнее */
+  .header__in{height:auto;padding:10px 0;gap:10px}
+  .logo__img{height:40px !important}
+  .logo{gap:10px}
+  .header__cta{display:inline-flex;padding:11px 14px;font-size:12.5px}
+  .burger{width:42px;height:42px}
+}
+@media(max-width:380px){
+  .logo__img{height:34px !important}
+  .header__cta{padding:10px 12px;font-size:12px}
+}
+</style>
 </head>
 
 <body>
@@ -1547,7 +1572,7 @@ document.addEventListener("keydown", function(e){
 
     <div class="topbar__right">
 
-      <a href="tel:+78432000000">+7 (843) 200-00-00</a>
+      <a href="tel:+79372934728">+7 (937) 293-47-28</a>
 
       <span>Перезвоним за 15 минут</span>
 
@@ -2479,7 +2504,7 @@ document.addEventListener("keydown", function(e){
 
         <ul>
 
-          <li><a href="tel:+78432000000">+7 (843) 200-00-00</a></li>
+          <li><a href="tel:+79372934728">+7 (937) 293-47-28</a></li>
 
           <li><a href="mailto:zakaz@phsk-holod.ru">zakaz@phsk-holod.ru</a></li>
 
