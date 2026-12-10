@@ -1776,6 +1776,12 @@ document.addEventListener("keydown", function(e){
   .temp-card__body{padding:24px 30px 30px}
 }
 </style>
+<style>
+/* выноски стали заметнее */
+.temp-links polyline{fill:none;stroke:#A9B7C6;stroke-width:1.2;stroke-linejoin:round}
+.temp-links polyline.is-on{stroke:#08182B;stroke-width:1.8}
+.temp-dots i{box-shadow:0 0 0 3px #F5F7FA}
+</style>
 </head>
 
 <body>
@@ -3698,25 +3704,25 @@ document.addEventListener("keydown", function(e){
 
 <script>
 (function(){
-  /* диапазон в градусах → положение на шкале: +10 вверху, −40 внизу, 12 px на градус */
+  /* +10 °C вверху, −40 °C внизу: 12 px на градус */
   function yFor(t){ return (10 - t) * 12; }
 
   var D = [
-    {n:"Цветы", r:"+2…+8 °C", t1:8, t2:2, label:24, img:"img/obj-2.jpg",
+    {n:"Цветы", r:"+2…+8 °C", t1:8, t2:2, yl:24, img:"img/temp-flowers.jpg",
      t:"Держим влажность 90–95% и мягкую вентиляцию: бутоны не раскрываются раньше срока."},
-    {n:"Фармацевтика", r:"+2…+8 °C", t1:8, t2:2, label:96, img:"img/obj-5.jpg",
+    {n:"Фармацевтика", r:"+2…+8 °C", t1:8, t2:2, yl:96, img:"img/temp-pharma.jpg",
      t:"Дублируем агрегаты, ведём журнал температур и валидацию — под требования GDP."},
-    {n:"Молочная продукция", r:"+2…+6 °C", t1:6, t2:2, label:144, img:"img/obj-2.jpg",
+    {n:"Молочная продукция", r:"+2…+6 °C", t1:6, t2:2, yl:152, img:"img/temp-milk.jpg",
      t:"Ставим испарители подальше от дверей: перепад при открывании портит продукт быстрее срока."},
-    {n:"Овощи и фрукты", r:"0…+4 °C", t1:4, t2:0, label:192, img:"img/obj-4.jpg",
+    {n:"Овощи и фрукты", r:"0…+4 °C", t1:4, t2:0, yl:208, img:"img/temp-veg.jpg",
      t:"Считаем воздухообмен: застой воздуха даёт конденсат и гниль. Влажность 90–95%."},
-    {n:"Мясо охлаждённое", r:"−2…+2 °C", t1:2, t2:-2, label:264, img:"img/obj-3.jpg",
+    {n:"Мясо охлаждённое", r:"−2…+2 °C", t1:2, t2:-2, yl:272, img:"img/temp-meat.jpg",
      t:"Режим ближе к нулю и стабильность: колебания больше 1 °C сокращают срок хранения."},
-    {n:"Заморозка мяса и рыбы", r:"−18…−25 °C", t1:-18, t2:-25, label:378, img:"img/obj-6.jpg",
+    {n:"Заморозка мяса и рыбы", r:"−18…−25 °C", t1:-18, t2:-25, yl:378, img:"img/temp-frozen.jpg",
      t:"Низкотемпературная камера с запасом мощности на загрузку туш и подвесные пути."},
-    {n:"Мороженое", r:"−25…−30 °C", t1:-25, t2:-30, label:450, img:"img/obj-1.jpg",
+    {n:"Мороженое", r:"−25…−30 °C", t1:-25, t2:-30, yl:450, img:"img/temp-ice.jpg",
      t:"Держим ровно: при разморозке кристаллы растут, продукт теряет структуру."},
-    {n:"Шоковая заморозка", r:"−35…−40 °C", t1:-35, t2:-40, label:570, img:"img/obj-6.jpg",
+    {n:"Шоковая заморозка", r:"−35…−40 °C", t1:-35, t2:-40, yl:570, img:"img/temp-shock.jpg",
      t:"Панели 150 мм, мощные воздухоохладители, заморозка до −18 °C в толще за 2–6 часов."}
   ];
 
@@ -3737,22 +3743,25 @@ document.addEventListener("keydown", function(e){
   var pills = [], buttons = [], lines = [], markers = [];
 
   D.forEach(function(d, i){
-    var top = (d.label !== undefined) ? d.label : yFor((d.t1 + d.t2) / 2);
+    var ya = yFor((d.t1 + d.t2) / 2);   /* точка на градуснике */
+    var yl = d.yl;                      /* высота плашки */
 
     var dot = document.createElement("i");
-    dot.style.top = top + "px";
+    dot.style.top = ya + "px";
     dots.appendChild(dot);
     markers.push(dot);
 
+    /* выноска: от оси вбок, потом наклон к плашке */
     var ln = document.createElementNS(NS, "polyline");
-    ln.setAttribute("points", "62," + top + " 84," + top + " 106," + top + " 120," + top);
+    ln.setAttribute("points",
+      "62," + ya + " 86," + ya + " 104," + yl + " 118," + yl);
     links.appendChild(ln);
     lines.push(ln);
 
     var p = document.createElement("button");
     p.type = "button";
     p.className = "temp-pill";
-    p.style.top = top + "px";
+    p.style.top = yl + "px";
     p.innerHTML = "<b>" + d.n + "</b><span>" + d.r + "</span>";
     p.setAttribute("aria-label", d.n + ", " + d.r);
     p.addEventListener("mouseenter", function(){ set(i); });
@@ -3778,7 +3787,7 @@ document.addEventListener("keydown", function(e){
     var b = Math.max(yFor(d.t1), yFor(d.t2));
 
     band.style.top = a + "px";
-    band.style.height = Math.max(b - a, 12) + "px";
+    band.style.height = Math.max(b - a, 14) + "px";
     band.classList.add("is-on");
 
     elName.textContent = d.n;
