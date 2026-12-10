@@ -1782,6 +1782,51 @@ document.addEventListener("keydown", function(e){
 .temp-links polyline.is-on{stroke:#08182B;stroke-width:1.8}
 .temp-dots i{box-shadow:0 0 0 3px #F5F7FA}
 </style>
+<style>
+/* ===== температура в стиле этапов ===== */
+#temperature.process-dark{padding:clamp(56px,7vw,96px) 0 !important}
+#temperature > .wrap{position:relative;z-index:2}
+#temperature .temp-cap{color:#8FB8D6 !important}
+#temperature .temp-title{color:#fff !important}
+#temperature .temp-lead{color:#D3E1EE !important}
+
+/* ось и подписи градусов */
+#temperature .temp-axis{background:rgba(255,255,255,.16)}
+#temperature .temp-tick i{color:#A9C2D6 !important}
+#temperature .temp-dots i{border-color:#9CC4E0 !important;background:#0B2239 !important;
+  box-shadow:0 0 0 3px rgba(11,34,57,.9)}
+#temperature .temp-dots i.is-on{background:#F5B301 !important;border-color:#F5B301 !important}
+#temperature .temp-links polyline{stroke:rgba(169,194,214,.55)}
+#temperature .temp-links polyline.is-on{stroke:#F5B301;stroke-width:2}
+
+/* плашки категорий */
+#temperature .temp-pill{
+  background:rgba(255,255,255,.07) !important;
+  border-color:rgba(255,255,255,.18) !important;
+  backdrop-filter:blur(4px);
+}
+#temperature .temp-pill b{color:#fff !important}
+#temperature .temp-pill span{color:#A9C2D6 !important}
+#temperature .temp-pill:hover,#temperature .temp-pill:focus-visible{
+  background:rgba(255,255,255,.14) !important;border-color:rgba(255,255,255,.45) !important}
+#temperature .temp-pill.is-on{
+  background:#fff !important;border-color:#fff !important;
+  box-shadow:0 10px 26px rgba(0,0,0,.35);
+}
+#temperature .temp-pill.is-on b{color:#08182B !important}
+#temperature .temp-pill.is-on span{color:#5B6675 !important}
+
+/* лента для телефона */
+#temperature .temp-hbtn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2)}
+#temperature .temp-hbtn b{color:#fff}
+#temperature .temp-hbtn span{color:#A9C2D6}
+#temperature .temp-hbtn.is-on{background:#fff;border-color:#fff}
+#temperature .temp-hbtn.is-on b{color:#08182B}
+#temperature .temp-hbtn.is-on span{color:#5B6675}
+
+/* карточка остаётся белой, но тень глубже */
+#temperature .temp-card{box-shadow:0 18px 46px rgba(0,0,0,.38) !important;border-color:rgba(255,255,255,.5)}
+</style>
 </head>
 
 <body>
@@ -2086,7 +2131,7 @@ document.addEventListener("keydown", function(e){
 
 
 
-<section class="section temp-sec" id="temperature">
+<section class="section temp-sec process-dark" id="temperature"><div class="proc-bg"><span style="background-image:url('img/hero-1.jpg')"></span><span style="background-image:url('img/hero-2.jpg')"></span><span style="background-image:url('img/hero-3.jpg')"></span><span style="background-image:url('img/hero-4.jpg')"></span><span style="background-image:url('img/hero-5.jpg')"></span></div><div class="proc-veil"></div>
   <div class="wrap">
     <p class="temp-cap">Отрасли</p>
     <h2 class="temp-title">Температура под ваш продукт</h2>
