@@ -1890,7 +1890,7 @@ document.addEventListener("keydown", function(e){
   <div class="wrap">
     <span class="label">Онлайн-расчёт</span>
     <h2 data-reveal>Рассчитайте стоимость холодильной камеры</h2>
-    <p class="sub">15 000 ₽ за 1 м³. Панели сохраняют размер при любой длине камеры.</p>
+    <p class="sub">от 15 000 ₽ за 1 м³. Панели сохраняют размер при любой длине камеры.</p>
 
     <div class="calc3d-grid">
       <div class="scene" data-reveal id="scene">
@@ -3195,9 +3195,8 @@ document.addEventListener("keydown", function(e){
     [L, W, H].forEach(fill);
 
     if (comment){
-      comment.value = "Расчет: Д=" + l + "м, Ш=" + w + "м, В=" + h + "м. " +
-                      "Объем=" + (Math.round(volume * 10) / 10) + "м³. " +
-                      "Стоимость=" + Math.round(price) + "₽";
+      comment.value = "Параметры камеры: длина " + l + " м, ширина " + w +
+                      " м, высота " + h + " м. Объём " + (Math.round(volume * 10) / 10) + " м³.";
     }
   }
 
