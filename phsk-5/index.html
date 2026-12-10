@@ -1669,6 +1669,30 @@ document.addEventListener("keydown", function(e){
   backface-visibility:visible !important;
 }
 </style>
+<style>
+/* кнопка музыки */
+.music-btn{
+  position:fixed;left:16px;bottom:16px;z-index:90;
+  display:inline-flex;align-items:center;gap:8px;
+  padding:11px 14px;border-radius:999px;border:1px solid rgba(8,24,43,.18);
+  background:rgba(255,255,255,.96);color:#08182B;cursor:pointer;
+  font-family:"Inter",sans-serif;font-size:12.5px;font-weight:600;
+  box-shadow:0 8px 22px rgba(8,24,43,.18);transition:transform .2s,box-shadow .2s,background .2s;
+  backdrop-filter:blur(6px);
+}
+.music-btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(8,24,43,.24)}
+.music-btn.is-on{background:#08182B;color:#fff;border-color:#08182B}
+.music-btn svg{width:16px;height:16px;stroke:currentColor;flex:0 0 16px}
+.music-btn .eq{display:none;align-items:flex-end;gap:2px;height:12px}
+.music-btn.is-on .eq{display:inline-flex}
+.music-btn.is-on .note{display:none}
+.eq i{display:block;width:3px;background:currentColor;border-radius:1px;animation:eq 1s ease-in-out infinite}
+.eq i:nth-child(1){height:5px;animation-delay:0s}
+.eq i:nth-child(2){height:11px;animation-delay:.15s}
+.eq i:nth-child(3){height:7px;animation-delay:.3s}
+@keyframes eq{0%,100%{transform:scaleY(.5)}50%{transform:scaleY(1)}}
+@media(max-width:640px){.music-btn{left:12px;bottom:12px;padding:10px 12px;font-size:12px}}
+</style>
 </head>
 
 <body>
@@ -3421,6 +3445,111 @@ document.addEventListener("keydown", function(e){
   });
   document.addEventListener("keydown", function(e){
     if (e.key === "Escape") close();
+  });
+})();
+</script>
+
+<button class="music-btn" id="musicBtn" type="button" aria-pressed="false" aria-label="Включить музыку">
+  <span class="note">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>
+    </svg>
+  </span>
+  <span class="eq"><i></i><i></i><i></i></span>
+  <span id="musicLabel">Включить музыку</span>
+</button>
+
+<script>
+(function(){
+  "use strict";
+  var btn = document.getElementById("musicBtn");
+  if (!btn) return;
+  var label = document.getElementById("musicLabel");
+  var ctx = null, master = null, timer = null, playing = false;
+
+  /* простая мелодия: спокойные фортепианные фразы в ля-миноре */
+  var SEQ = [
+    [220.00, 261.63, 329.63],   /* Am */
+    [174.61, 220.00, 261.63],   /* F  */
+    [196.00, 246.94, 293.66],   /* G  */
+    [164.81, 196.00, 246.94]    /* E  */
+  ];
+  var step = 0;
+
+  function note(freq, time, dur, vol){
+    var o = ctx.createOscillator();
+    var o2 = ctx.createOscillator();
+    var g = ctx.createGain();
+
+    o.type = "triangle";
+    o.frequency.value = freq;
+    o2.type = "sine";
+    o2.frequency.value = freq * 2;
+
+    var g2 = ctx.createGain();
+    g2.gain.value = 0.25;
+    o2.connect(g2);
+    g2.connect(g);
+
+    o.connect(g);
+    g.connect(master);
+
+    /* мягкая атака и длинный хвост — похоже на фортепиано */
+    var t = ctx.currentTime + time;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+
+    o.start(t); o2.start(t);
+    o.stop(t + dur + 0.05); o2.stop(t + dur + 0.05);
+  }
+
+  function phrase(){
+    if (!playing) return;
+    var chord = SEQ[step % SEQ.length];
+    step++;
+
+    /* арпеджио: три ноты подряд, потом аккорд целиком */
+    chord.forEach(function(f, i){ note(f, i * 0.42, 2.6, 0.05); });
+    setTimeout(function(){
+      if (!playing) return;
+      chord.forEach(function(f){ note(f, 0, 3.4, 0.028); });
+    }, 1400);
+  }
+
+  function start(){
+    if (!ctx) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) { label.textContent = "Музыка не поддерживается"; return; }
+      ctx = new AC();
+      master = ctx.createGain();
+      master.gain.value = 0.5;
+      master.connect(ctx.destination);
+    }
+    if (ctx.state === "suspended") ctx.resume();
+    playing = true;
+    btn.classList.add("is-on");
+    btn.setAttribute("aria-pressed", "true");
+    label.textContent = "Выключить музыку";
+    phrase();
+    timer = setInterval(function(){ if (playing) phrase(); }, 4200);
+  }
+
+  function stop(){
+    playing = false;
+    clearInterval(timer);
+    btn.classList.remove("is-on");
+    btn.setAttribute("aria-pressed", "false");
+    label.textContent = "Включить музыку";
+    if (master && ctx){
+      master.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.25);
+      setTimeout(function(){ if (!playing && master) master.gain.value = 0.5; }, 900);
+    }
+  }
+
+  btn.addEventListener("click", function(){ playing ? stop() : start(); });
+  document.addEventListener("visibilitychange", function(){
+    if (document.hidden && playing) stop();
   });
 })();
 </script>
