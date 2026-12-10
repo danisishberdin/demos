@@ -1656,6 +1656,19 @@ document.addEventListener("keydown", function(e){
 </style>
 <meta property="og:title" content="ПХСК холод — промышленный холод и камеры под ключ">
 <meta property="og:description" content="Проектирование, панели PIR/PUR, монтаж и сервис 24/7.">
+<style>
+/* крыша: без щели, с напуском 3px по краям, чтобы не было стыка */
+.room .roof{
+  width:calc(var(--bw) + 6px) !important;
+  height:calc(var(--bd) + 6px) !important;
+  left:calc(var(--bw) / -2 - 3px) !important;
+  top:calc(var(--bd) / -2 - 3px) !important;
+  transform:translate3d(0,calc(var(--bh) / -2),0) rotateX(90deg) !important;
+  background:#E2E8F0 !important;
+  box-shadow:inset 0 0 0 1px rgba(30,90,138,.22), inset 0 0 26px rgba(30,90,138,.08) !important;
+  backface-visibility:visible !important;
+}
+</style>
 </head>
 
 <body>
