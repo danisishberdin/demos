@@ -3104,7 +3104,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 
           <div class="field"><label for="comment">Комментарий</label>
 
-            <textarea id="comment" name="comment" placeholder="Параметры камеры, сроки, особенности объекта"></textarea></div>
+            <textarea id="comment" name="comment">Параметры камеры: длина, ширина, высота, температурный режим.</textarea></div>
 
           <div class="form-send"><button class="btn btn--accent btn--wide" type="submit" data-send="wa">Отправить в WhatsApp</button><button class="btn btn--ghost btn--wide" type="button" id="sendTg" data-send="tg">Отправить в Telegram</button></div>
 
@@ -3137,9 +3137,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 
         </a>
 
-        <p style="margin:0">Холодильные камеры и промышленный холод под ключ.
-
-        Производство, монтаж, сервис.</p>
+        
 
       </div>
 
@@ -3199,65 +3197,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 
 <!-- ================= МОДАЛЬНОЕ ОКНО ЗАЯВКИ ================= -->
 
-<div class="modal" id="modal">
 
-  <div class="modal__box">
-
-    <button class="modal__close" data-modal-close aria-label="Закрыть">×</button>
-
-    <div id="modalForm">
-
-      <h3>Рассчитать стоимость камеры</h3>
-
-      <p>Оставьте телефон — инженер перезвонит в рабочее время, задаст три вопроса и назначит замер.</p>
-
-      <form id="leadForm">
-
-        <div class="field"><label for="name">Имя</label>
-
-          <input id="name" name="name" type="text" placeholder="Как к вам обращаться" required></div>
-
-        <div class="field"><label for="phone">Телефон</label>
-
-          <input id="phone" name="phone" type="tel" inputmode="tel" value="+7 " placeholder="+7 (___) ___-__-__" required></div>
-
-        <div class="field"><label for="task">Задача</label>
-
-          <select id="task" name="task">
-
-            <option>Холодильная камера</option>
-
-            <option>Складской комплекс</option>
-
-            <option>Овощехранилище</option>
-
-            <option>Фармацевтика</option>
-
-            <option>Другое</option>
-
-          </select></div>
-
-        <button class="btn btn--accent" type="submit" style="width:100%">Отправить заявку</button>
-
-        <p style="font-size:12px;margin:12px 0 0">Демонстрационный прототип: форма без отправки на сервер.</p>
-
-      </form>
-
-    </div>
-
-    <div class="modal__ok" id="modalOk">
-
-      <h3>Заявка сформирована</h3>
-
-      <p>В рабочей версии заявка уйдёт менеджеру и он перезвонит. Здесь — прототип, данные не отправляются.</p>
-
-      <button class="btn btn--dark" data-modal-close style="width:100%">Закрыть</button>
-
-    </div>
-
-  </div>
-
-</div>
 
 
 
