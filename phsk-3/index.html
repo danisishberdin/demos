@@ -4478,6 +4478,7 @@ html,body{overflow-x:hidden !important;max-width:100%}
 
     if (audio.muted){
       ensure();
+      if (gain) gain.gain.value = LEVEL;
       audio.muted = false;
       audio.volume = 1;
       var p = audio.play();
@@ -4486,6 +4487,8 @@ html,body{overflow-x:hidden !important;max-width:100%}
       try { localStorage.setItem(KEY, "on"); } catch(err){}
     } else {
       audio.muted = true;
+      if (gain) gain.gain.value = 0;
+      audio.pause();
       paint(false);
       try { localStorage.setItem(KEY, "off"); } catch(err){}
     }
