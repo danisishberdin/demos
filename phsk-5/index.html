@@ -4448,7 +4448,7 @@ html,body{overflow-x:hidden !important;max-width:100%}
     var walls = 2*(l*h) + 2*(w*h);
     var ceil = l*w;
     var vol = l*w*h;
-    var base = vol*RATE;
+    var base = vol*RATE + count * (type === "sliding" ? 55000 : 35000);
     var lo = Math.round(base*0.88/5000)*5000;
     var hi = Math.round(base*1.12/5000)*5000;
 
