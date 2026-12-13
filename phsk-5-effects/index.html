@@ -5016,18 +5016,30 @@ if ("serviceWorker" in navigator){
     });
   }
 
-  function fadeTo(target) {
+  var humToken = 0;
+
+  function fadeIn() {
+    var token = ++humToken;
     clearInterval(fadeTimer);
     fadeTimer = setInterval(function () {
+      if (token !== humToken) { clearInterval(fadeTimer); return; }
       var v = humEl.volume;
-      var step = (target - v) / 4;
-      v = Math.abs(step) < 0.01 ? target : v + step;
+      var step = (HUM_VOL - v) / 4;
+      v = Math.abs(step) < 0.01 ? HUM_VOL : v + step;
       humEl.volume = Math.max(0, Math.min(1, v));
-      if (humEl.volume === target) {
-        clearInterval(fadeTimer);
-        if (target === 0) humEl.pause();
-      }
+      if (humEl.volume >= HUM_VOL) clearInterval(fadeTimer);
     }, 45);
+  }
+
+  function stopHumHard() {
+    humToken++;
+    clearInterval(fadeTimer);
+    if (!humEl) return;
+    try {
+      humEl.pause();
+      humEl.volume = 0;
+      humEl.currentTime = HUM_START;
+    } catch (e) {}
   }
 
   function hum(on) {
@@ -5039,9 +5051,11 @@ if ("serviceWorker" in navigator){
       skipHead();
       var p = humEl.play();
       if (p && p.catch) p.catch(function () { synthHum(true); });
-      fadeTo(HUM_VOL);
+      fadeIn();
     } else {
-      fadeTo(0);
+      /* глушим сразу, без плавного затухания: надёжнее */
+      stopHumHard();
+      synthHum(false);
     }
   }
 
@@ -5161,8 +5175,17 @@ if ("serviceWorker" in navigator){
   var humTimer = null;
   var lbOpen = false;
 
-  function humOn() { hum(true); look(true); }
-  function humOff() { clearTimeout(humTimer); hum(false); look(false); }
+  function humOn() {
+    if (!lbOpen && !(lb && lb.classList.contains('is-open'))) return;
+    hum(true);
+    look(true);
+  }
+  function humOff() {
+    clearTimeout(humTimer);
+    humTimer = null;
+    hum(false);
+    look(false);
+  }
 
   function watchLb() {
     if (!lb) return;
@@ -5196,13 +5219,15 @@ if ("serviceWorker" in navigator){
     var o = window.openLb, c = window.closeLb;
     window.openLb = function (src, title) {
       o.apply(this, arguments);
-      hum(true);
+      lbOpen = true;
+      humOn();
     };
     window.openLb.__pxWrapped = true;
     if (c && !c.__pxWrapped) {
       window.closeLb = function () {
         c.apply(this, arguments);
-        hum(false);
+        lbOpen = false;
+        humOff();
       };
       window.closeLb.__pxWrapped = true;
     }
