@@ -4747,9 +4747,19 @@ if ("serviceWorker" in navigator){
 .px__mascot.is-on{opacity:1;transform:none;pointer-events:auto}
 .px__mascot svg{width:100%;height:auto;overflow:visible}
 .px__mascot #pxBob{animation:pxBob 3.4s ease-in-out infinite}
-@keyframes pxBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-.px__mascot #pxArm{transform-box:view-box;transform-origin:74px 138px;transition:transform .4s}
-.px__mascot.is-point #pxArm{transform:rotate(44deg)}
+@keyframes pxBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.px__mascot #pxArmL{transform-box:view-box;transform-origin:70px 146px;transition:transform .42s}
+.px__mascot #pxArmR{transform-box:view-box;transform-origin:150px 146px;transition:transform .42s}
+.px__mascot.is-point #pxArmL{transform:rotate(46deg)}
+.px__mascot.is-wave #pxArmL{animation:pxWave 1.1s ease-in-out 2}
+@keyframes pxWave{0%,100%{transform:rotate(0)}50%{transform:rotate(54deg)}}
+.px__mascot #pxEyes{transform-box:fill-box;transform-origin:center;animation:pxBlink 5.6s infinite}
+@keyframes pxBlink{0%,92%,100%{transform:scaleY(1)}94%{transform:scaleY(.12)}}
+.px__mascot #pxHead{transform-box:view-box;transform-origin:110px 124px;transition:transform .45s}
+.px__mascot.is-sleep #pxHead{transform:rotate(-8deg)}
+.px__mascot #pxZzz{opacity:0}
+.px__mascot.is-sleep #pxZzz{opacity:1;animation:pxZzz 2.4s ease-in-out infinite}
+@keyframes pxZzz{0%{opacity:0;transform:translateY(6px)}40%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
 .px__say{position:absolute;left:0;bottom:100%;margin-bottom:8px;width:210px;
   background:#08182B;color:#fff;font:400 12.5px/1.45 "Inter","Segoe UI",Arial;padding:9px 11px;
   border-radius:2px;opacity:0;transform:translateY(6px);transition:.25s;pointer-events:none}
@@ -4774,10 +4784,6 @@ if ("serviceWorker" in navigator){
 .px__close{margin-left:auto;background:none;border:0;color:#fff;font-size:20px;line-height:1;cursor:pointer}
 .px__body{padding:12px 14px;overflow:auto;max-height:min(56vh,420px)}
 .px__sound{display:flex;align-items:center;gap:10px;font-size:12.5px;color:#5A6672;margin-bottom:10px}
-.px__voice{display:flex;align-items:center;gap:10px;font-size:12.5px;color:#5A6672;margin-bottom:12px}
-.px__voice span{white-space:nowrap}
-.px__voice select{flex:1;min-width:0;font:inherit;font-size:12.5px;padding:6px 8px;
-  border:1px solid #D6DEE6;border-radius:2px;background:#fff;color:#101820;cursor:pointer}
 .px__sw{width:38px;height:21px;border-radius:11px;background:#D6DEE6;border:0;position:relative;cursor:pointer}
 .px__sw:after{content:"";position:absolute;left:3px;top:3px;width:15px;height:15px;border-radius:50%;
   background:#fff;transition:.2s}
@@ -4805,41 +4811,81 @@ if ("serviceWorker" in navigator){
 <div class="px__mascot" id="pxMascot" role="img" aria-label="Слесарь ПХСК">
   <audio id="pxHum" src="audio/hum.mp3" preload="none" playsinline></audio>
   <div class="px__say" id="pxSay"></div>
-  <svg viewBox="0 0 220 280" aria-hidden="true">
+  <svg viewBox="0 0 220 300" aria-hidden="true">
     <g id="pxBob">
-      <ellipse cx="110" cy="264" rx="54" ry="9" fill="#0A1628" opacity=".12"/>
-      <rect x="90" y="198" width="16" height="42" rx="7" fill="#1B2A45"/>
-      <rect x="114" y="198" width="16" height="42" rx="7" fill="#1B2A45"/>
-      <rect x="84" y="236" width="28" height="14" rx="4" fill="#0A1628"/>
-      <rect x="108" y="236" width="28" height="14" rx="4" fill="#0A1628"/>
-      <rect x="74" y="128" width="72" height="82" rx="18" fill="#FF6B1A"/>
-      <rect x="84" y="128" width="11" height="34" rx="4" fill="#0A1628"/>
-      <rect x="125" y="128" width="11" height="34" rx="4" fill="#0A1628"/>
-      <rect x="74" y="188" width="72" height="9" fill="#0A1628"/>
-      <rect x="101" y="108" width="18" height="22" fill="#E0AE86"/>
-      <circle cx="110" cy="90" r="36" fill="#F3C9A6"/>
-      <circle cx="73" cy="96" r="7" fill="#E8B992"/>
-      <circle cx="147" cy="96" r="7" fill="#E8B992"/>
-      <ellipse cx="98" cy="94" rx="4.4" ry="5.6" fill="#101820"/>
-      <ellipse cx="122" cy="94" rx="4.4" ry="5.6" fill="#101820"/>
-      <rect x="90" y="85" width="15" height="3.6" rx="1.8" fill="#2A1B12"/>
-      <rect x="115" y="85" width="15" height="3.6" rx="1.8" fill="#2A1B12"/>
-      <circle cx="110" cy="104" r="4.6" fill="#E8B992"/>
-      <path d="M101 116 Q110 123 119 116" stroke="#8A4B32" stroke-width="3" fill="none"
-            stroke-linecap="round"/>
-      <path d="M78 78 A32 32 0 0 1 142 78 L142 80 L78 80 Z" fill="#0A1628"/>
-      <rect x="64" y="72" width="92" height="9" rx="4.5" fill="#16233A"/>
-      <rect x="92" y="52" width="36" height="15" rx="3" fill="#FF6B1A"/>
-      <text x="110" y="63.5" text-anchor="middle" font-family="Segoe UI, Arial"
-            font-size="9" font-weight="700" fill="#fff">ПХСК</text>
-      <g id="pxArm">
-        <rect x="64" y="132" width="16" height="46" rx="8" fill="#FF6B1A"/>
-        <circle cx="72" cy="184" r="10" fill="#F3C9A6"/>
+      <ellipse cx="110" cy="286" rx="56" ry="9" fill="#0A1628" opacity=".12"/>
+
+      <!-- ноги и ботинки -->
+      <rect x="88" y="196" width="16" height="48" rx="8" fill="#16233A"/>
+      <rect x="116" y="196" width="16" height="48" rx="8" fill="#16233A"/>
+      <rect x="80" y="242" width="30" height="16" rx="5" fill="#0A1628"/>
+      <rect x="110" y="242" width="30" height="16" rx="5" fill="#0A1628"/>
+      <rect x="80" y="252" width="30" height="6" rx="3" fill="#1B2A45"/>
+      <rect x="110" y="252" width="30" height="6" rx="3" fill="#1B2A45"/>
+
+      <!-- комбинезон -->
+      <rect x="72" y="126" width="76" height="80" rx="20" fill="#FF6B1A"/>
+      <rect x="86" y="128" width="48" height="32" rx="8" fill="#FF7D33"/>
+      <rect x="84" y="126" width="10" height="32" rx="4" fill="#0A1628"/>
+      <rect x="126" y="126" width="10" height="32" rx="4" fill="#0A1628"/>
+      <rect x="86" y="152" width="6" height="6" rx="1" fill="#9AA7B4"/>
+      <rect x="128" y="152" width="6" height="6" rx="1" fill="#9AA7B4"/>
+      <rect x="94" y="166" width="32" height="16" rx="3" fill="#E8580F"/>
+      <path d="M94 171 h32" stroke="#C94908" stroke-width="2"/>
+
+      <!-- ремень, сумка с инструментом -->
+      <rect x="72" y="188" width="76" height="10" fill="#0A1628"/>
+      <rect x="103" y="189" width="14" height="8" rx="2" fill="#9AA7B4"/>
+      <rect x="126" y="192" width="22" height="24" rx="4" fill="#16233A"/>
+      <rect x="132" y="196" width="4" height="14" rx="1.5" fill="#F5B301"/>
+      <rect x="140" y="196" width="4" height="14" rx="1.5" fill="#9AA7B4"/>
+
+      <rect x="101" y="110" width="18" height="22" fill="#E0AE86"/>
+
+      <!-- голова -->
+      <g id="pxHead">
+        <circle cx="110" cy="88" r="38" fill="#F3C9A6"/>
+        <circle cx="72" cy="94" r="7" fill="#E8B992"/>
+        <circle cx="148" cy="94" r="7" fill="#E8B992"/>
+        <path d="M84 100 a26 26 0 0 0 52 0" fill="#0A1628" opacity=".05"/>
+        <g id="pxEyes">
+          <ellipse cx="97" cy="94" rx="7" ry="8" fill="#FFFFFF"/>
+          <ellipse cx="123" cy="94" rx="7" ry="8" fill="#FFFFFF"/>
+          <circle cx="98" cy="95" r="3.4" fill="#101820"/>
+          <circle cx="124" cy="95" r="3.4" fill="#101820"/>
+        </g>
+        <rect x="88" y="82" width="17" height="4" rx="2" fill="#2A1B12"/>
+        <rect x="115" y="82" width="17" height="4" rx="2" fill="#2A1B12"/>
+        <ellipse cx="110" cy="105" rx="5" ry="4" fill="#E8B992"/>
+        <path d="M98 116 q12 9 24 0" stroke="#8A4B32" stroke-width="3.2" fill="none"
+              stroke-linecap="round"/>
+        <path d="M76 74 A34 34 0 0 1 144 74 L144 78 L76 78 Z" fill="#0A1628"/>
+        <rect x="62" y="70" width="96" height="9" rx="4.5" fill="#16233A"/>
+        <rect x="92" y="48" width="36" height="15" rx="3" fill="#FF6B1A"/>
+        <text x="110" y="59.5" text-anchor="middle" font-family="Segoe UI, Arial"
+              font-size="9" font-weight="700" fill="#ffffff">ПХСК</text>
       </g>
-      <rect x="140" y="132" width="16" height="46" rx="8" fill="#FF6B1A"/>
-      <rect x="144" y="172" width="7" height="42" rx="3" fill="#9AA7B4"/>
-      <path d="M138 206 h18 l-4 12 h-10 z" fill="#9AA7B4"/>
-      <circle cx="148" cy="184" r="10" fill="#F3C9A6"/>
+
+      <!-- руки: левая показывает, правая с ключом -->
+      <g id="pxArmL">
+        <rect x="60" y="140" width="18" height="48" rx="9" fill="#FF6B1A"/>
+        <circle cx="69" cy="192" r="11" fill="#F3C9A6"/>
+      </g>
+      <g id="pxArmR">
+        <rect x="142" y="140" width="18" height="48" rx="9" fill="#FF6B1A"/>
+        <g transform="translate(151 176) rotate(10)">
+          <rect x="-3" y="0" width="6" height="34" rx="2" fill="#9AA7B4"/>
+          <path d="M-9 30 h18 l-3 12 h-12 z" fill="#9AA7B4"/>
+          <rect x="-2" y="34" width="4" height="4" fill="#0A1628" opacity=".25"/>
+        </g>
+        <circle cx="151" cy="192" r="11" fill="#F3C9A6"/>
+      </g>
+
+      <g id="pxZzz" font-family="Segoe UI, Arial" font-weight="700" fill="#0A1628">
+        <text x="160" y="54" font-size="13">z</text>
+        <text x="172" y="38" font-size="17">z</text>
+        <text x="186" y="22" font-size="21">Z</text>
+      </g>
     </g>
   </svg>
 </div>
@@ -4859,14 +4905,10 @@ if ("serviceWorker" in navigator){
       <button class="px__sw" id="pxSw" aria-pressed="false" aria-label="Звук"></button>
       <span>Гул и сигналы</span>
     </div>
-    <label class="px__voice">
-      <span>Голос</span>
-      <select id="pxVoice" aria-label="Голос"></select>
-    </label>
     <div id="pxQs"></div>
     <div class="px__a" id="pxA"></div>
   </div>
-  <div class="px__foot">Голос — встроенный в браузер: на Windows, Android и iPhone звучит по-разному. Записанные фразы звучат одинаково везде.</div>
+  <div class="px__foot">Ответы — из данных сайта. Голос заменим на записанный.</div>
 </div>
 
 <script>
@@ -4995,20 +5037,45 @@ if ("serviceWorker" in navigator){
     sayEl.classList.add('is-on');
     clearTimeout(sayTimer);
     sayTimer = setTimeout(function () { sayEl.classList.remove('is-on'); }, ms || 4500);
+    resetIdle();
   }
 
   function point(ms) {
     mascot.classList.add('is-point');
     clearTimeout(pointTimer);
     pointTimer = setTimeout(function () { mascot.classList.remove('is-point'); }, ms || 1400);
+    resetIdle();
   }
+
+  var waveTimer = null;
+  function wave(ms) {
+    mascot.classList.remove('is-wave');
+    void mascot.offsetWidth;
+    mascot.classList.add('is-wave');
+    clearTimeout(waveTimer);
+    waveTimer = setTimeout(function () { mascot.classList.remove('is-wave'); }, ms || 2400);
+  }
+
+  var idleTimer = null;
+  function resetIdle() {
+    mascot.classList.remove('is-sleep');
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(function () { mascot.classList.add('is-sleep'); }, 30000);
+  }
+  ['pointerdown', 'keydown', 'scroll', 'input'].forEach(function (ev) {
+    window.addEventListener(ev, resetIdle, { passive: true });
+  });
 
   var shown = false;
   function showMascot() {
     if (shown || window.scrollY < 500) return;
     shown = true;
     mascot.classList.add('is-on');
-    setTimeout(function () { say('Я слесарь ПХСК. Соберу камеру вместе с вами.'); }, 400);
+    setTimeout(function () {
+      wave();
+      say('Я слесарь ПХСК. Соберу камеру вместе с вами.');
+    }, 400);
+    resetIdle();
   }
   window.addEventListener('scroll', showMascot, { passive: true });
   setTimeout(showMascot, 2500);
@@ -5105,60 +5172,32 @@ if ("serviceWorker" in navigator){
     ['Хочу замер', 'Оставьте заявку в форме — приедем на замер бесплатно.']
   ];
 
+  /* голос выбирается молча: мужской и нейросетевой, если он есть на устройстве.
+     Выбор в интерфейсе убрали — голос заменим на записанный. */
   var voice = null;
-  var selVoice = document.getElementById('pxVoice');
   var MALE = /dmitry|dmitri|pavel|yuri|yuriy|aleksey|alexey|artem|maxim|maksim|ivan|oleg|igor|nikolay|mikhail|danil|andrey|sergey|vladimir/i;
 
   function scoreVoice(v) {
     var s = 0;
     if (/natural|neural|online|premium|enhanced/i.test(v.name)) s += 6;
-    if (MALE.test(v.name)) s += 3;                      // слесарь — мужчина
+    if (MALE.test(v.name)) s += 3;
     if (/google/i.test(v.name)) s += 1;
     if (/irina|zira|ekaterina|elena/i.test(v.name)) s -= 1;
     return s;
   }
 
-  function fillVoices() {
-    if (!window.speechSynthesis || !selVoice) return;
-    var all = speechSynthesis.getVoices() || [];
-    var ru = all.filter(function (v) { return /^ru/i.test(v.lang); });
-    ru.sort(function (a, b) { return scoreVoice(b) - scoreVoice(a); });
-
-    selVoice.innerHTML = '';
-    if (!ru.length) {
-      var o0 = document.createElement('option');
-      o0.textContent = 'нет русских голосов';
-      selVoice.appendChild(o0);
-      selVoice.disabled = true;
-      voice = null;
-      return;
-    }
-    ru.forEach(function (v) {
-      var o = document.createElement('option');
-      o.value = v.name;
-      o.textContent = v.name
-        .replace('Microsoft ', '')
-        .replace(' Online (Natural)', ' · нейро')
-        .replace(' Desktop', '');
-      selVoice.appendChild(o);
+  function pickVoice() {
+    if (!window.speechSynthesis) return;
+    var ru = (speechSynthesis.getVoices() || []).filter(function (v) {
+      return /^ru/i.test(v.lang);
     });
-    selVoice.value = ru[0].name;
-    voice = ru[0];
+    ru.sort(function (a, b) { return scoreVoice(b) - scoreVoice(a); });
+    voice = ru[0] || null;
   }
 
   if (window.speechSynthesis) {
-    fillVoices();
-    speechSynthesis.onvoiceschanged = fillVoices;
-  }
-
-  if (selVoice) {
-    selVoice.addEventListener('change', function () {
-      var vs = speechSynthesis.getVoices() || [];
-      for (var i = 0; i < vs.length; i++) {
-        if (vs[i].name === selVoice.value) { voice = vs[i]; break; }
-      }
-      speak('Так звучит этот голос. Панелей семьдесят четыре квадратных метра.');
-    });
+    pickVoice();
+    speechSynthesis.onvoiceschanged = pickVoice;
   }
 
   var aEl = document.getElementById('pxA');
@@ -5207,7 +5246,7 @@ if ("serviceWorker" in navigator){
     panel.classList.toggle('is-open');
     var open = panel.classList.contains('is-open');
     fab.setAttribute('aria-expanded', String(open));
-    if (open) { placeFab(); ensure(); }
+    if (open) { placeFab(); ensure(); wave(1800); }
   }
 
   fab.addEventListener('click', openPanel);
