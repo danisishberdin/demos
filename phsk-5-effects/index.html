@@ -2552,6 +2552,10 @@ html,body{overflow-x:hidden !important;max-width:100%}
   color:#1F2C3A !important;
   font-weight:700 !important;
 }
+
+/* список сферы деятельности: мельче, чем было */
+.hero__list li{font-size:clamp(16px,1.4vw,18px) !important;line-height:1.5 !important}
+.about-list li{font-size:clamp(16px,1.4vw,18px) !important;line-height:1.5 !important}
 </style>
 </head>
 
@@ -4726,6 +4730,10 @@ if ("serviceWorker" in navigator){
 .px__close{margin-left:auto;background:none;border:0;color:#fff;font-size:20px;line-height:1;cursor:pointer}
 .px__body{padding:12px 14px;overflow:auto;max-height:min(56vh,420px)}
 .px__sound{display:flex;align-items:center;gap:10px;font-size:12.5px;color:#5A6672;margin-bottom:10px}
+.px__voice{display:flex;align-items:center;gap:10px;font-size:12.5px;color:#5A6672;margin-bottom:12px}
+.px__voice span{white-space:nowrap}
+.px__voice select{flex:1;min-width:0;font:inherit;font-size:12.5px;padding:6px 8px;
+  border:1px solid #D6DEE6;border-radius:2px;background:#fff;color:#101820;cursor:pointer}
 .px__sw{width:38px;height:21px;border-radius:11px;background:#D6DEE6;border:0;position:relative;cursor:pointer}
 .px__sw:after{content:"";position:absolute;left:3px;top:3px;width:15px;height:15px;border-radius:50%;
   background:#fff;transition:.2s}
@@ -4806,6 +4814,10 @@ if ("serviceWorker" in navigator){
       <button class="px__sw" id="pxSw" aria-pressed="false" aria-label="Звук"></button>
       <span>Гул и сигналы</span>
     </div>
+    <label class="px__voice">
+      <span>Голос</span>
+      <select id="pxVoice" aria-label="Голос"></select>
+    </label>
     <div id="pxQs"></div>
     <div class="px__a" id="pxA"></div>
   </div>
@@ -4978,23 +4990,59 @@ if ("serviceWorker" in navigator){
   ];
 
   var voice = null;
-  function pickVoice() {
-    if (!window.speechSynthesis) return;
-    var vs = speechSynthesis.getVoices() || [];
-    var ru = vs.filter(function (v) { return /^ru/i.test(v.lang); });
-    function score(v) {
-      var s = 0;
-      if (/natural|neural|online|premium|enhanced/i.test(v.name)) s += 5;
-      if (/svetlana|dariya|irina|pavel|dmitry/i.test(v.name)) s += 2;
-      if (/google/i.test(v.name)) s += 1;
-      return s;
-    }
-    ru.sort(function (a, b) { return score(b) - score(a); });
-    voice = ru[0] || null;
+  var selVoice = document.getElementById('pxVoice');
+  var MALE = /dmitry|dmitri|pavel|yuri|yuriy|aleksey|alexey|artem|maxim|maksim|ivan|oleg|igor|nikolay|mikhail|danil|andrey|sergey|vladimir/i;
+
+  function scoreVoice(v) {
+    var s = 0;
+    if (/natural|neural|online|premium|enhanced/i.test(v.name)) s += 6;
+    if (MALE.test(v.name)) s += 3;                      // слесарь — мужчина
+    if (/google/i.test(v.name)) s += 1;
+    if (/irina|zira|ekaterina|elena/i.test(v.name)) s -= 1;
+    return s;
   }
+
+  function fillVoices() {
+    if (!window.speechSynthesis || !selVoice) return;
+    var all = speechSynthesis.getVoices() || [];
+    var ru = all.filter(function (v) { return /^ru/i.test(v.lang); });
+    ru.sort(function (a, b) { return scoreVoice(b) - scoreVoice(a); });
+
+    selVoice.innerHTML = '';
+    if (!ru.length) {
+      var o0 = document.createElement('option');
+      o0.textContent = 'нет русских голосов';
+      selVoice.appendChild(o0);
+      selVoice.disabled = true;
+      voice = null;
+      return;
+    }
+    ru.forEach(function (v) {
+      var o = document.createElement('option');
+      o.value = v.name;
+      o.textContent = v.name
+        .replace('Microsoft ', '')
+        .replace(' Online (Natural)', ' · нейро')
+        .replace(' Desktop', '');
+      selVoice.appendChild(o);
+    });
+    selVoice.value = ru[0].name;
+    voice = ru[0];
+  }
+
   if (window.speechSynthesis) {
-    pickVoice();
-    speechSynthesis.onvoiceschanged = pickVoice;
+    fillVoices();
+    speechSynthesis.onvoiceschanged = fillVoices;
+  }
+
+  if (selVoice) {
+    selVoice.addEventListener('change', function () {
+      var vs = speechSynthesis.getVoices() || [];
+      for (var i = 0; i < vs.length; i++) {
+        if (vs[i].name === selVoice.value) { voice = vs[i]; break; }
+      }
+      speak('Так звучит этот голос. Панелей семьдесят четыре квадратных метра.');
+    });
   }
 
   var aEl = document.getElementById('pxA');
