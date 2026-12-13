@@ -4759,6 +4759,7 @@ if ("serviceWorker" in navigator){
 </style>
 
 <div class="px__mascot" id="pxMascot" role="img" aria-label="Слесарь ПХСК">
+  <audio id="pxHum" src="audio/hum.mp3" preload="none" loop playsinline></audio>
   <div class="px__say" id="pxSay"></div>
   <svg viewBox="0 0 220 280" aria-hidden="true">
     <g id="pxBob">
@@ -4857,11 +4858,44 @@ if ("serviceWorker" in navigator){
     return ac;
   }
 
-  function hum(on) {
+  function synthHum(on) {
     if (!ensure()) return;
     if (muted) on = false;
     humGain.gain.cancelScheduledValues(ac.currentTime);
     humGain.gain.setTargetAtTime(on ? 0.13 : 0, ac.currentTime, on ? 0.4 : 0.2);
+  }
+
+  /* гул — запись холодильника; синтез остаётся запасным вариантом */
+  var humEl = document.getElementById('pxHum');
+  var fadeTimer = null;
+  var HUM_VOL = 0.32;
+
+  function fadeTo(target) {
+    clearInterval(fadeTimer);
+    fadeTimer = setInterval(function () {
+      var v = humEl.volume;
+      var step = (target - v) / 4;
+      v = Math.abs(step) < 0.01 ? target : v + step;
+      humEl.volume = Math.max(0, Math.min(1, v));
+      if (humEl.volume === target) {
+        clearInterval(fadeTimer);
+        if (target === 0) humEl.pause();
+      }
+    }, 45);
+  }
+
+  function hum(on) {
+    if (muted) on = false;
+    if (!humEl || humEl.error) { synthHum(on); return; }
+    if (on) {
+      synthHum(false);
+      humEl.volume = 0;
+      var p = humEl.play();
+      if (p && p.catch) p.catch(function () { synthHum(true); });
+      fadeTo(HUM_VOL);
+    } else {
+      fadeTo(0);
+    }
   }
 
   function blip(f, dur, type, vol) {
@@ -4975,9 +5009,28 @@ if ("serviceWorker" in navigator){
 
   var lbTry = 0;
   (function waitLb() {
-    if (document.getElementById('lightbox') || lbTry++ > 40) { watchLb(); return; }
+    if (document.getElementById('lightbox') || lbTry++ > 40) { watchLb(); wrapLb(); return; }
     setTimeout(waitLb, 100);
   })();
+
+  /* клик по фото — это жест пользователя: стартуем звук прямо в обработчике,
+     иначе мобильные браузеры не дают play() */
+  function wrapLb() {
+    if (!window.openLb || window.openLb.__pxWrapped) return;
+    var o = window.openLb, c = window.closeLb;
+    window.openLb = function (src, title) {
+      o.apply(this, arguments);
+      hum(true);
+    };
+    window.openLb.__pxWrapped = true;
+    if (c && !c.__pxWrapped) {
+      window.closeLb = function () {
+        c.apply(this, arguments);
+        hum(false);
+      };
+      window.closeLb.__pxWrapped = true;
+    }
+  }
 
   /* ------------------------------------------------------------ голос */
   var ANSWERS = [
