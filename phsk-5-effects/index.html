@@ -5495,16 +5495,27 @@ if ("serviceWorker" in navigator){
 <style>
 /* ===== сцена «Ремонт»: ржавые карточки и монтажник ===== */
 .pz-host{padding-bottom:clamp(150px,15vw,240px) !important}
-.pz-host .step{position:relative;overflow:hidden;
-  background:linear-gradient(145deg,#6E7B88,#9AA7B4 40%,#55616D 100%) !important;
-  border:1px solid #2A3540 !important;color:#fff}
-.pz-host .step::before{content:"";position:absolute;inset:0;pointer-events:none;
-  opacity:.55;transition:opacity .5s ease;
+.pz-host .step{position:relative;overflow:hidden;color:#fff;
   background:
-    radial-gradient(38% 30% at 22% 26%, #7A4A2A 0%, rgba(122,74,42,0) 70%),
-    radial-gradient(30% 26% at 76% 64%, #5A3A22 0%, rgba(90,58,34,0) 72%),
-    radial-gradient(24% 20% at 58% 18%, #7A4A2A 0%, rgba(122,74,42,0) 70%),
-    radial-gradient(20% 18% at 12% 78%, #5A3A22 0%, rgba(90,58,34,0) 74%)}
+    repeating-linear-gradient(102deg, rgba(255,255,255,.055) 0 1px,
+      rgba(0,0,0,.035) 1px 3px),
+    repeating-linear-gradient(102deg, rgba(0,0,0,.09) 0 1px,
+      rgba(255,255,255,.02) 1px 7px),
+    linear-gradient(145deg,#7C8996 0%,#9AA7B4 36%,#6E7B88 62%,#55616D 100%) !important;
+  border:1px solid #2A3540 !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),
+    inset 0 -3px 8px rgba(0,0,0,.38),
+    inset 3px 0 10px rgba(0,0,0,.18) !important}
+.pz-host .step::before{content:"";position:absolute;inset:0;pointer-events:none;
+  opacity:.62;transition:opacity .55s ease;mix-blend-mode:multiply;
+  background:
+    radial-gradient(circle at 18% 26%, rgba(60,35,18,.55) 0 1px, transparent 1.4px) 0 0/9px 9px,
+    radial-gradient(circle at 62% 72%, rgba(70,40,20,.45) 0 1px, transparent 1.3px) 0 0/7px 7px,
+    radial-gradient(34% 26% at 20% 24%, rgba(122,74,42,.95) 0%, rgba(122,74,42,0) 72%),
+    radial-gradient(26% 22% at 74% 62%, rgba(90,58,34,.92) 0%, rgba(90,58,34,0) 74%),
+    radial-gradient(20% 16% at 56% 16%, rgba(122,74,42,.8) 0%, rgba(122,74,42,0) 72%),
+    radial-gradient(16% 14% at 12% 82%, rgba(90,58,34,.85) 0%, rgba(90,58,34,0) 76%),
+    radial-gradient(12% 10% at 86% 30%, rgba(122,74,42,.7) 0%, rgba(122,74,42,0) 78%)}
 .pz-host .step.is-clean::before{opacity:0}
 .pz-host .step h3,.pz-host .step p{color:#fff !important;
   text-shadow:0 1px 2px rgba(0,0,0,.5)}
@@ -5512,11 +5523,11 @@ if ("serviceWorker" in navigator){
   color:#fff !important;text-shadow:0 1px 2px rgba(0,0,0,.45)}
 
 .pz{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
-.pz__man{position:absolute;right:clamp(8px,3vw,56px);bottom:0;
-  height:clamp(120px,15vw,220px);transform:translateY(110%);
+.pz__man{position:absolute;left:16%;bottom:0;
+  height:clamp(120px,15vw,220px);transform:translate(-50%,110%);
   transition:transform .6s cubic-bezier(.2,.7,.2,1);will-change:transform;
   pointer-events:auto;cursor:pointer}
-.pz.is-in .pz__man{transform:translateY(0)}
+.pz.is-in .pz__man{transform:translate(-50%,0)}
 .pz--noanim .pz__man{transition:none}
 .pz__man svg{height:100%;width:auto;display:block;
   transition:transform .35s cubic-bezier(.3,.7,.3,1);transform-origin:70% 85%}
@@ -5784,11 +5795,16 @@ if ("serviceWorker" in navigator){
   btn.textContent = 'Нажми на меня — и я всё починю';
   steps.parentNode.appendChild(btn);
 
+  /* слева смотрит вправо, в центре — с наклоном, справа — влево */
   function face(dir) {
     if (!svg) return;
-    if (dir === 'third') svg.style.transform = 'scaleX(-1) rotate(-8deg)';
-    else if (dir === 'left') svg.style.transform = 'scaleX(1)';
+    if (dir === 'left') svg.style.transform = 'scaleX(1)';
+    else if (dir === 'center') svg.style.transform = 'scaleX(1) rotate(-8deg)';
     else svg.style.transform = 'scaleX(-1)';
+  }
+
+  function move(x) {
+    if (man) man.style.left = x + '%';
   }
 
   var busy = false;
@@ -5812,20 +5828,23 @@ if ("serviceWorker" in navigator){
     }
 
     up = false;
-    at(0, function () { face('right'); vzhik(); });
+    /* слева: чистит левые карточки */
+    at(0, function () { move(15); face('left'); vzhik(); });
     at(300, function () { burst(); kick(); });
     at(700, function () { burst(); kick(); });
-    at(1100, function () { burst(); kick(); if (cards[4]) cards[4].classList.add('is-clean'); });
-    at(1500, function () { if (cards[3]) cards[3].classList.add('is-clean'); });
+    at(1100, function () { burst(); kick(); if (cards[0]) cards[0].classList.add('is-clean'); });
+    at(1500, function () { if (cards[1]) cards[1].classList.add('is-clean'); });
 
-    at(2000, function () { face('left'); vzhik(); });
+    /* центр: средняя карточка, диск вверх */
+    at(2000, function () { up = true; move(50); face('center'); vzhik(); });
     at(2200, function () { burst(); kick(); });
     at(2600, function () { burst(); kick(); if (cards[2]) cards[2].classList.add('is-clean'); });
-    at(2900, function () { if (cards[1]) cards[1].classList.add('is-clean'); });
 
-    at(4000, function () { up = true; face('third'); vzhik(); });
+    /* справа: две правые */
+    at(4000, function () { up = false; move(85); face('right'); vzhik(); });
     at(4200, function () { burst(); kick(); });
-    at(4500, function () { burst(); kick(); if (cards[0]) cards[0].classList.add('is-clean'); });
+    at(4500, function () { burst(); kick(); if (cards[3]) cards[3].classList.add('is-clean'); });
+    at(4900, function () { if (cards[4]) cards[4].classList.add('is-clean'); });
 
     at(5600, function () {
       shine.classList.remove('is-on');
