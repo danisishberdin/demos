@@ -4779,11 +4779,11 @@ if ("serviceWorker" in navigator){
 .px__mascot #pxZzz{opacity:0}
 .px__mascot.is-sleep #pxZzz{opacity:1;animation:pxZzz 2.4s ease-in-out infinite}
 @keyframes pxZzz{0%{opacity:0;transform:translateY(6px)}40%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
-.px__say{position:absolute;left:0;bottom:100%;margin-bottom:8px;width:230px;
-  background:#08182B;color:#fff;font:400 12.5px/1.45 "Inter","Segoe UI",Arial;padding:9px 11px;
+.px__say{position:absolute;left:0;bottom:100%;margin-bottom:8px;width:252px;
+  background:#08182B;color:#fff;font:400 13px/1.45 "Inter","Segoe UI",Arial;padding:10px 12px;
   border-radius:2px;opacity:0;transform:translateY(6px);transition:.25s;pointer-events:none}
 .px__say.is-on{opacity:1;transform:none}
-.px__say:after{content:"";position:absolute;left:26px;top:100%;border:6px solid transparent;
+.px__say:after{content:"";position:absolute;left:62px;top:100%;border:7px solid transparent;
   border-top-color:#08182B}
 
 .px__fab{position:fixed;right:18px;bottom:18px;z-index:96;display:flex;align-items:center;gap:8px;
@@ -5291,7 +5291,10 @@ if ("serviceWorker" in navigator){
     b.type = 'button';
     b.textContent = item[0];
     b.addEventListener('click', function () {
-      speak(item[1], item[2]);
+      /* ответ всплывает над головой персонажа */
+      if (!shown) { shown = true; mascot.classList.add('is-on'); }
+      say(item[1], 11000);
+      if (VOICE_ON) speak(item[1], item[2]);
     });
     qs.appendChild(b);
   });
