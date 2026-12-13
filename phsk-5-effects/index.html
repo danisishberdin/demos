@@ -4740,7 +4740,7 @@ if ("serviceWorker" in navigator){
 <div style="position:fixed;left:0;top:0;z-index:210;background:#FF6B1A;color:#fff;font:700 10px/1 Segoe UI,Arial;letter-spacing:.14em;padding:5px 8px;pointer-events:none">ДЕМО ЭФФЕКТОВ</div>
 
 <style>
-.px-say{position:fixed;z-index:146;max-width:300px;background:#fff;color:#041434;
+.px-say{position:absolute;z-index:146;max-width:300px;background:#fff;color:#041434;
   padding:14px 17px;border-radius:3px;border:1px solid #E1E8EF;
   font:600 13.5px/1.45 "Inter","Segoe UI",Arial;letter-spacing:.01em;
   box-shadow:0 16px 38px rgba(8,24,43,.16),0 2px 6px rgba(8,24,43,.06);
@@ -4778,24 +4778,25 @@ if ("serviceWorker" in navigator){
     b.classList.remove('is-on');
 
     var w = b.offsetWidth, h = b.offsetHeight;
-    var left = r.left + r.width / 2 - w / 2;
+    var sx = window.pageXOffset || document.documentElement.scrollLeft || 0;
+    var sy = window.pageYOffset || document.documentElement.scrollTop || 0;
+
+    /* всё считаем в координатах документа: плашка прокручивается вместе с героем */
+    var left = r.left + sx + r.width / 2 - w / 2;
 
     var section = hero.closest('section');
     if (section) {
       var sr = section.getBoundingClientRect();
-      var minL = Math.max(8, sr.left + 8);
-      var maxL = Math.min(window.innerWidth - w - 8, sr.right - w - 8);
+      var minL = sr.left + sx + 8;
+      var maxL = sr.right + sx - w - 8;
       left = Math.max(minL, Math.min(maxL, left));
-    } else {
-      left = Math.max(8, Math.min(window.innerWidth - w - 8, left));
     }
 
-    /* голова нарисована не от самого края — поднимаемся на её уровень */
-    var headTop = r.top + Math.min(34, r.height * 0.16);
+    var headTop = r.top + sy + Math.min(34, r.height * 0.16);
     var lift = opts.dy || 0;
     var top = headTop - h - 6 - lift;
     var below = false;
-    if (top < 8) { top = r.bottom + 8; below = true; }
+    if (top - sy < 8) { top = r.bottom + sy + 8; below = true; }
     b.classList.toggle('is-below', below);
     b.style.left = left + 'px';
     b.style.top = top + 'px';
@@ -4808,20 +4809,6 @@ if ("serviceWorker" in navigator){
 
     /* позиция фиксируется один раз: пока плашка видна, она не двигается */
     b.__hero = hero;
-
-    if (!place.__scroll) {
-      place.__scroll = true;
-      var onScroll = function () {
-        var el = box();
-        if (!el.classList.contains('is-on') || !el.__hero) return;
-        var hr = el.__hero.getBoundingClientRect();
-        if (hr.bottom < 0 || hr.top > window.innerHeight) {
-          el.classList.remove('is-on');
-          el.style.visibility = 'hidden';
-        }
-      };
-      window.addEventListener('scroll', onScroll, { passive: true });
-    }
 
     clearTimeout(hideTimer);
     hideTimer = setTimeout(function () {
