@@ -5605,6 +5605,12 @@ if ("serviceWorker" in navigator){
     var ids = svg.querySelectorAll('[id]');
     for (var i = 0; i < ids.length; i++) ids[i].id = 's-' + ids[i].id;
 
+    var badge = svg.querySelector('#s-pxHead text');
+    if (badge) {
+      badge.style.transformBox = 'fill-box';
+      badge.style.transformOrigin = 'center';
+    }
+
     /* в клоне не должно быть служебных слоёв: глаза сна, рот сна, «z» */
     ['s-pxZzz', 's-pxEyesClosed', 's-pxMouthSleep'].forEach(function (id) {
       var el = svg.querySelector('#' + id);
@@ -5804,9 +5810,18 @@ if ("serviceWorker" in navigator){
   /* ставим персонажа так, чтобы диск касался карточки */
   function face(dir) {
     if (!svg) return;
-    if (dir === 'left') svg.style.transform = 'scaleX(1)';
-    else if (dir === 'center') svg.style.transform = 'scaleX(1) rotate(-8deg)';
-    else svg.style.transform = 'scaleX(-1)';
+    var flip = (dir === 'right');
+    svg.style.transform = flip ? 'scaleX(-1)' : 'scaleX(1)';
+    /* надпись на кепке разворачиваем обратно, иначе она зеркальная */
+    if (badge) badge.style.transform = flip ? 'scaleX(-1)' : 'none';
+  }
+
+  function goHome() {
+    if (!man) return;
+    man.style.left = '16%';
+    man.style.top = '';
+    man.style.bottom = '0';
+    face('left');
   }
 
   function moveTo(idx) {
@@ -5850,7 +5865,7 @@ if ("serviceWorker" in navigator){
     at(1500, function () { burst(); kick(); });
     at(1700, function () { if (cards[1]) cards[1].classList.add('is-clean'); });
 
-    at(2100, function () { up = true; moveTo(2); face('center'); vzhik(); });
+    at(2100, function () { up = false; moveTo(2); face('left'); vzhik(); });
     at(2400, function () { burst(); kick(); });
     at(2700, function () { burst(); kick(); });
     at(2900, function () { if (cards[2]) cards[2].classList.add('is-clean'); });
@@ -5881,6 +5896,7 @@ if ("serviceWorker" in navigator){
 
     at(6600, function () {
       btn.textContent = 'Готово';
+      goHome();
       setTimeout(function () {
         busy = false;
         btn.disabled = false;
