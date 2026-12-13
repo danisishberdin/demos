@@ -5033,7 +5033,7 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
   function ensure() {
     if (!AC) return null;
     if (!ac) {
-      ac = new AC();
+      ac = (window.PXAudio && window.PXAudio.ctx()) || new AC();
       master = ac.createGain(); master.gain.value = 0.9; master.connect(ac.destination);
       humGain = ac.createGain(); humGain.gain.value = 0; humGain.connect(master);
       function tone(f, g, t) {
@@ -5154,10 +5154,13 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
   });
 
   /* доступ к общему контексту для сцены с болгаркой */
-  window.PXAudio = {
-    ctx: function () { return ensure(); },
-    muted: function () { return muted; }
-  };
+  /* модуль PXAudio создан раньше; здесь только ничего не портим */
+  if (!window.PXAudio) {
+    window.PXAudio = {
+      ctx: function () { return ensure(); },
+      muted: function () { return muted; }
+    };
+  }
 
   function blip(f, dur, type, vol) {
     if (!ensure() || muted) return;
@@ -5521,7 +5524,12 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
   var siteSound = document.getElementById('soundBtn');
 
   function syncMute() {
-    if (!siteSound) return;
+    if (!siteSound) {
+      if (window.PXAudio) {
+        muted = window.PXAudio.muted();
+      }
+      return;
+    }
     var on = siteSound.classList.contains('is-on');
     if (snd) {
       snd.classList.toggle('is-on', on);
