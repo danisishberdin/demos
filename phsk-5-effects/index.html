@@ -7816,6 +7816,15 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
 
   window.__pxChairNow = chairScene;   /* ручной запуск для проверки */
 
+  /* запуск по ссылке: добавьте #chair в адрес страницы */
+  function byHash() {
+    if (location.hash === '#chair') {
+      setTimeout(function () { chairScene(); }, 1200);
+    }
+  }
+  window.addEventListener('hashchange', byHash);
+  byHash();
+
   /* ---------- таймер ---------- */
   function tick() {
     var now = Date.now();
