@@ -5238,6 +5238,15 @@ if ("serviceWorker" in navigator){
 
   /* сначала пробуем записанный файл voice/<slug>.mp3, синтез — запасной вариант */
   var voiceCache = {};
+  var currentAudio = null;
+
+  function stopVoice() {
+    if (currentAudio) {
+      try { currentAudio.pause(); currentAudio.currentTime = 0; } catch (e) {}
+      currentAudio = null;
+    }
+    if (window.speechSynthesis) speechSynthesis.cancel();
+  }
 
   function speakTTS(text) {
     if (!window.speechSynthesis) return;
@@ -5249,12 +5258,14 @@ if ("serviceWorker" in navigator){
   }
 
   function playFile(slug, text) {
+    stopVoice();
     var a = voiceCache[slug];
     if (!a) {
       a = new Audio('voice/' + slug + '.mp3');
       a.preload = 'auto';
       voiceCache[slug] = a;
     }
+    currentAudio = a;
     try { a.currentTime = 0; } catch (e) {}
     var p = a.play();
     if (p && p.catch) {
@@ -5307,6 +5318,7 @@ if ("serviceWorker" in navigator){
     var open = panel.classList.contains('is-open');
     fab.setAttribute('aria-expanded', String(open));
     if (open) { placeFab(); ensure(); }
+    else { stopVoice(); }
   }
 
   fab.addEventListener('click', openPanel);
