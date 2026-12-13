@@ -4790,9 +4790,11 @@ if ("serviceWorker" in navigator){
       left = Math.max(8, Math.min(window.innerWidth - w - 8, left));
     }
 
-    var top = r.top - h - 14;
+    /* голова нарисована не от самого края — поднимаемся на её уровень */
+    var headTop = r.top + Math.min(34, r.height * 0.16);
+    var top = headTop - h - 6;
     var below = false;
-    if (top < 8) { top = r.bottom + 14; below = true; }
+    if (top < 8) { top = r.bottom + 8; below = true; }
     b.classList.toggle('is-below', below);
     b.style.left = left + 'px';
     b.style.top = top + 'px';
@@ -4860,7 +4862,7 @@ if ("serviceWorker" in navigator){
 (function () {
   if (window.PXAudio) return;
   var ac = null, on = false;
-  try { on = localStorage.getItem('px-sound') !== '0'; } catch (e) { on = true; }
+  try { on = localStorage.getItem('px-sound') === '1'; } catch (e) { on = false; }
 
   function ctx() {
     if (!ac) {
