@@ -4771,7 +4771,17 @@ if ("serviceWorker" in navigator){
 
     var w = b.offsetWidth, h = b.offsetHeight;
     var left = r.left + r.width / 2 - w / 2;
-    left = Math.max(8, Math.min(window.innerWidth - w - 8, left));
+
+    var section = hero.closest('section');
+    if (section) {
+      var sr = section.getBoundingClientRect();
+      var minL = Math.max(8, sr.left + 8);
+      var maxL = Math.min(window.innerWidth - w - 8, sr.right - w - 8);
+      left = Math.max(minL, Math.min(maxL, left));
+    } else {
+      left = Math.max(8, Math.min(window.innerWidth - w - 8, left));
+    }
+
     var top = r.top - h - 12;
     if (top < 8) top = r.bottom + 12;
     b.style.left = left + 'px';
@@ -4781,6 +4791,16 @@ if ("serviceWorker" in navigator){
     requestAnimationFrame(function () {
       b.classList.add('is-on');
     });
+
+    if (!place.__bound) {
+      place.__bound = true;
+      window.addEventListener('resize', function () {
+        var b2 = box();
+        if (!b2.classList.contains('is-on') || !b2.__hero) return;
+        place(b2.__hero, b2.textContent, 2000);
+      }, { passive: true });
+    }
+    b.__hero = hero;
 
     clearTimeout(hideTimer);
     hideTimer = setTimeout(function () {
@@ -4851,16 +4871,33 @@ if ("serviceWorker" in navigator){
     } catch (e) {}
   }
 
+  var master = null;
+  function out() {
+    var a = ctx();
+    if (!a) return null;
+    if (!master) {
+      master = a.createGain();
+      master.gain.value = on ? 1 : 0;
+      master.connect(a.destination);
+    }
+    return master;
+  }
+
   window.PXAudio = {
     ctx: ctx,
+    out: out,
     resume: resume,
     warm: warm,
-    setOn: setOn,
+    setOn: function (v) {
+      setOn(v);
+      if (master) master.gain.value = v ? 1 : 0;
+    },
     isOn: function () { return on; },
     muted: function () { return !on; }
   };
 
   ctx();
+  out();
 
   ['pointerdown', 'touchstart', 'keydown'].forEach(function (ev) {
     window.addEventListener(ev, resume, { passive: true });
@@ -5626,7 +5663,14 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
       snd.classList.toggle('is-on', on);
       snd.setAttribute('aria-pressed', on ? 'true' : 'false');
     }
-    if (window.PXAudio) window.PXAudio.setOn(on);
+    /* кнопка сайта только зеркалит состояние модуля */
+    if (window.PXAudio) {
+      var want = window.PXAudio.isOn();
+      if (want !== on) {
+        muted = want;
+        return;
+      }
+    }
     var wasMuted = muted;
     muted = !on;
     if (wasMuted === muted) return;
@@ -5921,14 +5965,17 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
   var grindAc = null;
   var grindWatch = null;
 
+  var grindPromise = null;
+
   function loadGrind(ac) {
-    if (grindBuf || grindLoading) return;
-    grindLoading = true;
-    fetch('audio/grinder.mp3')
+    if (grindBuf) return Promise.resolve(grindBuf);
+    if (grindPromise) return grindPromise;
+    grindPromise = fetch('audio/grinder.mp3')
       .then(function (r) { return r.arrayBuffer(); })
       .then(function (b) { return ac.decodeAudioData(b); })
-      .then(function (d) { grindBuf = d; })
-      .catch(function () { grindLoading = false; });
+      .then(function (d) { grindBuf = d; return d; })
+      .catch(function () { grindPromise = null; return null; });
+    return grindPromise;
   }
 
   function startGrind() {
@@ -5938,23 +5985,20 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
     var ac = api.ctx();
     if (!ac) return;
     grindAc = ac;
-    loadGrind(ac);
 
-    var ready = ac.state === 'suspended' ? ac.resume() : Promise.resolve();
-
-    Promise.resolve(ready).then(function () {
-      if (!api.muted()) grindPlay(ac);
-    }).catch(function () {
-      grindPlay(ac);
-    });
+    var resumeP = ac.state === 'suspended' ? ac.resume() : Promise.resolve();
+    Promise.resolve(resumeP)
+      .then(function () { return loadGrind(ac); })
+      .then(function (buf) {
+        if (api.muted()) return;
+        if (!buf) { synthVzhik(); return; }
+        grindPlay(ac);
+      })
+      .catch(function () { synthVzhik(); });
   }
 
   function grindPlay(ac) {
-    if (!grindBuf) {
-      synthVzhik();
-      loadGrind(ac);
-      return;
-    }
+    if (!grindBuf) { synthVzhik(); return; }
     if (grindNode) return;
 
     var src = ac.createBufferSource();
@@ -5979,6 +6023,10 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
 
     grindNode = src;
     grindGain = g;
+    if (window.console && !window.__pxLogOnce) {
+      window.__pxLogOnce = true;
+      console.log('ctx:', ac.state, 'gain:', (window.PXAudio && window.PXAudio.isOn()) ? 1 : 0);
+    }
 
     clearInterval(grindWatch);
     grindWatch = setInterval(function () {
@@ -6376,8 +6424,16 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
   var lb = document.getElementById('lightbox');
   var frostOn = false;
 
+  var fromSketches = false;
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (t && t.closest && t.closest('#sketches')) fromSketches = true;
+  }, true);
+
   function frostOpen() {
     if (frostOn || !lb || reduce) return;
+    if (fromSketches) { fromSketches = false; return; }
+    fromSketches = false;
     frostOn = true;
 
     var frost = document.createElement('div');
@@ -6698,10 +6754,10 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
 
 <style>
 /* ===== часть 3: инженер у калькулятора ===== */
-#calc3d .calc3d-grid{position:relative;padding-bottom:210px}
-.eng{position:absolute;right:6px;bottom:6px;width:190px;display:flex;
-  justify-content:center;align-items:flex-end;min-height:190px;pointer-events:none}
-.eng-man{position:relative;height:180px;opacity:0;transform:translateY(20px);
+#calc3d .calc-view{position:relative;padding-bottom:172px}
+.eng{position:absolute;left:0;bottom:0;width:180px;height:160px;display:flex;
+  justify-content:center;align-items:flex-end;pointer-events:none}
+.eng-man{position:relative;height:100%;opacity:0;transform:translateY(20px);
   transition:opacity .4s ease,transform .4s ease;pointer-events:auto;cursor:pointer}
 .eng-man.is-on{opacity:1;transform:translateY(0)}
 .eng-man svg{height:100%;width:auto;display:block;overflow:visible}
@@ -6730,10 +6786,10 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
 #engHead.eng-turn{animation:engTurn .5s ease-out 1}
 @keyframes engTurn{0%,100%{transform:rotate(0)}50%{transform:rotate(-7deg)}}
 @media(max-width:1023px){
-  #calc3d .calc3d-grid{padding-bottom:180px}
-  .eng{left:50%;right:auto;transform:translateX(-50%);bottom:4px;width:170px;min-height:160px}
-  .eng-man{height:130px}
-  .eng-say{bottom:150px}
+  #calc3d .calc-view{padding-bottom:0}
+  .eng{position:static;width:auto;height:110px;margin:10px auto 0}
+  .eng-man{height:100px}
+  .eng-say{bottom:110px}
 }
 @media(max-width:860px){
   .eng-man{height:116px}
@@ -6857,7 +6913,8 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
   box.appendChild(say);
   box.appendChild(zzz);
   box.appendChild(man);
-  grid.appendChild(box);
+  var view = sec.querySelector('.calc-view') || grid;
+  view.appendChild(box);
 
   /* ---------- звук ---------- */
   function ctx() {
@@ -6988,6 +7045,14 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
   }
 
   /* ---------- фиксация расчёта ---------- */
+  if (window.PXAudio) {
+    var pre = function () {
+      var a = window.PXAudio.ctx();
+      if (a) loadGrind(a);
+    };
+    window.addEventListener('pointerdown', pre, { once: true, passive: true });
+  }
+
   var repairBtn = document.querySelector('.pz-btn');
   if (repairBtn) {
     repairBtn.addEventListener('pointerdown', function () {
