@@ -4938,7 +4938,7 @@ if ("serviceWorker" in navigator){
     <div id="pxQs"></div>
     <div class="px__a" id="pxA"></div>
   </div>
-  <div class="px__foot">Ответы — из данных сайта. Голос заменим на записанный.</div>
+  <div class="px__foot">Ответы — из данных сайта. Голос пока отключён: вернём, когда запишем живой.</div>
 </div>
 
 <script>
@@ -5242,6 +5242,9 @@ if ("serviceWorker" in navigator){
 
   var aEl = document.getElementById('pxA');
 
+  /* голос временно выключен: файлы лежат на сервере, включается одним флагом */
+  var VOICE_ON = false;
+
   /* сначала пробуем записанный файл voice/<slug>.mp3, синтез — запасной вариант */
   var voiceCache = {};
 
@@ -5272,6 +5275,7 @@ if ("serviceWorker" in navigator){
   function speak(text, slug) {
     aEl.textContent = text;
     aEl.classList.add('is-on');
+    if (!VOICE_ON) return;
     if (slug) { playFile(slug, text); return; }
     speakTTS(text);
   }
