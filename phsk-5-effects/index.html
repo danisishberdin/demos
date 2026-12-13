@@ -4739,6 +4739,77 @@ if ("serviceWorker" in navigator){
 </script>
 <div style="position:fixed;left:0;top:0;z-index:210;background:#FF6B1A;color:#fff;font:700 10px/1 Segoe UI,Arial;letter-spacing:.14em;padding:5px 8px;pointer-events:none">ДЕМО ЭФФЕКТОВ</div>
 
+<style>
+.px-say{position:fixed;z-index:146;max-width:280px;background:#fff;color:#041434;
+  padding:12px 15px;border-radius:0;font:600 13px/1.4 "Inter","Segoe UI",Arial;
+  box-shadow:0 14px 34px rgba(8,24,43,.22);pointer-events:none;
+  opacity:0;transform:translateY(6px);visibility:hidden;
+  transition:opacity .2s ease,transform .2s ease}
+.px-say.is-on{opacity:1;transform:translateY(0);visibility:visible}
+@media(max-width:860px){.px-say{max-width:240px;font-size:12.5px}}
+</style>
+<script>
+(function () {
+  if (window.PXPhrase) return;
+  var el = null, hideTimer = null, last = 0, locked = false;
+
+  function box() {
+    if (!el) {
+      el = document.createElement('div');
+      el.className = 'px-say';
+      document.body.appendChild(el);
+    }
+    return el;
+  }
+
+  function place(hero, text, ms) {
+    var r = hero.getBoundingClientRect();
+    var b = box();
+    b.textContent = text;
+    b.style.visibility = 'hidden';
+    b.classList.remove('is-on');
+
+    var w = b.offsetWidth, h = b.offsetHeight;
+    var left = r.left + r.width / 2 - w / 2;
+    left = Math.max(8, Math.min(window.innerWidth - w - 8, left));
+    var top = r.top - h - 12;
+    if (top < 8) top = r.bottom + 12;
+    b.style.left = left + 'px';
+    b.style.top = top + 'px';
+    b.style.visibility = 'visible';
+
+    requestAnimationFrame(function () {
+      b.classList.add('is-on');
+    });
+
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(function () {
+      b.classList.remove('is-on');
+      setTimeout(function () { b.style.visibility = 'hidden'; }, 220);
+    }, ms || 2000);
+  }
+
+  window.PXPhrase = {
+    say: function (hero, text, opts) {
+      opts = opts || {};
+      if (!hero || !text) return false;
+      var r = hero.getBoundingClientRect();
+      if (!r.width || !r.height) return false;
+      if (r.bottom < 0 || r.top > window.innerHeight) return false;
+
+      var now = Date.now();
+      if (!opts.force && !locked && now - last < 20000) return false;
+      if (!opts.force && !locked) last = now;
+      place(hero, text, opts.ms);
+      return true;
+    },
+    lock: function (v) { locked = !!v; },
+    reset: function () { last = Date.now(); }
+  };
+})();
+</script>
+
+
 <script>
 /* единый звук: один контекст на страницу, состояние в localStorage */
 (function () {
@@ -4763,13 +4834,33 @@ if ("serviceWorker" in navigator){
     try { localStorage.setItem('px-sound', on ? '1' : '0'); } catch (e) {}
     if (on) resume();
   }
+  function warm() {
+    var a = ctx();
+    if (!a) return;
+    if (a.state === 'suspended') { try { a.resume(); } catch (e) {} }
+    try {
+      var len = Math.ceil(a.sampleRate * 0.01);
+      var b = a.createBuffer(1, len, a.sampleRate);
+      var src = a.createBufferSource();
+      src.buffer = b;
+      var g = a.createGain();
+      g.gain.value = 0;
+      src.connect(g);
+      g.connect(a.destination);
+      src.start(0);
+    } catch (e) {}
+  }
+
   window.PXAudio = {
     ctx: ctx,
     resume: resume,
+    warm: warm,
     setOn: setOn,
     isOn: function () { return on; },
     muted: function () { return !on; }
   };
+
+  ctx();
 
   ['pointerdown', 'touchstart', 'keydown'].forEach(function (ev) {
     window.addEventListener(ev, resume, { passive: true });
@@ -5558,6 +5649,9 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
 
   /* своя кнопка звука просто нажимает кнопку сайта */
   if (snd) {
+    snd.addEventListener('pointerdown', function () {
+      if (window.PXAudio) window.PXAudio.warm();
+    });
     snd.addEventListener('click', function () {
       if (siteSound) siteSound.click();
       if (window.PXAudio) window.PXAudio.setOn(!window.PXAudio.isOn());
@@ -5843,15 +5937,25 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
     if (!api || api.muted()) return;
     var ac = api.ctx();
     if (!ac) return;
-    if (ac.state === 'suspended') { try { ac.resume(); } catch (e) {} }
     grindAc = ac;
     loadGrind(ac);
 
+    var ready = ac.state === 'suspended' ? ac.resume() : Promise.resolve();
+
+    Promise.resolve(ready).then(function () {
+      if (!api.muted()) grindPlay(ac);
+    }).catch(function () {
+      grindPlay(ac);
+    });
+  }
+
+  function grindPlay(ac) {
     if (!grindBuf) {
       synthVzhik();
       loadGrind(ac);
       return;
     }
+    if (grindNode) return;
 
     var src = ac.createBufferSource();
     src.buffer = grindBuf;
@@ -5868,7 +5972,7 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
     lp.connect(g);
     g.connect(ac.destination);
 
-    var t = ac.currentTime;
+    var t = ac.currentTime + 0.05;
     src.start(t, 0.5);
     g.gain.setValueAtTime(0, t);
     g.gain.linearRampToValueAtTime(0.26, t + 0.25);
@@ -6045,6 +6149,7 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
 
     at(6600, function () {
       btnLabel('Готово');
+      document.dispatchEvent(new CustomEvent('px-repair-done'));
       goHome();
       setTimeout(function () {
         busy = false;
@@ -6548,6 +6653,9 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
 
   function phrase(text) {
     if (!text) return;
+    var hero = document.querySelector('.pz__man') || document.getElementById('pxMascot');
+    if (window.PXPhrase && hero && window.PXPhrase.say(hero, text)) return;
+
     var now = Date.now();
     if (now - phraseLast < 25000) return;
     phraseLast = now;
@@ -6583,26 +6691,16 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
     }
   }
 
-  var idleTimer = null;
-  function resetIdle() {
-    clearTimeout(idleTimer);
-    idleTimer = setTimeout(function () { phrase('Ну вы там как?'); }, 30000);
-  }
-  ['pointerdown', 'keydown', 'scroll'].forEach(function (ev) {
-    window.addEventListener(ev, resetIdle, { passive: true });
-  });
-  resetIdle();
+
 })();
 </script>
 
 
 <style>
 /* ===== часть 3: инженер у калькулятора ===== */
-@media(min-width:1200px){
-  #calc3d .calc3d-grid{grid-template-columns:1.05fr .95fr 190px}
-}
-.eng{position:relative;align-self:end;display:flex;justify-content:center;
-  align-items:flex-end;min-height:210px;pointer-events:none}
+#calc3d .calc3d-grid{position:relative;padding-bottom:210px}
+.eng{position:absolute;right:6px;bottom:6px;width:190px;display:flex;
+  justify-content:center;align-items:flex-end;min-height:190px;pointer-events:none}
 .eng-man{position:relative;height:180px;opacity:0;transform:translateY(20px);
   transition:opacity .4s ease,transform .4s ease;pointer-events:auto;cursor:pointer}
 .eng-man.is-on{opacity:1;transform:translateY(0)}
@@ -6631,8 +6729,9 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
 @keyframes engNod{0%,100%{transform:rotate(0)}50%{transform:rotate(5deg)}}
 #engHead.eng-turn{animation:engTurn .5s ease-out 1}
 @keyframes engTurn{0%,100%{transform:rotate(0)}50%{transform:rotate(-7deg)}}
-@media(max-width:1199px){
-  .eng{grid-column:1 / -1;margin-top:4px;min-height:0}
+@media(max-width:1023px){
+  #calc3d .calc3d-grid{padding-bottom:180px}
+  .eng{left:50%;right:auto;transform:translateX(-50%);bottom:4px;width:170px;min-height:160px}
   .eng-man{height:130px}
   .eng-say{bottom:150px}
 }
@@ -6817,9 +6916,10 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
   var sayTimer = null;
 
   function phrase(text) {
-    var now = Date.now();
-    if (now - sayLast < (mobile ? 30000 : 20000)) return;
-    sayLast = now;
+    if (window.PXPhrase && man) {
+      window.PXPhrase.say(man, text);
+      return;
+    }
     say.textContent = text;
     say.classList.add('is-on');
     clearTimeout(sayTimer);
@@ -6869,6 +6969,11 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
         write();
         clearTimeout(t);
         t = setTimeout(function () { showValue(r.id); }, 120);
+
+        if (r.id === 'range-length') phrase('Длина — это объём');
+        if (r.id === 'range-height' && parseFloat(r.value) > 6) {
+          phrase('Высота 9 метров? Уважаю');
+        }
       });
     })(ranges[ri]);
   }
@@ -6883,6 +6988,13 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
   }
 
   /* ---------- фиксация расчёта ---------- */
+  var repairBtn = document.querySelector('.pz-btn');
+  if (repairBtn) {
+    repairBtn.addEventListener('pointerdown', function () {
+      if (window.PXAudio) window.PXAudio.warm();
+    });
+  }
+
   var fix = document.getElementById('btn-fix-calc');
   if (fix) {
     fix.addEventListener('click', function () {
@@ -6922,7 +7034,11 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
     new IntersectionObserver(function (list) {
       for (var i = 0; i < list.length; i++) {
         if (list[i].isIntersecting) {
-          if (!shown) { shown = true; wake(); }
+          if (!shown) {
+            shown = true;
+            wake();
+            setTimeout(function () { phrase('Считаю. Не мешайте'); }, 700);
+          }
           box.classList.remove('is-sleep');
         } else {
           sleep();
@@ -6938,6 +7054,133 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
     phrase('Тут не сходится. Проверим');
     nod();
   });
+})();
+</script>
+
+
+<script>
+(function () {
+  if (window.__pxBrigade) return;
+  window.__pxBrigade = true;
+
+  var busy = false, last = 0;
+
+  function eng() { return document.querySelector('.eng-man'); }
+  function mech() {
+    var m = document.querySelector('.pz__man');
+    if (m && m.getBoundingClientRect().width) return m;
+    return document.getElementById('pxMascot');
+  }
+  function hero(who) { return who === 'eng' ? eng() : mech(); }
+  function visible(el) {
+    if (!el) return false;
+    var r = el.getBoundingClientRect();
+    return r.width > 0 && r.bottom > 0 && r.top < window.innerHeight;
+  }
+
+  /* очередь: одна реплика каждые 1.6 с, ждём появления до 3.2 с */
+  function play(lines, force) {
+    if (busy) return;
+    var now = Date.now();
+    if (!force && now - last < 45000) return;
+    last = now;
+    busy = true;
+
+    if (window.PXPhrase) window.PXPhrase.lock(true);
+
+    var i = 0, waits = 0;
+
+    function step() {
+      if (i >= lines.length) {
+        busy = false;
+        if (window.PXPhrase) {
+          window.PXPhrase.lock(false);
+          window.PXPhrase.reset();
+        }
+        return;
+      }
+      var line = lines[i];
+      var el = hero(line.who);
+      if (!visible(el) && waits < 4) {
+        waits++;
+        setTimeout(step, 800);
+        return;
+      }
+      waits = 0;
+      i++;
+      if (el && visible(el) && window.PXPhrase) {
+        window.PXPhrase.say(el, line.text, { force: true, ms: 2000 });
+      }
+      setTimeout(step, 1600);
+    }
+    step();
+  }
+  window.PXDialog = play;
+
+  /* A. после ремонта */
+  document.addEventListener('px-repair-done', function () {
+    play([
+      { who: 'eng', text: 'Тут подварим' },
+      { who: 'mech', text: 'Уже варю' },
+      { who: 'eng', text: 'Не переусердствуй' }
+    ]);
+  });
+
+  /* B. большая высота камеры */
+  var h = document.getElementById('range-height');
+  if (h) {
+    var bDone = false;
+    h.addEventListener('input', function () {
+      if (bDone) return;
+      if (parseFloat(h.value) > 6) {
+        bDone = true;
+        play([
+          { who: 'mech', text: 'Высоко' },
+          { who: 'eng', text: 'Зато объём хороший' }
+        ]);
+      }
+    });
+  }
+
+  /* C. заявка ушла */
+  var form = document.getElementById('contactForm');
+  if (form) {
+    var sends = form.querySelectorAll('[data-send]');
+    for (var i = 0; i < sends.length; i++) {
+      sends[i].addEventListener('click', function () {
+        if (form.checkValidity && !form.checkValidity()) return;
+        setTimeout(function () {
+          play([
+            { who: 'eng', text: 'Расчёт готов' },
+            { who: 'mech', text: 'Я поехал' }
+          ], true);
+        }, 900);
+      });
+    }
+  }
+
+  /* клик по монтажнику */
+  function hookMech(el) {
+    if (!el) return;
+    el.addEventListener('click', function () {
+      if (window.PXPhrase) window.PXPhrase.say(el, 'Тут подварим');
+    });
+  }
+  hookMech(document.querySelector('.pz__man'));
+
+  /* бездействие 40 секунд */
+  var idle = null;
+  function reset() {
+    clearTimeout(idle);
+    idle = setTimeout(function () {
+      var el = mech();
+      if (window.PXPhrase && visible(el)) window.PXPhrase.say(el, 'Ну вы там как?');
+    }, 40000);
+  }
+  ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (ev) {
+    window.addEventListener(ev, reset, { passive: true });
+  });
+  reset();
 })();
 </script>
 
