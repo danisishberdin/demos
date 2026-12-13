@@ -5101,6 +5101,12 @@ if ("serviceWorker" in navigator){
     window.addEventListener(ev, warmHum, { once: true, passive: true });
   });
 
+  /* доступ к общему контексту для сцены с болгаркой */
+  window.__pxSound = {
+    ctx: function () { return ensure(); },
+    muted: function () { return muted; }
+  };
+
   function blip(f, dur, type, vol) {
     if (!ensure() || muted) return;
     var o = ac.createOscillator(), g = ac.createGain();
@@ -5482,6 +5488,304 @@ if ("serviceWorker" in navigator){
     });
   }
 
+})();
+</script>
+
+
+<style>
+/* ===== сцена: монтажник с болгаркой ===== */
+.pz-host{padding-bottom:clamp(180px,22vw,260px) !important}
+.pz{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.pz__man{position:absolute;right:clamp(8px,3vw,56px);bottom:0;
+  width:clamp(140px,18vw,200px);transform:translateY(110%);
+  transition:transform .6s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.pz.is-in .pz__man{transform:translateY(0)}
+.pz__man svg{width:100%;height:auto;display:block}
+.pz__sparks{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pz__smoke{position:absolute;inset:-8% -2% 0;opacity:.12;filter:blur(7px);
+  background:
+    radial-gradient(42% 38% at 74% 82%, #FFD9A0 0%, rgba(255,217,160,0) 70%),
+    radial-gradient(36% 32% at 58% 74%, #FFFFFF 0%, rgba(255,255,255,0) 72%);
+  animation:pzSmoke 9s ease-in-out infinite alternate}
+@keyframes pzSmoke{from{transform:translateY(0) scale(1)}to{transform:translateY(-26px) scale(1.05)}}
+#s-discWrap{transform-box:fill-box;transform-origin:center;animation:pzSpin .4s linear infinite}
+@keyframes pzSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@media(max-width:860px){
+  .pz-host{padding-bottom:clamp(150px,34vw,200px) !important}
+  .pz__man{width:clamp(120px,26vw,150px)}
+}
+@media(max-width:400px){.pz__smoke{display:none}}
+@media(prefers-reduced-motion:reduce){
+  .pz__man{transition:none}
+  .pz__smoke{animation:none}
+  #s-discWrap{animation:none}
+}
+</style>
+<script>
+(function () {
+  if (window.__pxScene) return;
+  var steps = document.querySelector('.process-dark .steps');
+  if (!steps) return;
+  var sec = steps.closest('section');
+  if (!sec) return;
+  window.__pxScene = true;
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var narrow = window.matchMedia('(max-width: 400px)').matches;
+  var mobile = window.matchMedia('(max-width: 860px)').matches;
+
+  sec.classList.add('pz-host');
+
+  /* --- разметка: слой, дымка, canvas, персонаж --- */
+  var layer = document.createElement('div');
+  layer.className = 'pz';
+  if (reduce) layer.classList.add('is-in');
+
+  var smoke = document.createElement('div');
+  smoke.className = 'pz__smoke';
+  var canvas = document.createElement('canvas');
+  canvas.className = 'pz__sparks';
+  var man = document.createElement('div');
+  man.className = 'pz__man';
+
+  /* --- персонаж: клон существующего, чтобы не дублировать разметку --- */
+  var src = document.querySelector('#pxMascot svg');
+  var svg = null;
+  if (src) {
+    svg = src.cloneNode(true);
+    svg.removeAttribute('aria-hidden');
+    svg.setAttribute('width', '220');
+    svg.setAttribute('height', '275');
+    var nodes = svg.querySelectorAll('[id]');
+    for (var i = 0; i < nodes.length; i++) nodes[i].id = 's-' + nodes[i].id;
+
+    var arm = svg.querySelector('#s-pxArmR');
+    if (arm) {
+      /* убираем ключ: в руке болгарка */
+      var paths = arm.querySelectorAll('path');
+      for (var k = paths.length - 1; k >= 0; k--) {
+        var d = paths[k].getAttribute('d') || '';
+        if (d.indexOf('M185 186') === 0 || d.indexOf('M190 181') === 0 ||
+            d.indexOf('M200 168') === 0) arm.removeChild(paths[k]);
+      }
+      var ns = 'http://www.w3.org/2000/svg';
+      var g = document.createElementNS(ns, 'g');
+      g.setAttribute('id', 's-grinder');
+      g.innerHTML =
+        '<rect x="146" y="184" width="38" height="18" rx="5" fill="#9AA7B4"/>' +
+        '<rect x="150" y="188" width="11" height="10" rx="3" fill="#0A1628"/>' +
+        '<rect x="176" y="170" width="7" height="18" rx="3" fill="#0A1628"/>' +
+        '<path d="M186 186 a18 18 0 0 1 0 36 l-6 0 a18 18 0 0 0 0 -36 z" fill="#6E7B88"/>' +
+        '<g id="s-discWrap">' +
+          '<circle id="s-disc" cx="200" cy="204" r="16" fill="#C9D2DA"/>' +
+          '<circle cx="200" cy="204" r="16" fill="none" stroke="#8A97A3" ' +
+            'stroke-width="3" stroke-dasharray="3 2"/>' +
+        '</g>' +
+        '<circle cx="200" cy="204" r="3" fill="#0A1628"/>';
+      arm.appendChild(g);
+    }
+    man.appendChild(svg);
+  }
+
+  layer.appendChild(smoke);
+  layer.appendChild(canvas);
+  layer.appendChild(man);
+  sec.appendChild(layer);
+
+  /* --- появление по прокрутке --- */
+  var shown = false;
+  function show(on) {
+    if (on && !shown) { shown = true; layer.classList.add('is-in'); }
+    else if (!on && shown) layer.classList.remove('is-in');
+  }
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (list) {
+      for (var i = 0; i < list.length; i++) {
+        var e = list[i];
+        if (e.isIntersecting && e.intersectionRatio > 0.15) {
+          if (!shown) { show(true); }
+          running = true;
+        } else if (!e.isIntersecting) {
+          show(false);
+          running = false;
+        }
+      }
+      if (!running) stopSound();
+    }, { threshold: [0, 0.15] });
+    io.observe(sec);
+    setTimeout(function () { io.observe(sec); }, 800);
+  } else {
+    show(true);
+  }
+
+  /* --- искры --- */
+  var ctx2d = canvas.getContext('2d');
+  var parts = [];
+  var running = false;
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  function sizeCanvas() {
+    var r = layer.getBoundingClientRect();
+    canvas.width = Math.max(1, Math.round(r.width * dpr));
+    canvas.height = Math.max(1, Math.round(r.height * dpr));
+    canvas.style.width = r.width + 'px';
+    canvas.style.height = r.height + 'px';
+  }
+
+  function discPoint() {
+    var el = svg && svg.querySelector('#s-disc');
+    if (!el) return null;
+    var r = el.getBoundingClientRect();
+    var c = layer.getBoundingClientRect();
+    return { x: r.left + r.width / 2 - c.left, y: r.top + r.height / 2 - c.top };
+  }
+
+  var COLORS = ['#FFD24A', '#FF8A00', '#FFF2C2'];
+
+  function spawn(p) {
+    var ang = -0.55 - Math.random() * 0.5;      /* вниз-вправо */
+    var speed = 60 + Math.random() * 150;
+    p.x = 0; p.y = 0;
+    p.vx = Math.cos(ang) * speed;
+    p.vy = -Math.sin(ang) * speed * 0.55;
+    p.life = 0.6 + Math.random() * 0.6;
+    p.age = 0;
+    p.size = 1.1 + Math.random() * 1.9;
+    p.color = COLORS[(Math.random() * COLORS.length) | 0];
+    return p;
+  }
+
+  var COUNT = mobile ? 14 : (30 + ((Math.random() * 6) | 0));
+
+  function tick(ts) {
+    if (!running || narrow) {
+      ctx2d.clearRect(0, 0, canvas.width, canvas.height);
+      requestAnimationFrame(tick);
+      return;
+    }
+    var dt = Math.min(0.05, (ts - (tick.last || ts)) / 1000);
+    tick.last = ts;
+    var o = discPoint();
+    if (!o) { requestAnimationFrame(tick); return; }
+
+    while (parts.length < COUNT) parts.push(spawn({}));
+
+    ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx2d.clearRect(0, 0, canvas.width / dpr, canvas.height / dpr);
+
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i];
+      p.age += dt;
+      if (p.age > p.life) { spawn(p); }
+      p.vy += 320 * dt;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      var a = 1 - p.age / p.life;
+      ctx2d.globalAlpha = Math.max(0, a);
+      ctx2d.fillStyle = p.color;
+      ctx2d.beginPath();
+      ctx2d.arc(o.x + p.x, o.y + p.y, p.size, 0, 6.2832);
+      ctx2d.fill();
+    }
+    ctx2d.globalAlpha = 1;
+    requestAnimationFrame(tick);
+  }
+
+  function boot() {
+    sizeCanvas();
+    if (!reduce && !narrow) requestAnimationFrame(tick);
+  }
+  window.addEventListener('resize', function () { sizeCanvas(); }, { passive: true });
+  if (svg) { setTimeout(boot, 120); }
+  else { boot(); }
+
+  /* --- звук болгарки --- */
+  var nodes = null;
+
+  function startSound() {
+    if (nodes || reduce) return;
+    var api = window.__pxSound;
+    if (!api || api.muted()) return;
+    var ac = api.ctx();
+    if (!ac) return;
+
+    var g = ac.createGain();
+    g.gain.value = 0;
+    g.connect(ac.destination);
+
+    var saw = ac.createOscillator();
+    saw.type = 'sawtooth';
+    saw.frequency.value = 112;
+    var lfo = ac.createOscillator();
+    lfo.type = 'sine';
+    lfo.frequency.value = 6.5;
+    var lfoGain = ac.createGain();
+    lfoGain.gain.value = 9;
+    lfo.connect(lfoGain);
+    lfoGain.connect(saw.frequency);
+
+    var sawGain = ac.createGain();
+    sawGain.gain.value = 0.55;
+    saw.connect(sawGain);
+    sawGain.connect(g);
+
+    var len = Math.floor(ac.sampleRate);
+    var buf = ac.createBuffer(1, len, ac.sampleRate);
+    var ch = buf.getChannelData(0);
+    for (var i = 0; i < len; i++) ch[i] = Math.random() * 2 - 1;
+    var noise = ac.createBufferSource();
+    noise.buffer = buf;
+    noise.loop = true;
+    var bp = ac.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.value = 2600;
+    bp.Q.value = 0.8;
+    var nGain = ac.createGain();
+    nGain.gain.value = 0.35;
+    noise.connect(bp);
+    bp.connect(nGain);
+    nGain.connect(g);
+
+    saw.start(); lfo.start(); noise.start();
+    g.gain.setTargetAtTime(0.05, ac.currentTime, 0.15);
+    nodes = { g: g, saw: saw, lfo: lfo, noise: noise };
+  }
+
+  function stopSound() {
+    if (!nodes) return;
+    var api = window.__pxSound;
+    var ac = api && api.ctx();
+    var n = nodes;
+    nodes = null;
+    try {
+      if (ac) n.g.gain.setTargetAtTime(0, ac.currentTime, 0.08);
+      setTimeout(function () {
+        try { n.saw.stop(); n.lfo.stop(); n.noise.stop(); } catch (e) {}
+      }, 220);
+    } catch (e) {}
+  }
+
+  /* кнопка звука управляет и болгаркой */
+  var btn = document.getElementById('soundBtn');
+  function sync() {
+    var on = btn && btn.classList.contains('is-on');
+    if (on && running && !document.hidden) startSound();
+    else stopSound();
+  }
+  if (btn && window.MutationObserver) {
+    new MutationObserver(sync).observe(btn, {
+      attributes: true, attributeFilter: ['class', 'aria-pressed']
+    });
+  }
+  document.addEventListener('visibilitychange', sync);
+  setInterval(sync, 1200);
+
+  /* появляется сразу, если секция уже в кадре */
+  setTimeout(function () {
+    var r = sec.getBoundingClientRect();
+    if (r.top < window.innerHeight * 0.85 && r.bottom > 0) { show(true); running = true; }
+  }, 900);
 })();
 </script>
 
