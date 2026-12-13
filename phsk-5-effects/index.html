@@ -7673,6 +7673,7 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
   var mobile = window.matchMedia('(max-width: 860px)').matches;
 
   var active = 0, last = Date.now(), lastAct = Date.now(), vis = !document.hidden;
+  var openedAt = Date.now(), hiddenMs = 0, hiddenAt = 0;
   var shown = false, collapsed = false, noteLast = 0;
   var noted = {}, eggDone = false;
   var el = null, note = null, label = null;
@@ -7829,10 +7830,9 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
   /* ---------- счётчик ---------- */
   function tick() {
     var now = Date.now();
-    var dt = now - last;
-    last = now;
+    if (document.hidden) return;
 
-    if (vis && now - lastAct < IDLE) active += dt;
+    active = now - openedAt - hiddenMs;
 
     if (!noted.t5 && active >= 300000) {
       noted.t5 = 1;
@@ -7845,9 +7845,13 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
     window.addEventListener(ev, function () { lastAct = Date.now(); }, { passive: true });
   });
   document.addEventListener('visibilitychange', function () {
-    vis = !document.hidden;
-    last = Date.now();
-    if (vis) lastAct = Date.now();
+    var now = Date.now();
+    if (document.hidden) {
+      hiddenAt = now;
+    } else if (hiddenAt) {
+      hiddenMs += now - hiddenAt;
+      hiddenAt = 0;
+    }
   });
 })();
 </script>
