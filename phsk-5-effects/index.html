@@ -4739,6 +4739,46 @@ if ("serviceWorker" in navigator){
 </script>
 <div style="position:fixed;left:0;top:0;z-index:210;background:#FF6B1A;color:#fff;font:700 10px/1 Segoe UI,Arial;letter-spacing:.14em;padding:5px 8px;pointer-events:none">ДЕМО ЭФФЕКТОВ</div>
 
+<script>
+/* единый звук: один контекст на страницу, состояние в localStorage */
+(function () {
+  if (window.PXAudio) return;
+  var ac = null, on = false;
+  try { on = localStorage.getItem('px-sound') === '1'; } catch (e) {}
+
+  function ctx() {
+    if (!ac) {
+      var C = window.AudioContext || window.webkitAudioContext;
+      if (!C) return null;
+      try { ac = new C(); } catch (e) { return null; }
+    }
+    return ac;
+  }
+  function resume() {
+    var a = ctx();
+    if (a && a.state === 'suspended') { try { a.resume(); } catch (e) {} }
+  }
+  function setOn(v) {
+    on = !!v;
+    try { localStorage.setItem('px-sound', on ? '1' : '0'); } catch (e) {}
+    if (on) resume();
+  }
+  window.PXAudio = {
+    ctx: ctx,
+    resume: resume,
+    setOn: setOn,
+    isOn: function () { return on; },
+    muted: function () { return !on; }
+  };
+
+  ['pointerdown', 'touchstart', 'keydown'].forEach(function (ev) {
+    window.addEventListener(ev, resume, { passive: true });
+  });
+  resume();
+})();
+</script>
+
+
 <style>
 /* ===== слой эффектов: не трогает вёрстку сайта ===== */
 .px__mascot{position:fixed;left:12px;bottom:16px;z-index:90;width:140px;
@@ -5114,7 +5154,7 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
   });
 
   /* доступ к общему контексту для сцены с болгаркой */
-  window.__pxSound = {
+  window.PXAudio = {
     ctx: function () { return ensure(); },
     muted: function () { return muted; }
   };
@@ -5381,7 +5421,7 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
   }
 
   function playFile(slug, text) {
-    var api = window.__pxSound;
+    var api = window.PXAudio;
     var ac = api && api.ctx();
     if (!ac) { speakTTS(text); return true; }
     if (ac.state === 'suspended') { try { ac.resume(); } catch (e) {} }
@@ -5487,6 +5527,7 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
       snd.classList.toggle('is-on', on);
       snd.setAttribute('aria-pressed', on ? 'true' : 'false');
     }
+    if (window.PXAudio) window.PXAudio.setOn(on);
     var wasMuted = muted;
     muted = !on;
     if (wasMuted === muted) return;
@@ -5511,6 +5552,7 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
   if (snd) {
     snd.addEventListener('click', function () {
       if (siteSound) siteSound.click();
+      if (window.PXAudio) window.PXAudio.setOn(!window.PXAudio.isOn());
     });
   }
 
@@ -5789,7 +5831,7 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
 
   function startGrind() {
     if (reduce) return;
-    var api = window.__pxSound;
+    var api = window.PXAudio;
     if (!api || api.muted()) return;
     var ac = api.ctx();
     if (!ac) return;
@@ -5828,7 +5870,7 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
 
     clearInterval(grindWatch);
     grindWatch = setInterval(function () {
-      var a = window.__pxSound;
+      var a = window.PXAudio;
       if (!a || a.muted()) stopGrind();
     }, 400);
   }
@@ -5852,7 +5894,7 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
 
   /* запасной вариант, если файл не загрузился */
   function synthVzhik() {
-    var api = window.__pxSound;
+    var api = window.PXAudio;
     if (reduce || !api || api.muted()) return;
     var ac = api.ctx();
     if (!ac) return;
@@ -5878,7 +5920,7 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
   }
 
   function ding() {
-    var api = window.__pxSound;
+    var api = window.PXAudio;
     if (reduce || !api || api.muted()) return;
     var ac = api.ctx();
     if (!ac) return;
@@ -6026,8 +6068,14 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
   clip-path:polygon(0 34%,8% 22%,18% 36%,27% 20%,38% 32%,50% 18%,62% 32%,72% 22%,
     84% 34%,92% 20%,100% 30%,100% 100%,0 100%)}
 .pz-ice.is-on{opacity:1}
-.pz-freeze-man{position:absolute;left:16px;bottom:14px;height:132px;padding:0;
-  opacity:0;transform:translateY(20px);pointer-events:none;z-index:6;
+.pz-freeze-say{position:absolute;left:18px;bottom:214px;z-index:7;max-width:240px;
+  background:#fff;color:#041434;padding:11px 14px;border-radius:0;
+  font:600 13px/1.35 "Inter","Segoe UI",Arial;
+  box-shadow:0 12px 28px rgba(8,24,43,.22);pointer-events:none;
+  opacity:0;transform:translateY(6px);transition:opacity .25s ease,transform .25s ease}
+.pz-freeze-say.is-on{opacity:1;transform:translateY(0)}
+.pz-freeze-man{position:absolute;left:18px;bottom:16px;height:190px;padding:0;
+  opacity:0;transform:translateY(20px);pointer-events:auto;cursor:pointer;z-index:6;
   transition:opacity .5s ease, transform .5s ease}
 .pz-freeze-man.is-on{opacity:1;transform:translateY(0);
   animation:pzBreathe 3s ease-in-out infinite}
@@ -6065,7 +6113,7 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
 @media(max-width:860px){
   .pz-frost{filter:blur(5px);
     background:radial-gradient(60% 50% at 50% 0%, rgba(255,255,255,.9), transparent 72%)}
-  .pz-freeze-man{height:104px}
+  .pz-freeze-man{height:140px}
   .pz-phrase{right:16px;bottom:190px;max-width:calc(100vw - 32px)}
 }
 @media(prefers-reduced-motion:reduce){
@@ -6081,8 +6129,8 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var mobile = window.matchMedia('(max-width: 860px)').matches;
 
-  function ctx() { var a = window.__pxSound; return a ? a.ctx() : null; }
-  function muted() { var a = window.__pxSound; return a ? a.muted() : true; }
+  function ctx() { var a = window.PXAudio; return a ? a.ctx() : null; }
+  function muted() { var a = window.PXAudio; return a ? a.muted() : true; }
 
   /* ---------- клон персонажа ---------- */
   function hero(opts) {
@@ -6225,6 +6273,41 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
 
     frostSoundOn();
     lb.__pzFrost = { frost: frost, ice: ice, man: man };
+
+    /* реплики: сначала мёрзнет, потом сам себя переубеждает */
+    var say = document.createElement('div');
+    say.className = 'pz-freeze-say';
+    lb.appendChild(say);
+    lb.__pzFrost.say = say;
+
+    var COLD = [
+      'Холодно, однако…',
+      'Минус восемнадцать. Это вы так морозите?',
+      'У меня зуб на зуб не попадает',
+      'Мороз крепкий. Работать можно'
+    ];
+    var ci = 0;
+
+    function showSay(text) {
+      if (!say.parentNode) return;
+      say.textContent = text;
+      say.classList.add('is-on');
+      clearTimeout(showSay.t);
+      showSay.t = setTimeout(function () { say.classList.remove('is-on'); }, 2600);
+    }
+
+    var firstTimer = setTimeout(function () { showSay(COLD[0]); }, 2200);
+    var cycle = setInterval(function () {
+      ci = (ci + 1) % COLD.length;
+      showSay(COLD[ci]);
+    }, 7000);
+    lb.__pzFrost.timers = [firstTimer, cycle];
+
+    man.addEventListener('click', function (e) {
+      e.stopPropagation();
+      clearInterval(cycle);
+      showSay('А холодильники у вас и правда хорошие');
+    });
   }
 
   function frostClose() {
@@ -6232,7 +6315,11 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
     frostOn = false;
     var o = lb.__pzFrost;
     if (o) {
-      [o.frost, o.ice, o.man].forEach(function (el) {
+      if (o.timers) {
+        clearTimeout(o.timers[0]);
+        clearInterval(o.timers[1]);
+      }
+      [o.frost, o.ice, o.man, o.say].forEach(function (el) {
         if (el && el.parentNode) el.parentNode.removeChild(el);
       });
       lb.__pzFrost = null;
