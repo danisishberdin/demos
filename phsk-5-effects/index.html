@@ -4766,25 +4766,6 @@ if ("serviceWorker" in navigator){
 @keyframes pxBreath{0%,100%{transform:scale(1,1)}50%{transform:scale(1.009,1.014)}}
 
 /* руки */
-.px__mascot #pxArmL{transform-box:view-box;transform-origin:66px 151px;
-  transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
-.px__mascot #pxArmR{transform-box:view-box;transform-origin:154px 151px;
-  transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
-.px__mascot.is-point #pxArmL{transform:rotate(46deg)}
-/* мах: рука поднимается и качается у головы, а не рубит воздух дважды */
-.px__mascot.is-wave #pxArmL{animation:pxWave 1.9s cubic-bezier(.4,0,.2,1) 1}
-@keyframes pxWave{
-  0%{transform:rotate(0)}
-  6%{transform:rotate(0)}
-  18%{transform:rotate(104deg)}
-  30%{transform:rotate(93deg)}
-  42%{transform:rotate(103deg)}
-  54%{transform:rotate(93deg)}
-  66%{transform:rotate(101deg)}
-  78%{transform:rotate(96deg)}
-  100%{transform:rotate(0)}
-}
-
 /* глаза: моргание по таймеру из скрипта */
 .px__mascot #pxEyes{transform-box:fill-box;transform-origin:center;transition:transform .09s}
 .px__mascot.is-blink #pxEyes{transform:scaleY(.1)}
@@ -5004,7 +4985,7 @@ if ("serviceWorker" in navigator){
   var humEl = document.getElementById('pxHum');
   var fadeTimer = null;
   var HUM_VOL = 0.32;
-  var HUM_START = 1;           // первая секунда записи — щелчок, её пропускаем
+  var HUM_START = 3;           // первые секунды записи — щелчок и шорох, пропускаем
 
   function skipHead() {
     if (!humEl || humEl.readyState < 1) return;
@@ -5079,7 +5060,7 @@ if ("serviceWorker" in navigator){
   /* ------------------------------------------------------- персонаж */
   var mascot = document.getElementById('pxMascot');
   var sayEl = document.getElementById('pxSay');
-  var sayTimer = null, pointTimer = null;
+  var sayTimer = null;
 
   /* моргание по случайному таймеру: ровный метроном выдаёт автоматику */
   function blinkOnce() {
@@ -5102,13 +5083,6 @@ if ("serviceWorker" in navigator){
     resetIdle();
   }
 
-  function point(ms) {
-    mascot.classList.add('is-point');
-    clearTimeout(pointTimer);
-    pointTimer = setTimeout(function () { mascot.classList.remove('is-point'); }, ms || 1400);
-    resetIdle();
-  }
-
   /* поворот головы к фотографии, пока она открыта */
   var lookTimer = null;
   function look(on) {
@@ -5117,15 +5091,6 @@ if ("serviceWorker" in navigator){
     if (on) {
       lookTimer = setTimeout(function () { mascot.classList.remove('is-look'); }, 2800);
     }
-  }
-
-  var waveTimer = null;
-  function wave(ms) {
-    mascot.classList.remove('is-wave');
-    void mascot.offsetWidth;
-    mascot.classList.add('is-wave');
-    clearTimeout(waveTimer);
-    waveTimer = setTimeout(function () { mascot.classList.remove('is-wave'); }, ms || 2400);
   }
 
   var idleTimer = null;
@@ -5144,7 +5109,6 @@ if ("serviceWorker" in navigator){
     shown = true;
     mascot.classList.add('is-on');
     setTimeout(function () {
-      wave();
       say('Я слесарь ПХСК. Соберу камеру вместе с вами.');
     }, 400);
     resetIdle();
@@ -5169,7 +5133,6 @@ if ("serviceWorker" in navigator){
     lastCalc = now;
     clearTimeout(calcTimer);
     calcTimer = setTimeout(function () {
-      point(1600);
       chime();
       var panels = panelEl ? panelEl.textContent.trim() : '';
       say('Готово: панелей ' + panels + '. Ориентир по бюджету — ' + now + '.');
@@ -5296,7 +5259,6 @@ if ("serviceWorker" in navigator){
     b.type = 'button';
     b.textContent = item[0];
     b.addEventListener('click', function () {
-      point(1500);
       speak(item[1]);
     });
     qs.appendChild(b);
@@ -5318,7 +5280,7 @@ if ("serviceWorker" in navigator){
     panel.classList.toggle('is-open');
     var open = panel.classList.contains('is-open');
     fab.setAttribute('aria-expanded', String(open));
-    if (open) { placeFab(); ensure(); wave(1800); }
+    if (open) { placeFab(); ensure(); }
   }
 
   fab.addEventListener('click', openPanel);
