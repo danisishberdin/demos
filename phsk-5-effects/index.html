@@ -5715,11 +5715,29 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
     snd.addEventListener('pointerdown', function () {
       if (window.PXAudio) window.PXAudio.warm();
     });
+
     snd.addEventListener('click', function () {
-      if (window.PXAudio) window.PXAudio.setOn(!window.PXAudio.isOn());
+      var before = siteSound ? siteSound.classList.contains('is-on') : null;
       if (siteSound) siteSound.click();
-      syncMute();
+
+      setTimeout(function () {
+        var after = siteSound ? siteSound.classList.contains('is-on') : null;
+        if (!window.PXAudio) return;
+        if (before !== null && after === before) {
+          /* сайт не отреагировал — переключаем сами */
+          window.PXAudio.setOn(!window.PXAudio.isOn());
+        } else if (after !== null) {
+          window.PXAudio.setOn(after);
+        }
+        syncMute();
+      }, 40);
     });
+
+    /* на старте подхватываем состояние музыки сайта */
+    if (window.PXAudio) {
+      window.PXAudio.setOn(siteSound ? siteSound.classList.contains('is-on') : false);
+      syncMute();
+    }
   }
 
 })();
