@@ -4802,6 +4802,20 @@ if ("serviceWorker" in navigator){
     }
     b.__hero = hero;
 
+    if (!place.__scroll) {
+      place.__scroll = true;
+      var onScroll = function () {
+        var el = box();
+        if (!el.classList.contains('is-on') || !el.__hero) return;
+        var hr = el.__hero.getBoundingClientRect();
+        if (hr.bottom < 0 || hr.top > window.innerHeight) {
+          el.classList.remove('is-on');
+          el.style.visibility = 'hidden';
+        }
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+    }
+
     clearTimeout(hideTimer);
     hideTimer = setTimeout(function () {
       b.classList.remove('is-on');
@@ -5741,15 +5755,7 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
 .pz__shine.is-on{animation:pzShine .7s ease-out 1}
 @keyframes pzShine{0%{opacity:0;left:-30%}12%{opacity:1}100%{opacity:0;left:104%}}
 
-.pz-btn{display:inline-block;
-  margin:24px auto 0;padding:17px 34px;border:0;border-bottom:3px solid #F5B301;
-  border-radius:0;background:#041434;color:#fff;
-  font:700 14px/1 "Inter","Segoe UI",Arial;
-  letter-spacing:.05em;text-transform:uppercase;cursor:pointer;
-  transition:background .18s ease,transform .18s ease;
-  position:relative;z-index:3}
-.pz-btn:hover:not(:disabled){background:#0A2242;transform:translateY(-1px)}
-.pz-btn:disabled{cursor:default;background:#0A2242;border-bottom-color:#2C4A6B}
+.pz-btn{margin-top:24px;text-transform:none}
 
 #s-discWrap{transform-box:fill-box;transform-origin:center;
   animation:pzSpin .4s linear infinite}
@@ -6099,7 +6105,7 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
   /* ---------- кнопка ---------- */
   var btn = document.createElement('button');
   btn.type = 'button';
-  btn.className = 'pz-btn';
+  btn.className = 'btn btn--accent pz-btn';
   function btnLabel(text) { btn.textContent = text; }
   btnLabel('Нажми на меня — и я всё починю');
   var btnWrap = document.createElement('div');
@@ -6425,9 +6431,12 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
   var frostOn = false;
 
   var fromSketches = false;
+  var NO_FROST = { sketches: 1, prototypes: 1 };
   document.addEventListener('click', function (e) {
     var t = e.target;
-    if (t && t.closest && t.closest('#sketches')) fromSketches = true;
+    if (!t || !t.closest) return;
+    var sec = t.closest('section');
+    if (sec && NO_FROST[sec.id]) fromSketches = true;
   }, true);
 
   function frostOpen() {
@@ -6855,10 +6864,9 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
       }
       var helm = document.createElementNS('http://www.w3.org/2000/svg', 'g');
       helm.innerHTML =
-        '<path d="M64 62 Q64 20 110 20 Q156 20 156 62 L150 62 Q150 34 110 34 ' +
-        'Q70 34 70 62 Z" fill="#F5B301"/>' +
-        '<rect x="58" y="60" width="104" height="7" rx="3" fill="#E0A200"/>' +
-        '<rect x="104" y="40" width="12" height="18" rx="2" fill="#FFD24A"/>';
+        '<path d="M62 36 Q62 14 110 14 Q158 14 158 36 Z" fill="#F5B301"/>' +
+        '<rect x="56" y="33" width="108" height="6" rx="3" fill="#E0A200"/>' +
+        '<rect x="88" y="22" width="44" height="5" rx="2.5" fill="#FFD24A"/>';
       head.appendChild(helm);
     }
 
@@ -7114,6 +7122,22 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
     wake();
   }
 
+  /* редкие реплики сами: пока секция в кадре */
+  var AMBIENT = [
+    'Считаю. Не мешайте',
+    'Тут не сходится. Проверим',
+    'Это не дорого. Это холод',
+    'Плюс монтаж, и будет счастье',
+    'Дверь — половина сметы'
+  ];
+  var ai = 0;
+  setInterval(function () {
+    if (!shown || box.classList.contains('is-sleep')) return;
+    var r = sec.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > window.innerHeight) return;
+    phrase(AMBIENT[ai++ % AMBIENT.length]);
+  }, 17000);
+
   /* клик по инженеру — редкая реплика */
   man.addEventListener('click', function () {
     phrase('Тут не сходится. Проверим');
@@ -7166,9 +7190,13 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
       }
       var line = lines[i];
       var el = hero(line.who);
-      if (!visible(el) && waits < 4) {
-        waits++;
-        setTimeout(step, 800);
+      if (!visible(el)) {
+        /* герой ушёл из кадра — диалог не тянем */
+        busy = false;
+        if (window.PXPhrase) {
+          window.PXPhrase.lock(false);
+          window.PXPhrase.reset();
+        }
         return;
       }
       waits = 0;
