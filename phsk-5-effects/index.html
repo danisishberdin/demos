@@ -4805,12 +4805,6 @@ if ("serviceWorker" in navigator){
 .px__head small{display:block;font-size:11px;color:#9FB2C6;font-weight:400}
 .px__close{margin-left:auto;background:none;border:0;color:#fff;font-size:20px;line-height:1;cursor:pointer}
 .px__body{padding:12px 14px;overflow:auto;max-height:min(56vh,420px)}
-.px__sound{display:flex;align-items:center;gap:10px;font-size:12.5px;color:#5A6672;margin-bottom:10px}
-.px__sw{width:38px;height:21px;border-radius:11px;background:#D6DEE6;border:0;position:relative;cursor:pointer}
-.px__sw:after{content:"";position:absolute;left:3px;top:3px;width:15px;height:15px;border-radius:50%;
-  background:#fff;transition:.2s}
-.px__sw.is-on{background:#FF6B1A}
-.px__sw.is-on:after{left:20px}
 .px__q{display:block;width:100%;text-align:left;background:#F4F6F8;border:1px solid #E2E7EC;
   border-radius:2px;padding:9px 11px;margin-bottom:7px;cursor:pointer;
   font:400 13px/1.35 "Inter","Segoe UI",Arial;color:#101820}
@@ -4931,14 +4925,10 @@ if ("serviceWorker" in navigator){
     <button class="px__close" id="pxClose" aria-label="Закрыть">×</button>
   </div>
   <div class="px__body">
-    <div class="px__sound">
-      <button class="px__sw" id="pxSw" aria-pressed="false" aria-label="Звук"></button>
-      <span>Гул и сигналы</span>
-    </div>
     <div id="pxQs"></div>
     <div class="px__a" id="pxA"></div>
   </div>
-  <div class="px__foot">Ответы — из данных сайта. Голос пока отключён: вернём, когда запишем живой.</div>
+  <div class="px__foot">Ответы — из данных сайта. Голос пока отключён. Звук — кнопкой слева внизу.</div>
 </div>
 
 <script>
@@ -5324,19 +5314,31 @@ if ("serviceWorker" in navigator){
   window.addEventListener('load', placeFab);
   setTimeout(placeFab, 600);
 
-  /* ------------------------------------------------------- переключатель */
-  var sw = document.getElementById('pxSw');
-  function paintSw() {
-    sw.classList.toggle('is-on', !muted);
-    sw.setAttribute('aria-pressed', String(!muted));
+  /* ------------------------------------------------- звук сайта — наш звук */
+  /* одна кнопка на всё: та, что слева внизу. Своей кнопки у оверлея нет. */
+  var siteSound = document.getElementById('soundBtn');
+
+  function syncMute() {
+    if (!siteSound) return;
+    var on = siteSound.classList.contains('is-on');
+    var wasMuted = muted;
+    muted = !on;
+    if (wasMuted === muted) return;
+    if (muted) {
+      hum(false);
+      if (window.speechSynthesis) speechSynthesis.cancel();
+    } else {
+      ensure();
+      if (lbOpen) hum(true);
+    }
   }
-  paintSw();
-  sw.addEventListener('click', function () {
-    muted = !muted;
-    paintSw();
-    if (muted) { hum(false); if (window.speechSynthesis) speechSynthesis.cancel(); }
-    else { ensure(); }
-  });
+
+  if (siteSound && window.MutationObserver) {
+    new MutationObserver(syncMute).observe(siteSound, {
+      attributes: true, attributeFilter: ['class', 'aria-pressed']
+    });
+  }
+  syncMute();
 })();
 </script>
 
