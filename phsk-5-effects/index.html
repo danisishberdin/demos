@@ -7827,7 +7827,9 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
     setTimeout(function () { if (f.parentNode) f.parentNode.removeChild(f); }, 650);
   }
 
-  /* ---------- счётчик ---------- */
+  window.__pxChairNow = chairScene;   /* ручной запуск для проверки */
+
+  /* ---------- таймер ---------- */
   function tick() {
     var now = Date.now();
     if (document.hidden) return;
