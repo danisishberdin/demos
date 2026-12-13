@@ -4771,9 +4771,19 @@ if ("serviceWorker" in navigator){
 .px__mascot #pxArmR{transform-box:view-box;transform-origin:154px 151px;
   transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
 .px__mascot.is-point #pxArmL{transform:rotate(46deg)}
-.px__mascot.is-wave #pxArmL{animation:pxWave 1.2s ease-in-out 2}
-@keyframes pxWave{0%{transform:rotate(0)}45%{transform:rotate(112deg)}
-  65%{transform:rotate(98deg)}100%{transform:rotate(0)}}
+/* мах: рука поднимается и качается у головы, а не рубит воздух дважды */
+.px__mascot.is-wave #pxArmL{animation:pxWave 1.9s cubic-bezier(.4,0,.2,1) 1}
+@keyframes pxWave{
+  0%{transform:rotate(0)}
+  6%{transform:rotate(0)}
+  18%{transform:rotate(104deg)}
+  30%{transform:rotate(93deg)}
+  42%{transform:rotate(103deg)}
+  54%{transform:rotate(93deg)}
+  66%{transform:rotate(101deg)}
+  78%{transform:rotate(96deg)}
+  100%{transform:rotate(0)}
+}
 
 /* глаза: моргание по таймеру из скрипта */
 .px__mascot #pxEyes{transform-box:fill-box;transform-origin:center;transition:transform .09s}
