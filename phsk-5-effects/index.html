@@ -4741,7 +4741,7 @@ if ("serviceWorker" in navigator){
 
 <style>
 /* ===== слой эффектов: не трогает вёрстку сайта ===== */
-.px__mascot{position:fixed;left:12px;bottom:16px;z-index:90;width:140px;
+.px__mascot{display:none !important;position:fixed;left:12px;bottom:16px;z-index:90;width:140px;
   filter:drop-shadow(0 8px 18px rgba(8,24,43,.18));cursor:pointer;
   opacity:0;transform:translateY(14px);transition:opacity .4s,transform .4s;pointer-events:none}
 .px__mascot.is-on{opacity:1;transform:none;pointer-events:auto}
@@ -5402,13 +5402,8 @@ if ("serviceWorker" in navigator){
     b.addEventListener('click', function () {
       /* на широком экране ответ над головой, на телефоне — плашкой в панели,
          иначе они наезжают друг на друга */
-      if (window.innerWidth <= 860) {
-        aEl.textContent = item[1];
-        aEl.classList.add('is-on');
-      } else {
-        if (!shown) { shown = true; mascot.classList.add('is-on'); }
-        say(item[1], 11000);
-      }
+      aEl.textContent = item[1];
+      aEl.classList.add('is-on');
       if (VOICE_ON) playFile(item[2], item[1]);
     });
     qs.appendChild(b);
@@ -5496,29 +5491,13 @@ if ("serviceWorker" in navigator){
 /* ===== сцена «Ремонт»: ржавые карточки и монтажник ===== */
 .pz-host{padding-bottom:clamp(150px,15vw,240px) !important}
 .pz-host .step{position:relative;overflow:hidden;color:#fff;
-  background:
-    repeating-linear-gradient(102deg, rgba(255,255,255,.055) 0 1px,
-      rgba(0,0,0,.035) 1px 3px),
-    repeating-linear-gradient(102deg, rgba(0,0,0,.09) 0 1px,
-      rgba(255,255,255,.02) 1px 7px),
-    linear-gradient(145deg,#C2C2C2 0%,#9A9A9A 32%,#777777 64%,#565656 100%) !important;
+  background:url('img/metal-clean.jpg') center/cover no-repeat !important;
   border:1px solid #2A3540 !important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),
-    inset 0 -3px 9px rgba(0,0,0,.45),
-    inset 3px 0 12px rgba(0,0,0,.22) !important}
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.30),
+    inset 0 -3px 9px rgba(0,0,0,.42) !important}
 .pz-host .step::before{content:"";position:absolute;inset:0;pointer-events:none;
-  opacity:.7;transition:opacity .55s ease;mix-blend-mode:multiply;
-  background:
-    radial-gradient(circle at 18% 26%, rgba(58,44,32,.55) 0 1px, transparent 1.4px) 0 0/9px 9px,
-    radial-gradient(circle at 62% 72%, rgba(122,89,65,.5) 0 1px, transparent 1.3px) 0 0/6px 6px,
-    radial-gradient(circle at 84% 40%, rgba(154,107,69,.45) 0 1px, transparent 1.2px) 0 0/11px 11px,
-    linear-gradient(180deg, rgba(122,89,65,.6) 0%, rgba(122,89,65,0) 46%) 12% 0/22% 100% no-repeat,
-    linear-gradient(180deg, rgba(79,58,42,.5) 0%, rgba(79,58,42,0) 38%) 62% 0/14% 100% no-repeat,
-    radial-gradient(34% 26% at 20% 24%, rgba(154,107,69,.9) 0%, rgba(122,89,65,.92) 44%, rgba(122,89,65,0) 74%),
-    radial-gradient(26% 22% at 74% 62%, rgba(79,58,42,.95) 0%, rgba(79,58,42,0) 76%),
-    radial-gradient(20% 16% at 56% 16%, rgba(122,89,65,.85) 0%, rgba(122,89,65,0) 72%),
-    radial-gradient(16% 14% at 12% 82%, rgba(79,58,42,.9) 0%, rgba(79,58,42,0) 78%),
-    radial-gradient(12% 10% at 86% 30%, rgba(154,107,69,.65) 0%, rgba(122,89,65,0) 78%)}
+  background:url('img/metal-rust.jpg') center/cover no-repeat;
+  opacity:.92;transition:opacity .55s ease;mix-blend-mode:multiply}
 .pz-host .step.is-clean::before{opacity:0}
 .pz-host .step h3,.pz-host .step p{color:#fff !important;
   text-shadow:0 1px 2px rgba(0,0,0,.5)}
@@ -5751,44 +5730,54 @@ if ("serviceWorker" in navigator){
   }
 
   /* ---------- звук ---------- */
-  /* запись болгарки: 3 секунды, играем 1.5 с с плавными краями */
+  /* запись болгарки: играет всё время, пока идёт ремонт */
   var grinderEl = null;
   var grindTimer = null;
+  var grindStop = false;
 
   function getGrinder() {
     if (!grinderEl) {
       grinderEl = document.createElement('audio');
       grinderEl.src = 'audio/grinder.mp3';
       grinderEl.preload = 'auto';
+      grinderEl.loop = true;
     }
     return grinderEl;
   }
 
-  function vzhik() {
+  function startGrind() {
     if (reduce) return;
     var api = window.__pxSound;
     if (!api || api.muted()) return;
-
     var a = getGrinder();
     clearInterval(grindTimer);
+    grindStop = false;
     try { a.currentTime = 0; } catch (e) {}
     a.volume = 0;
     var p = a.play();
-    if (p && p.catch) p.catch(function () { synthVzhik(); });
-    if (!p) { synthVzhik(); return; }
+    if (p && p.catch) p.catch(function () { synthVzhik(); return; });
 
     var t0 = Date.now();
     grindTimer = setInterval(function () {
+      if (grindStop || (api && api.muted())) { a.pause(); clearInterval(grindTimer); return; }
       var k = (Date.now() - t0) / 1000;
-      if (k >= 1.5) {
-        clearInterval(grindTimer);
-        a.pause();
-        return;
-      }
-      var v = k < 0.08 ? (k / 0.08) * 0.38
-            : (k > 1.05 ? Math.max(0, 0.38 * (1 - (k - 1.05) / 0.45)) : 0.38);
-      a.volume = Math.max(0, Math.min(0.38, v));
-    }, 40);
+      a.volume = Math.max(0, Math.min(0.38, (k / 0.25) * 0.38));
+    }, 50);
+  }
+
+  function stopGrind() {
+    grindStop = true;
+    clearInterval(grindTimer);
+    if (!grinderEl) return;
+    var a = grinderEl;
+    var v = a.volume;
+    if (!v) { a.pause(); return; }
+    var t0 = Date.now();
+    var iv = setInterval(function () {
+      var k = (Date.now() - t0) / 300;
+      if (k >= 1) { a.pause(); clearInterval(iv); return; }
+      a.volume = Math.max(0, v * (1 - k));
+    }, 30);
   }
 
   /* запасной вариант, если файл не загрузился */
@@ -5892,7 +5881,7 @@ if ("serviceWorker" in navigator){
     }
 
     up = false;
-    at(0, function () { moveTo(0); face('left'); vzhik(); });
+    at(0, function () { moveTo(0); face('left'); startGrind(); });
     at(250, function () { burst(); kick(); });
     at(600, function () { burst(); kick(); });
     at(1000, function () { if (cards[0]) cards[0].classList.add('is-clean'); });
@@ -5900,12 +5889,12 @@ if ("serviceWorker" in navigator){
     at(1500, function () { burst(); kick(); });
     at(1700, function () { if (cards[1]) cards[1].classList.add('is-clean'); });
 
-    at(2100, function () { up = false; moveTo(2); face('left'); vzhik(); });
+    at(2100, function () { up = false; moveTo(2); face('left'); });
     at(2400, function () { burst(); kick(); });
     at(2700, function () { burst(); kick(); });
     at(2900, function () { if (cards[2]) cards[2].classList.add('is-clean'); });
 
-    at(3300, function () { up = false; moveTo(3); face('right'); vzhik(); });
+    at(3300, function () { up = false; moveTo(3); face('right'); });
     at(3600, function () { burst(); kick(); });
     at(3900, function () { if (cards[3]) cards[3].classList.add('is-clean'); });
     at(4100, function () { moveTo(4); });
@@ -5913,6 +5902,7 @@ if ("serviceWorker" in navigator){
     at(4600, function () { if (cards[4]) cards[4].classList.add('is-clean'); });
 
     at(5600, function () {
+      stopGrind();
       shine.classList.remove('is-on');
       void shine.offsetWidth;
       shine.classList.add('is-on');
