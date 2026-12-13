@@ -5493,16 +5493,18 @@ if ("serviceWorker" in navigator){
 
 
 <style>
-/* ===== сцена: монтажник с болгаркой ===== */
-.pz-host{padding-bottom:clamp(180px,22vw,260px) !important}
+/* ===== сцена «Монтаж»: персонаж с болгаркой ===== */
+.pz-host{padding-bottom:clamp(150px,15vw,240px) !important}
 .pz{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
 .pz__man{position:absolute;right:clamp(8px,3vw,56px);bottom:0;
-  width:clamp(140px,18vw,200px);transform:translateY(110%);
-  transition:transform .6s cubic-bezier(.2,.7,.2,1);will-change:transform}
+  height:clamp(130px,16vw,220px);transform:translateY(110%);
+  transition:transform .6s cubic-bezier(.2,.7,.2,1);will-change:transform;
+  pointer-events:auto;cursor:pointer}
 .pz.is-in .pz__man{transform:translateY(0)}
-.pz__man svg{width:100%;height:auto;display:block}
+.pz--noanim .pz__man{transition:none}
+.pz__man svg{height:100%;width:auto;display:block}
 .pz__sparks{position:absolute;inset:0;width:100%;height:100%;display:block}
-.pz__smoke{position:absolute;inset:-8% -2% 0;opacity:.12;filter:blur(7px);
+.pz__smoke{position:absolute;inset:-8% -2% 0;opacity:.15;filter:blur(7px);
   background:
     radial-gradient(42% 38% at 74% 82%, #FFD9A0 0%, rgba(255,217,160,0) 70%),
     radial-gradient(36% 32% at 58% 74%, #FFFFFF 0%, rgba(255,255,255,0) 72%);
@@ -5511,11 +5513,10 @@ if ("serviceWorker" in navigator){
 #s-discWrap{transform-box:fill-box;transform-origin:center;animation:pzSpin .4s linear infinite}
 @keyframes pzSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 @media(max-width:860px){
-  .pz-host{padding-bottom:clamp(150px,34vw,200px) !important}
-  .pz__man{width:clamp(120px,26vw,150px)}
+  .pz-host{padding-bottom:clamp(120px,30vw,170px) !important}
+  .pz__man{height:clamp(130px,34vw,150px)}
 }
 @media(max-width:400px){.pz__smoke{display:none}}
-.pz--noanim .pz__man{transition:none}
 @media(prefers-reduced-motion:reduce){
   .pz__man{transition:none}
   .pz__smoke{animation:none}
@@ -5537,7 +5538,6 @@ if ("serviceWorker" in navigator){
 
   sec.classList.add('pz-host');
 
-  /* --- разметка: слой, дымка, canvas, персонаж --- */
   var layer = document.createElement('div');
   layer.className = 'pz';
   if (reduce) layer.classList.add('is-in');
@@ -5549,28 +5549,27 @@ if ("serviceWorker" in navigator){
   var man = document.createElement('div');
   man.className = 'pz__man';
 
-  /* --- персонаж: клон существующего, чтобы не дублировать разметку --- */
+  /* персонаж: клон существующего, чтобы вид совпадал */
   var src = document.querySelector('#pxMascot svg');
   var svg = null;
   if (src) {
     svg = src.cloneNode(true);
     svg.removeAttribute('aria-hidden');
-    svg.setAttribute('width', '220');
-    svg.setAttribute('height', '275');
+    svg.setAttribute('viewBox', '0 0 220 275');
+    svg.removeAttribute('width');
+    svg.removeAttribute('height');
     var nodes = svg.querySelectorAll('[id]');
     for (var i = 0; i < nodes.length; i++) nodes[i].id = 's-' + nodes[i].id;
 
     var arm = svg.querySelector('#s-pxArmR');
     if (arm) {
-      /* убираем ключ: в руке болгарка */
       var paths = arm.querySelectorAll('path');
       for (var k = paths.length - 1; k >= 0; k--) {
         var d = paths[k].getAttribute('d') || '';
         if (d.indexOf('M185 186') === 0 || d.indexOf('M190 181') === 0 ||
             d.indexOf('M200 168') === 0) arm.removeChild(paths[k]);
       }
-      var ns = 'http://www.w3.org/2000/svg';
-      var g = document.createElementNS(ns, 'g');
+      var g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
       g.setAttribute('id', 's-grinder');
       g.innerHTML =
         '<rect x="146" y="184" width="38" height="18" rx="5" fill="#9AA7B4"/>' +
@@ -5593,15 +5592,15 @@ if ("serviceWorker" in navigator){
   layer.appendChild(man);
   sec.appendChild(layer);
 
-  /* --- появление по прокрутке --- */
+  /* ---------- появление ---------- */
   var firstRun = true;
   function reveal() {
     if (firstRun) {
       firstRun = false;
       layer.classList.add('is-in');
+      setTimeout(function () { burst(); }, 700);
       return;
     }
-    /* повторный вход — без анимации, чтобы не мигало при скролле */
     layer.classList.add('pz--noanim');
     layer.classList.add('is-in');
     requestAnimationFrame(function () {
@@ -5610,6 +5609,8 @@ if ("serviceWorker" in navigator){
   }
   function hide() { layer.classList.remove('is-in'); }
 
+  var running = false;
+
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (list) {
       for (var i = 0; i < list.length; i++) {
@@ -5617,25 +5618,24 @@ if ("serviceWorker" in navigator){
         if (e.isIntersecting && e.intersectionRatio > 0.15) {
           reveal();
           running = true;
+          startLoop();
         } else if (!e.isIntersecting) {
           hide();
           running = false;
         }
       }
-      if (!running) stopSound();
     }, { threshold: [0, 0.15] });
     io.observe(sec);
-    setTimeout(function () { io.observe(sec); }, 800);
   } else {
     reveal();
     running = true;
   }
 
-  /* --- искры --- */
+  /* ---------- искры ---------- */
   var ctx2d = canvas.getContext('2d');
-  var parts = [];
-  var running = false;
   var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var sparks = [], slag = [];
+  var loopStarted = false;
 
   function sizeCanvas() {
     var r = layer.getBoundingClientRect();
@@ -5653,150 +5653,172 @@ if ("serviceWorker" in navigator){
     return { x: r.left + r.width / 2 - c.left, y: r.top + r.height / 2 - c.top };
   }
 
-  var COLORS = ['#FFD24A', '#FF8A00', '#FFF2C2'];
+  var HOT = ['#FFD24A', '#FF8A00', '#FF4A00'];
 
-  function spawn(p) {
-    var ang = -0.55 - Math.random() * 0.5;      /* вниз-вправо */
-    var speed = 60 + Math.random() * 150;
-    p.x = 0; p.y = 0;
-    p.vx = Math.cos(ang) * speed;
-    p.vy = -Math.sin(ang) * speed * 0.55;
-    p.life = 0.6 + Math.random() * 0.6;
-    p.age = 0;
-    p.size = 1.1 + Math.random() * 1.9;
-    p.color = COLORS[(Math.random() * COLORS.length) | 0];
-    return p;
-  }
-
-  var COUNT = mobile ? 14 : (30 + ((Math.random() * 6) | 0));
-
-  function tick(ts) {
-    if (!running || narrow) {
-      ctx2d.clearRect(0, 0, canvas.width, canvas.height);
-      requestAnimationFrame(tick);
-      return;
-    }
-    var dt = Math.min(0.05, (ts - (tick.last || ts)) / 1000);
-    tick.last = ts;
+  function burst() {
+    if (reduce || narrow) return;
     var o = discPoint();
-    if (!o) { requestAnimationFrame(tick); return; }
-
-    while (parts.length < COUNT) parts.push(spawn({}));
-
-    ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx2d.clearRect(0, 0, canvas.width / dpr, canvas.height / dpr);
-
-    for (var i = 0; i < parts.length; i++) {
-      var p = parts[i];
-      p.age += dt;
-      if (p.age > p.life) { spawn(p); }
-      p.vy += 320 * dt;
-      p.x += p.vx * dt;
-      p.y += p.vy * dt;
-      var a = 1 - p.age / p.life;
-      ctx2d.globalAlpha = Math.max(0, a);
-      ctx2d.fillStyle = p.color;
-      ctx2d.beginPath();
-      ctx2d.arc(o.x + p.x, o.y + p.y, p.size, 0, 6.2832);
-      ctx2d.fill();
+    if (!o) return;
+    var n = mobile ? 16 : 32 + ((Math.random() * 8) | 0);
+    for (var i = 0; i < n; i++) {
+      var ang = -0.75 + Math.random() * 1.35;            /* вниз-вправо */
+      var sp = 3 + Math.random() * 4;                    /* 3–7 px/кадр */
+      sparks.push({
+        x: o.x, y: o.y,
+        vx: Math.cos(ang) * sp,
+        vy: -Math.sin(ang) * sp * 0.7,
+        life: 0.4 + Math.random() * 0.5,
+        age: 0,
+        size: 1 + Math.random() * 1,
+        color: HOT[(Math.random() * HOT.length) | 0]
+      });
     }
-    ctx2d.globalAlpha = 1;
-    requestAnimationFrame(tick);
+    for (var j = 0; j < 8; j++) {
+      slag.push({
+        x: o.x + (Math.random() * 10 - 5), y: o.y + (Math.random() * 8 - 4),
+        vx: (Math.random() - 0.3) * 1.6,
+        vy: -Math.random() * 1.4,
+        life: 1.5 + Math.random() * 1.5,
+        age: 0,
+        size: 1 + Math.random() * 1.2
+      });
+    }
   }
 
-  function boot() {
+  function startLoop() {
+    if (loopStarted || reduce || narrow) return;
+    loopStarted = true;
     sizeCanvas();
-    if (!reduce && !narrow) requestAnimationFrame(tick);
+    requestAnimationFrame(frame);
   }
-  window.addEventListener('resize', function () { sizeCanvas(); }, { passive: true });
-  if (svg) { setTimeout(boot, 120); }
-  else { boot(); }
 
-  /* --- звук болгарки --- */
-  var nodes = null;
+  var last = 0, nextBurst = 0;
 
-  function startSound() {
-    if (nodes || reduce) return;
+  function frame(ts) {
+    requestAnimationFrame(frame);
+    if (!running) { return; }
+    if (!last) last = ts;
+    var dt = Math.min(0.05, (ts - last) / 1000);
+    last = ts;
+    var f = dt * 60;                        /* множитель кадров */
+
+    if (!nextBurst) nextBurst = ts + 2600;
+    if (ts > nextBurst) { burst(); nextBurst = ts + 2400 + Math.random() * 1600; }
+
+    var W = canvas.width / dpr, H = canvas.height / dpr;
+    ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx2d.clearRect(0, 0, W, H);
+
+    if (!mobile) ctx2d.shadowBlur = 8;
+
+    for (var i = sparks.length - 1; i >= 0; i--) {
+      var sp = sparks[i];
+      sp.age += dt;
+      if (sp.age > sp.life) { sparks.splice(i, 1); continue; }
+      sp.vy += 0.25 * f;
+      sp.x += sp.vx * f;
+      sp.y += sp.vy * f;
+      if (sp.y > H + 10) { sparks.splice(i, 1); continue; }
+      ctx2d.globalAlpha = Math.max(0, 1 - sp.age / sp.life);
+      ctx2d.shadowColor = sp.color;
+      ctx2d.fillStyle = sp.color;
+      ctx2d.fillRect(sp.x, sp.y, sp.size, sp.size);
+    }
+
+    for (var j = slag.length - 1; j >= 0; j--) {
+      var sl = slag[j];
+      sl.age += dt;
+      if (sl.age > sl.life) { slag.splice(j, 1); continue; }
+      sl.vy += 0.08 * f;
+      sl.x += sl.vx * f;
+      sl.y += sl.vy * f;
+      if (sl.y > H - 6) { slag.splice(j, 1); continue; }
+      ctx2d.globalAlpha = Math.max(0, 1 - sl.age / sl.life) * 0.9;
+      ctx2d.shadowBlur = 0;
+      ctx2d.fillStyle = '#8A3B12';
+      ctx2d.fillRect(sl.x, sl.y, sl.size, sl.size);
+      if (!mobile) ctx2d.shadowBlur = 8;
+    }
+
+    ctx2d.globalAlpha = 1;
+    ctx2d.shadowBlur = 0;
+  }
+
+  window.addEventListener('resize', sizeCanvas, { passive: true });
+
+  /* ---------- звук: импульс на 1,2–1,8 с ---------- */
+  var lastSound = 0;
+
+  function grindSound() {
+    if (reduce) return;
     var api = window.__pxSound;
     if (!api || api.muted()) return;
+    var now = Date.now();
+    if (now - lastSound < 20000) return;     /* не чаще раза в 20 секунд */
+    lastSound = now;
+
     var ac = api.ctx();
     if (!ac) return;
 
-    var g = ac.createGain();
-    g.gain.value = 0;
-    g.connect(ac.destination);
-
-    var saw = ac.createOscillator();
-    saw.type = 'sawtooth';
-    saw.frequency.value = 112;
-    var lfo = ac.createOscillator();
-    lfo.type = 'sine';
-    lfo.frequency.value = 6.5;
-    var lfoGain = ac.createGain();
-    lfoGain.gain.value = 9;
-    lfo.connect(lfoGain);
-    lfoGain.connect(saw.frequency);
-
-    var sawGain = ac.createGain();
-    sawGain.gain.value = 0.55;
-    saw.connect(sawGain);
-    sawGain.connect(g);
-
-    var len = Math.floor(ac.sampleRate);
+    var dur = 1.2 + Math.random() * 0.6;
+    var len = Math.ceil(ac.sampleRate * dur);
     var buf = ac.createBuffer(1, len, ac.sampleRate);
     var ch = buf.getChannelData(0);
     for (var i = 0; i < len; i++) ch[i] = Math.random() * 2 - 1;
-    var noise = ac.createBufferSource();
-    noise.buffer = buf;
-    noise.loop = true;
-    var bp = ac.createBiquadFilter();
-    bp.type = 'bandpass';
-    bp.frequency.value = 2600;
-    bp.Q.value = 0.8;
-    var nGain = ac.createGain();
-    nGain.gain.value = 0.35;
-    noise.connect(bp);
-    bp.connect(nGain);
-    nGain.connect(g);
 
-    saw.start(); lfo.start(); noise.start();
-    g.gain.setTargetAtTime(0.05, ac.currentTime, 0.15);
-    nodes = { g: g, saw: saw, lfo: lfo, noise: noise };
+    var src = ac.createBufferSource();
+    src.buffer = buf;
+
+    var lp = ac.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.value = 1700;
+
+    var lfo = ac.createOscillator();
+    lfo.type = 'sine';
+    lfo.frequency.value = 7;
+    var lfoGain = ac.createGain();
+    lfoGain.gain.value = 160;
+    lfo.connect(lfoGain);
+    lfoGain.connect(lp.frequency);
+
+    var g = ac.createGain();
+    var t = ac.currentTime;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(0.035, t + 0.08);   /* атака 80 мс */
+    g.gain.setValueAtTime(0.035, t + 0.9);             /* держим */
+    g.gain.linearRampToValueAtTime(0.0001, t + 1.5);   /* затухание */
+
+    src.connect(lp);
+    lp.connect(g);
+    g.connect(ac.destination);
+
+    src.start(t);
+    lfo.start(t);
+    src.stop(t + dur + 0.05);
+    lfo.stop(t + dur + 0.05);
   }
 
-  function stopSound() {
-    if (!nodes) return;
-    var api = window.__pxSound;
-    var ac = api && api.ctx();
-    var n = nodes;
-    nodes = null;
-    try {
-      if (ac) n.g.gain.setTargetAtTime(0, ac.currentTime, 0.08);
-      setTimeout(function () {
-        try { n.saw.stop(); n.lfo.stop(); n.noise.stop(); } catch (e) {}
-      }, 220);
-    } catch (e) {}
+  function trigger() {
+    burst();
+    grindSound();
   }
 
-  /* кнопка звука управляет и болгаркой */
-  var btn = document.getElementById('soundBtn');
-  function sync() {
-    var on = btn && btn.classList.contains('is-on');
-    if (on && running && !document.hidden) startSound();
-    else stopSound();
-  }
-  if (btn && window.MutationObserver) {
-    new MutationObserver(sync).observe(btn, {
-      attributes: true, attributeFilter: ['class', 'aria-pressed']
-    });
-  }
-  document.addEventListener('visibilitychange', sync);
-  setInterval(sync, 1200);
+  man.addEventListener('pointerdown', trigger);
 
-  /* появляется сразу, если секция уже в кадре */
+  /* шаг «Заводской монтаж» тоже запускает */
+  var stepEls = steps.querySelectorAll('.step');
+  for (var q = 0; q < stepEls.length; q++) {
+    var t = (stepEls[q].textContent || '');
+    if (t.indexOf('Заводской монтаж') !== -1) {
+      stepEls[q].style.cursor = 'pointer';
+      stepEls[q].addEventListener('click', trigger);
+      break;
+    }
+  }
+
   setTimeout(function () {
     var r = sec.getBoundingClientRect();
-    if (r.top < window.innerHeight * 0.85 && r.bottom > 0) { reveal(); running = true; }
+    if (r.top < window.innerHeight * 0.85 && r.bottom > 0) { reveal(); running = true; startLoop(); }
   }, 900);
 })();
 </script>
