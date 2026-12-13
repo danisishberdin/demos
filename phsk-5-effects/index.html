@@ -7650,22 +7650,6 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
 
 
 <style>
-.px-clock{position:fixed;left:16px;bottom:74px;z-index:94;display:none;
-  align-items:center;gap:8px;background:#041434;color:#fff;padding:9px 13px;
-  border-radius:0;font:600 12px/1 "Montserrat","Inter",sans-serif;
-  letter-spacing:.02em;box-shadow:0 10px 26px rgba(8,24,43,.28);
-  cursor:pointer;user-select:none;pointer-events:auto}
-.px-clock.is-on{display:inline-flex}
-.px-clock svg{width:14px;height:14px;stroke:#F5B301;fill:none;stroke-width:2;
-  stroke-linecap:round;flex:none}
-.px-clock.is-collapsed{padding:0;width:32px;height:32px;justify-content:center}
-.px-clock.is-collapsed span{display:none}
-.px-clock-note{position:fixed;left:16px;bottom:124px;z-index:94;max-width:270px;
-  background:#fff;color:#041434;padding:11px 14px;border-radius:3px;
-  border:1px solid #E1E8EF;font:600 12.5px/1.4 "Inter","Segoe UI",Arial;
-  box-shadow:0 14px 32px rgba(8,24,43,.16);opacity:0;transform:translateY(6px);
-  transition:opacity .25s ease,transform .25s ease;pointer-events:none}
-.px-clock-note.is-on{opacity:1;transform:translateY(0)}
 .pz__man.is-sitting{transform:translate(-50%,12px) rotate(-3deg) !important}
 .px-folder-fly{position:fixed;z-index:145;width:40px;height:30px;pointer-events:none}
 .px-folder-fly svg{width:100%;height:100%;display:block}
@@ -7850,24 +7834,9 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
 
     if (vis && now - lastAct < IDLE) active += dt;
 
-    if (active >= SHOW_AT) {
-      if (!shown) { shown = true; build(); }
-      if (el && !el.classList.contains('is-on')) el.classList.add('is-on');
-      if (label) label.textContent = 'Вы тут ' + fmt(active);
-    }
-
-    if (!noted.t2 && active >= 120000) {
-      noted.t2 = 1;
-      showNote('Две минуты. Мы бы уже посчитали смету');
-    }
     if (!noted.t5 && active >= 300000) {
       noted.t5 = 1;
-      showNote('Пять минут. Пора звонить');
       chairScene();
-    }
-    if (!noted.t10 && active >= 600000) {
-      noted.t10 = 1;
-      showNote('Десять. Вы точно выбираете, а не любуетесь');
     }
   }
   setInterval(tick, 1000);
