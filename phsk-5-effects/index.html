@@ -5515,6 +5515,7 @@ if ("serviceWorker" in navigator){
   .pz__man{width:clamp(120px,26vw,150px)}
 }
 @media(max-width:400px){.pz__smoke{display:none}}
+.pz--noanim .pz__man{transition:none}
 @media(prefers-reduced-motion:reduce){
   .pz__man{transition:none}
   .pz__smoke{animation:none}
@@ -5593,21 +5594,31 @@ if ("serviceWorker" in navigator){
   sec.appendChild(layer);
 
   /* --- появление по прокрутке --- */
-  var shown = false;
-  function show(on) {
-    if (on && !shown) { shown = true; layer.classList.add('is-in'); }
-    else if (!on && shown) layer.classList.remove('is-in');
+  var firstRun = true;
+  function reveal() {
+    if (firstRun) {
+      firstRun = false;
+      layer.classList.add('is-in');
+      return;
+    }
+    /* повторный вход — без анимации, чтобы не мигало при скролле */
+    layer.classList.add('pz--noanim');
+    layer.classList.add('is-in');
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { layer.classList.remove('pz--noanim'); });
+    });
   }
+  function hide() { layer.classList.remove('is-in'); }
 
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (list) {
       for (var i = 0; i < list.length; i++) {
         var e = list[i];
         if (e.isIntersecting && e.intersectionRatio > 0.15) {
-          if (!shown) { show(true); }
+          reveal();
           running = true;
         } else if (!e.isIntersecting) {
-          show(false);
+          hide();
           running = false;
         }
       }
@@ -5616,7 +5627,8 @@ if ("serviceWorker" in navigator){
     io.observe(sec);
     setTimeout(function () { io.observe(sec); }, 800);
   } else {
-    show(true);
+    reveal();
+    running = true;
   }
 
   /* --- искры --- */
@@ -5784,7 +5796,7 @@ if ("serviceWorker" in navigator){
   /* появляется сразу, если секция уже в кадре */
   setTimeout(function () {
     var r = sec.getBoundingClientRect();
-    if (r.top < window.innerHeight * 0.85 && r.bottom > 0) { show(true); running = true; }
+    if (r.top < window.innerHeight * 0.85 && r.bottom > 0) { reveal(); running = true; }
   }, 900);
 })();
 </script>
