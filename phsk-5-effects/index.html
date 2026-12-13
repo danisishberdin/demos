@@ -5336,10 +5336,7 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
   var currentAudio = null;
 
   function stopVoice() {
-    if (currentAudio) {
-      try { currentAudio.pause(); currentAudio.currentTime = 0; } catch (e) {}
-      currentAudio = null;
-    }
+    stopVoiceNode();
     if (window.speechSynthesis && speechSynthesis.speaking) speechSynthesis.cancel();
   }
 
@@ -5352,34 +5349,51 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
     speechSynthesis.speak(u);
   }
 
-  /* на телефоне надёжнее один элемент, которому меняем источник:
-     новый Audio() на каждый клик iOS иногда не даёт запустить */
-  var player = null;
+  /* голос через Web Audio: файл декодируется один раз и играет без склейки src */
+  var voiceBuffers = {};
+  var voiceNode = null;
 
-  function getPlayer() {
-    if (!player) {
-      player = document.createElement('audio');
-      player.setAttribute('playsinline', '');
-      player.setAttribute('webkit-playsinline', '');
-      player.preload = 'auto';
-      player.volume = 1;
+  function stopVoiceNode() {
+    if (voiceNode) {
+      try { voiceNode.stop(); } catch (e) {}
+      voiceNode = null;
     }
-    return player;
+  }
+
+  function startBuffer(ac, buf) {
+    stopVoiceNode();
+    var src = ac.createBufferSource();
+    src.buffer = buf;
+    src.connect(ac.destination);
+    src.start(0);
+    voiceNode = src;
+    src.onended = function () { if (voiceNode === src) voiceNode = null; };
   }
 
   function playFile(slug, text) {
-    stopVoice();
-    var a = getPlayer();
-    a.src = 'voice/' + slug + '.mp3';
-    currentAudio = a;
-    try { a.load(); } catch (e) {}
-    var p = a.play();
-    if (p && p.catch) {
-      p.catch(function () {
-        /* iOS иногда отказывает с первого раза — пробуем синтез */
+    var api = window.__pxSound;
+    var ac = api && api.ctx();
+    if (!ac) { speakTTS(text); return true; }
+    if (ac.state === 'suspended') { try { ac.resume(); } catch (e) {} }
+
+    if (voiceBuffers[slug] && voiceBuffers[slug] !== 'loading') {
+      startBuffer(ac, voiceBuffers[slug]);
+      return true;
+    }
+    if (voiceBuffers[slug] === 'loading') return true;
+
+    voiceBuffers[slug] = 'loading';
+    fetch('voice/' + slug + '.mp3')
+      .then(function (r) { return r.arrayBuffer(); })
+      .then(function (b) { return ac.decodeAudioData(b); })
+      .then(function (dec) {
+        voiceBuffers[slug] = dec;
+        startBuffer(ac, dec);
+      })
+      .catch(function () {
+        delete voiceBuffers[slug];
         speakTTS(text);
       });
-    }
     return true;
   }
 
@@ -5529,12 +5543,17 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
 .pz__shine.is-on{animation:pzShine .7s ease-out 1}
 @keyframes pzShine{0%{opacity:0;left:-30%}12%{opacity:1}100%{opacity:0;left:104%}}
 
-.pz-btn{display:block;margin:22px auto 0;padding:15px 26px;border:0;border-radius:0;
-  background:#F5B301;color:#041434;font:700 13.5px/1 "Inter","Segoe UI",Arial;
+.pz-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  margin:22px auto 0;padding:15px 26px;border:1px solid rgba(245,179,1,.55);
+  border-radius:0;background:#041434;color:#fff;
+  font:700 13.5px/1 "Inter","Segoe UI",Arial;
   letter-spacing:.06em;text-transform:uppercase;cursor:pointer;
-  transition:background .18s ease,transform .18s ease;position:relative;z-index:3}
-.pz-btn:hover:not(:disabled){background:#FFC933;transform:translateY(-1px)}
+  transition:background .18s ease,border-color .18s ease,transform .18s ease;
+  position:relative;z-index:3}
+.pz-btn:hover:not(:disabled){background:#0A2242;border-color:#F5B301;transform:translateY(-1px)}
 .pz-btn:disabled{cursor:default;opacity:.85}
+.pz-btn svg{width:18px;height:18px;flex:none;stroke:#F5B301;stroke-width:1.8;
+  fill:none;stroke-linecap:round;stroke-linejoin:round}
 
 #s-discWrap{transform-box:fill-box;transform-origin:center;
   animation:pzSpin .4s linear infinite}
@@ -5742,54 +5761,80 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
   }
 
   /* ---------- звук ---------- */
-  /* запись болгарки: играет всё время, пока идёт ремонт */
-  var grinderEl = null;
-  var grindTimer = null;
-  var grindStop = false;
+  /* болгарка: буфер в общем контексте, играет всё время ремонта */
+  var grindBuf = null;
+  var grindLoading = false;
+  var grindNode = null;
+  var grindGain = null;
+  var grindAc = null;
+  var grindWatch = null;
 
-  function getGrinder() {
-    if (!grinderEl) {
-      grinderEl = document.createElement('audio');
-      grinderEl.src = 'audio/grinder.mp3';
-      grinderEl.preload = 'auto';
-      grinderEl.loop = true;
-    }
-    return grinderEl;
+  function loadGrind(ac) {
+    if (grindBuf || grindLoading) return;
+    grindLoading = true;
+    fetch('audio/grinder.mp3')
+      .then(function (r) { return r.arrayBuffer(); })
+      .then(function (b) { return ac.decodeAudioData(b); })
+      .then(function (d) { grindBuf = d; })
+      .catch(function () { grindLoading = false; });
   }
 
   function startGrind() {
     if (reduce) return;
     var api = window.__pxSound;
     if (!api || api.muted()) return;
-    var a = getGrinder();
-    clearInterval(grindTimer);
-    grindStop = false;
-    try { a.currentTime = 0; } catch (e) {}
-    a.volume = 0;
-    var p = a.play();
-    if (p && p.catch) p.catch(function () { synthVzhik(); return; });
+    var ac = api.ctx();
+    if (!ac) return;
+    grindAc = ac;
+    loadGrind(ac);
 
-    var t0 = Date.now();
-    grindTimer = setInterval(function () {
-      if (grindStop || (api && api.muted())) { a.pause(); clearInterval(grindTimer); return; }
-      var k = (Date.now() - t0) / 1000;
-      a.volume = Math.max(0, Math.min(0.38, (k / 0.25) * 0.38));
-    }, 50);
+    if (!grindBuf) { synthVzhik(); return; }
+
+    var src = ac.createBufferSource();
+    src.buffer = grindBuf;
+    src.loop = true;
+    src.playbackRate.value = 0.95 + Math.random() * 0.1;
+
+    var lp = ac.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.value = 1900;
+
+    var g = ac.createGain();
+    g.gain.value = 0;
+    src.connect(lp);
+    lp.connect(g);
+    g.connect(ac.destination);
+
+    var t = ac.currentTime;
+    src.start(t, 0.5);
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(0.26, t + 0.25);
+
+    grindNode = src;
+    grindGain = g;
+
+    clearInterval(grindWatch);
+    grindWatch = setInterval(function () {
+      var a = window.__pxSound;
+      if (!a || a.muted()) stopGrind();
+    }, 400);
   }
 
   function stopGrind() {
-    grindStop = true;
-    clearInterval(grindTimer);
-    if (!grinderEl) return;
-    var a = grinderEl;
-    var v = a.volume;
-    if (!v) { a.pause(); return; }
-    var t0 = Date.now();
-    var iv = setInterval(function () {
-      var k = (Date.now() - t0) / 300;
-      if (k >= 1) { a.pause(); clearInterval(iv); return; }
-      a.volume = Math.max(0, v * (1 - k));
-    }, 30);
+    clearInterval(grindWatch);
+    if (!grindNode || !grindAc) { grindNode = null; grindGain = null; return; }
+    var ac = grindAc;
+    var g = grindGain;
+    var n = grindNode;
+    grindNode = null;
+    grindGain = null;
+    var t = ac.currentTime;
+    try {
+      g.gain.cancelScheduledValues(t);
+      g.gain.setValueAtTime(g.gain.value, t);
+      g.gain.linearRampToValueAtTime(0, t + 0.3);
+    } catch (e) {}
+    setTimeout(function () { try { n.stop(); } catch (e) {} }, 380);
   }
 
   /* запасной вариант, если файл не загрузился */
@@ -5840,8 +5885,15 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
   var btn = document.createElement('button');
   btn.type = 'button';
   btn.className = 'pz-btn';
-  btn.textContent = 'Нажми на меня — и я всё починю';
-  steps.parentNode.appendChild(btn);
+  var WRENCH = '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+    '<path d="M14.7 6.3a3.8 3.8 0 0 0 5 5L21 21l-3 .5L9.6 13a3.8 3.8 0 0 1-5-5' +
+    'l2.6 2.6 2.4-2.4L14.7 6.3z"/></svg>';
+  function btnLabel(text) { btn.innerHTML = WRENCH + '<span>' + text + '</span>'; }
+  btnLabel('Нажми на меня — и я всё починю');
+  var btnWrap = document.createElement('div');
+  btnWrap.style.textAlign = 'center';
+  btnWrap.appendChild(btn);
+  steps.parentNode.appendChild(btnWrap);
 
   /* ставим персонажа так, чтобы диск касался карточки */
   function face(dir) {
@@ -5877,17 +5929,17 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
     if (busy) return;
     busy = true;
     btn.disabled = true;
-    btn.textContent = 'Ремонтирую…';
+    btnLabel('Ремонтирую…');
 
     var k = mobile ? 0.78 : 1;          /* мобильная сцена короче */
     var at = function (ms, fn) { setTimeout(fn, ms * k); };
 
     if (reduce) {
       cards.forEach(function (c) { c.classList.add('is-clean'); });
-      btn.textContent = 'Готово';
+      btnLabel('Готово');
       setTimeout(function () {
         busy = false; btn.disabled = false;
-        btn.textContent = 'Нажми на меня — и я всё починю';
+        btnLabel('Нажми на меня — и я всё починю');
       }, 3000);
       return;
     }
@@ -5932,12 +5984,12 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
     });
 
     at(6600, function () {
-      btn.textContent = 'Готово';
+      btnLabel('Готово');
       goHome();
       setTimeout(function () {
         busy = false;
         btn.disabled = false;
-        btn.textContent = 'Нажми на меня — и я всё починю';
+        btnLabel('Нажми на меня — и я всё починю');
         cards.forEach(function (c) { c.classList.remove('is-clean'); });
       }, 3000);
     });
