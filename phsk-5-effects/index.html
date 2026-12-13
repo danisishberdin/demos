@@ -4843,6 +4843,8 @@ if ("serviceWorker" in navigator){
       var r = hero.getBoundingClientRect();
       if (!r.width || !r.height) return false;
       if (r.bottom < 0 || r.top > window.innerHeight) return false;
+      var cs = window.getComputedStyle(hero);
+      if (parseFloat(cs.opacity) < 0.2) return false;
 
       var now = Date.now();
       if (!opts.force && !locked && now - last < 20000) return false;
