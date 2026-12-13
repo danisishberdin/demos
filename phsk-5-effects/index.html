@@ -4741,7 +4741,7 @@ if ("serviceWorker" in navigator){
 
 <style>
 /* ===== слой эффектов: не трогает вёрстку сайта ===== */
-.px__mascot{position:fixed;left:12px;bottom:74px;z-index:90;width:140px;
+.px__mascot{position:fixed;left:12px;bottom:16px;z-index:90;width:140px;
   filter:drop-shadow(0 8px 18px rgba(8,24,43,.18));cursor:pointer;
   opacity:0;transform:translateY(14px);transition:opacity .4s,transform .4s;pointer-events:none}
 .px__mascot.is-on{opacity:1;transform:none;pointer-events:auto}
@@ -4839,7 +4839,7 @@ if ("serviceWorker" in navigator){
 
 
 @media(max-width:860px){
-  .px__mascot{width:108px;bottom:70px}
+  .px__mascot{width:108px;bottom:12px}
   .px__say{width:180px;font-size:12px}
   .px__fab{width:48px;height:48px;font-size:22px}
   .px__snd{width:48px;height:48px}
@@ -4855,7 +4855,7 @@ if ("serviceWorker" in navigator){
 <div class="px__mascot" id="pxMascot" role="img" aria-label="Слесарь ПХСК">
   <audio id="pxHum" src="audio/hum.mp3" preload="none" playsinline></audio>
   <div class="px__say" id="pxSay"></div>
-  <svg viewBox="0 0 220 300" aria-hidden="true">
+  <svg viewBox="0 0 220 275" aria-hidden="true">
     <g id="pxBob">
       <ellipse id="pxShadow" cx="110" cy="263" rx="68" ry="7" fill="#0A1628" opacity=".12"/>
 
