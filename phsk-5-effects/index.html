@@ -5493,34 +5493,62 @@ if ("serviceWorker" in navigator){
 
 
 <style>
-/* ===== сцена «Монтаж»: персонаж с болгаркой ===== */
+/* ===== сцена «Ремонт»: ржавые карточки и монтажник ===== */
 .pz-host{padding-bottom:clamp(150px,15vw,240px) !important}
+.pz-host .step{position:relative;overflow:hidden;
+  background:linear-gradient(145deg,#6E7B88,#9AA7B4 40%,#55616D 100%) !important;
+  border:1px solid #2A3540 !important;color:#fff}
+.pz-host .step::before{content:"";position:absolute;inset:0;pointer-events:none;
+  opacity:.55;transition:opacity .5s ease;
+  background:
+    radial-gradient(38% 30% at 22% 26%, #7A4A2A 0%, rgba(122,74,42,0) 70%),
+    radial-gradient(30% 26% at 76% 64%, #5A3A22 0%, rgba(90,58,34,0) 72%),
+    radial-gradient(24% 20% at 58% 18%, #7A4A2A 0%, rgba(122,74,42,0) 70%),
+    radial-gradient(20% 18% at 12% 78%, #5A3A22 0%, rgba(90,58,34,0) 74%)}
+.pz-host .step.is-clean::before{opacity:0}
+.pz-host .step h3,.pz-host .step p{color:#fff !important;
+  text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.pz-host .step__num{background:rgba(255,255,255,.18) !important;
+  color:#fff !important;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+
 .pz{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
 .pz__man{position:absolute;right:clamp(8px,3vw,56px);bottom:0;
-  height:clamp(130px,16vw,220px);transform:translateY(110%);
+  height:clamp(120px,15vw,220px);transform:translateY(110%);
   transition:transform .6s cubic-bezier(.2,.7,.2,1);will-change:transform;
   pointer-events:auto;cursor:pointer}
 .pz.is-in .pz__man{transform:translateY(0)}
 .pz--noanim .pz__man{transition:none}
-.pz__man svg{height:100%;width:auto;display:block}
-.pz__sparks{position:absolute;inset:0;width:100%;height:100%;display:block}
-.pz__smoke{position:absolute;inset:-8% -2% 0;opacity:.15;filter:blur(7px);
-  background:
-    radial-gradient(42% 38% at 74% 82%, #FFD9A0 0%, rgba(255,217,160,0) 70%),
-    radial-gradient(36% 32% at 58% 74%, #FFFFFF 0%, rgba(255,255,255,0) 72%);
-  animation:pzSmoke 9s ease-in-out infinite alternate}
-@keyframes pzSmoke{from{transform:translateY(0) scale(1)}to{transform:translateY(-26px) scale(1.05)}}
-#s-discWrap{transform-box:fill-box;transform-origin:center;animation:pzSpin .4s linear infinite}
+.pz__man svg{height:100%;width:auto;display:block;
+  transition:transform .35s cubic-bezier(.3,.7,.3,1);transform-origin:70% 85%}
+
+.pz__canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+.pz__shine{position:absolute;top:-10%;bottom:-10%;left:-30%;width:30%;opacity:0;
+  background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.85) 50%,
+    rgba(255,255,255,0) 100%);transform:skewX(-14deg);pointer-events:none}
+.pz__shine.is-on{animation:pzShine .7s ease-out 1}
+@keyframes pzShine{0%{opacity:0;left:-30%}12%{opacity:1}100%{opacity:0;left:104%}}
+
+.pz-btn{display:block;margin:22px auto 0;padding:15px 26px;border:0;border-radius:0;
+  background:#F5B301;color:#041434;font:700 13.5px/1 "Inter","Segoe UI",Arial;
+  letter-spacing:.06em;text-transform:uppercase;cursor:pointer;
+  transition:background .18s ease,transform .18s ease;position:relative;z-index:3}
+.pz-btn:hover:not(:disabled){background:#FFC933;transform:translateY(-1px)}
+.pz-btn:disabled{cursor:default;opacity:.85}
+
+#s-discWrap{transform-box:fill-box;transform-origin:center;
+  animation:pzSpin .4s linear infinite}
 @keyframes pzSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+
 @media(max-width:860px){
   .pz-host{padding-bottom:clamp(120px,30vw,170px) !important}
-  .pz__man{height:clamp(130px,34vw,150px)}
+  .pz__man{height:clamp(110px,26vw,150px)}
 }
-@media(max-width:400px){.pz__smoke{display:none}}
+@media(max-width:400px){.pz__man{height:120px}}
 @media(prefers-reduced-motion:reduce){
-  .pz__man{transition:none}
-  .pz__smoke{animation:none}
+  .pz__man svg{transition:none}
   #s-discWrap{animation:none}
+  .pz__shine.is-on{animation:none}
 }
 </style>
 <script>
@@ -5537,29 +5565,34 @@ if ("serviceWorker" in navigator){
   var mobile = window.matchMedia('(max-width: 860px)').matches;
 
   sec.classList.add('pz-host');
+  var cards = [].slice.call(steps.querySelectorAll('.step'));
 
+  /* ---------- персонаж ---------- */
   var layer = document.createElement('div');
   layer.className = 'pz';
-  if (reduce) layer.classList.add('is-in');
-
-  var smoke = document.createElement('div');
-  smoke.className = 'pz__smoke';
   var canvas = document.createElement('canvas');
-  canvas.className = 'pz__sparks';
+  canvas.className = 'pz__canvas';
   var man = document.createElement('div');
   man.className = 'pz__man';
+  var shine = document.createElement('div');
+  shine.className = 'pz__shine';
 
-  /* персонаж: клон существующего, чтобы вид совпадал */
   var src = document.querySelector('#pxMascot svg');
   var svg = null;
   if (src) {
     svg = src.cloneNode(true);
     svg.removeAttribute('aria-hidden');
-    svg.setAttribute('viewBox', '0 0 220 275');
     svg.removeAttribute('width');
     svg.removeAttribute('height');
-    var nodes = svg.querySelectorAll('[id]');
-    for (var i = 0; i < nodes.length; i++) nodes[i].id = 's-' + nodes[i].id;
+    svg.setAttribute('viewBox', '0 0 220 275');
+    var ids = svg.querySelectorAll('[id]');
+    for (var i = 0; i < ids.length; i++) ids[i].id = 's-' + ids[i].id;
+
+    /* в клоне не должно быть служебных слоёв: глаза сна, рот сна, «z» */
+    ['s-pxZzz', 's-pxEyesClosed', 's-pxMouthSleep'].forEach(function (id) {
+      var el = svg.querySelector('#' + id);
+      if (el && el.parentNode) el.parentNode.removeChild(el);
+    });
 
     var arm = svg.querySelector('#s-pxArmR');
     if (arm) {
@@ -5587,20 +5620,15 @@ if ("serviceWorker" in navigator){
     man.appendChild(svg);
   }
 
-  layer.appendChild(smoke);
   layer.appendChild(canvas);
   layer.appendChild(man);
   sec.appendChild(layer);
+  steps.appendChild(shine);
 
   /* ---------- появление ---------- */
   var firstRun = true;
   function reveal() {
-    if (firstRun) {
-      firstRun = false;
-      layer.classList.add('is-in');
-      setTimeout(function () { burst(); }, 700);
-      return;
-    }
+    if (firstRun) { firstRun = false; layer.classList.add('is-in'); return; }
     layer.classList.add('pz--noanim');
     layer.classList.add('is-in');
     requestAnimationFrame(function () {
@@ -5609,33 +5637,23 @@ if ("serviceWorker" in navigator){
   }
   function hide() { layer.classList.remove('is-in'); }
 
-  var running = false;
-
   if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (list) {
+    new IntersectionObserver(function (list) {
       for (var i = 0; i < list.length; i++) {
-        var e = list[i];
-        if (e.isIntersecting && e.intersectionRatio > 0.15) {
-          reveal();
-          running = true;
-          startLoop();
-        } else if (!e.isIntersecting) {
-          hide();
-          running = false;
-        }
+        if (list[i].isIntersecting) reveal();
+        else hide();
       }
-    }, { threshold: [0, 0.15] });
-    io.observe(sec);
+    }, { threshold: [0, 0.12] }).observe(sec);
   } else {
     reveal();
-    running = true;
   }
 
   /* ---------- искры ---------- */
   var ctx2d = canvas.getContext('2d');
   var dpr = Math.min(window.devicePixelRatio || 1, 2);
-  var sparks = [], slag = [];
-  var loopStarted = false;
+  var parts = [];
+  var HOT = ['#FFD24A', '#FF8A00', '#FF4A00'];
+  var up = false;
 
   function sizeCanvas() {
     var r = layer.getBoundingClientRect();
@@ -5644,6 +5662,8 @@ if ("serviceWorker" in navigator){
     canvas.style.width = r.width + 'px';
     canvas.style.height = r.height + 'px';
   }
+  sizeCanvas();
+  window.addEventListener('resize', sizeCanvas, { passive: true });
 
   function discPoint() {
     var el = svg && svg.querySelector('#s-disc');
@@ -5653,173 +5673,189 @@ if ("serviceWorker" in navigator){
     return { x: r.left + r.width / 2 - c.left, y: r.top + r.height / 2 - c.top };
   }
 
-  var HOT = ['#FFD24A', '#FF8A00', '#FF4A00'];
-
   function burst() {
     if (reduce || narrow) return;
     var o = discPoint();
     if (!o) return;
-    var n = mobile ? 16 : 32 + ((Math.random() * 8) | 0);
+    var n = mobile ? 14 : 26 + ((Math.random() * 8) | 0);
     for (var i = 0; i < n; i++) {
-      var ang = -0.75 + Math.random() * 1.35;            /* вниз-вправо */
-      var sp = 3 + Math.random() * 4;                    /* 3–7 px/кадр */
-      sparks.push({
+      var ang = up ? (-1.9 + Math.random() * 0.7) : (-0.8 + Math.random() * 1.4);
+      var sp = 3 + Math.random() * 4;
+      parts.push({
         x: o.x, y: o.y,
         vx: Math.cos(ang) * sp,
-        vy: -Math.sin(ang) * sp * 0.7,
-        life: 0.4 + Math.random() * 0.5,
-        age: 0,
+        vy: -Math.sin(ang) * sp * (up ? 1 : 0.7),
+        life: 0.4 + Math.random() * 0.5, age: 0,
         size: 1 + Math.random() * 1,
         color: HOT[(Math.random() * HOT.length) | 0]
       });
     }
-    for (var j = 0; j < 8; j++) {
-      slag.push({
+    for (var j = 0; j < 7; j++) {
+      parts.push({
         x: o.x + (Math.random() * 10 - 5), y: o.y + (Math.random() * 8 - 4),
-        vx: (Math.random() - 0.3) * 1.6,
-        vy: -Math.random() * 1.4,
-        life: 1.5 + Math.random() * 1.5,
-        age: 0,
-        size: 1 + Math.random() * 1.2
+        vx: (Math.random() - 0.3) * 1.6, vy: -Math.random() * 1.4,
+        life: 1.5 + Math.random() * 1.5, age: 0,
+        size: 1 + Math.random() * 1.2, color: '#8A3B12', slag: true
       });
     }
   }
 
-  function startLoop() {
-    if (loopStarted || reduce || narrow) return;
-    loopStarted = true;
-    sizeCanvas();
-    requestAnimationFrame(frame);
-  }
-
-  var last = 0, nextBurst = 0;
-
-  function frame(ts) {
-    requestAnimationFrame(frame);
-    if (!running) { return; }
-    if (!last) last = ts;
-    var dt = Math.min(0.05, (ts - last) / 1000);
-    last = ts;
-    var f = dt * 60;                        /* множитель кадров */
-
-    if (!nextBurst) nextBurst = ts + 2600;
-    if (ts > nextBurst) { burst(); nextBurst = ts + 2400 + Math.random() * 1600; }
-
+  var looping = false;
+  function loop() {
+    if (!looping) return;
+    requestAnimationFrame(loop);
     var W = canvas.width / dpr, H = canvas.height / dpr;
     ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx2d.clearRect(0, 0, W, H);
-
     if (!mobile) ctx2d.shadowBlur = 8;
 
-    for (var i = sparks.length - 1; i >= 0; i--) {
-      var sp = sparks[i];
-      sp.age += dt;
-      if (sp.age > sp.life) { sparks.splice(i, 1); continue; }
-      sp.vy += 0.25 * f;
-      sp.x += sp.vx * f;
-      sp.y += sp.vy * f;
-      if (sp.y > H + 10) { sparks.splice(i, 1); continue; }
-      ctx2d.globalAlpha = Math.max(0, 1 - sp.age / sp.life);
-      ctx2d.shadowColor = sp.color;
-      ctx2d.fillStyle = sp.color;
-      ctx2d.fillRect(sp.x, sp.y, sp.size, sp.size);
+    for (var i = parts.length - 1; i >= 0; i--) {
+      var p = parts[i];
+      p.age += 1 / 60;
+      if (p.age > p.life) { parts.splice(i, 1); continue; }
+      p.vy += (p.slag ? 0.08 : 0.25);
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.y > H + 8 || p.x > W + 20) { parts.splice(i, 1); continue; }
+      ctx2d.globalAlpha = Math.max(0, 1 - p.age / p.life);
+      ctx2d.fillStyle = p.color;
+      ctx2d.shadowColor = p.color;
+      ctx2d.fillRect(p.x, p.y, p.size, p.size);
     }
-
-    for (var j = slag.length - 1; j >= 0; j--) {
-      var sl = slag[j];
-      sl.age += dt;
-      if (sl.age > sl.life) { slag.splice(j, 1); continue; }
-      sl.vy += 0.08 * f;
-      sl.x += sl.vx * f;
-      sl.y += sl.vy * f;
-      if (sl.y > H - 6) { slag.splice(j, 1); continue; }
-      ctx2d.globalAlpha = Math.max(0, 1 - sl.age / sl.life) * 0.9;
-      ctx2d.shadowBlur = 0;
-      ctx2d.fillStyle = '#8A3B12';
-      ctx2d.fillRect(sl.x, sl.y, sl.size, sl.size);
-      if (!mobile) ctx2d.shadowBlur = 8;
-    }
-
     ctx2d.globalAlpha = 1;
     ctx2d.shadowBlur = 0;
+    if (!parts.length) { looping = false; }
+  }
+  function kick() {
+    if (!looping) { looping = true; requestAnimationFrame(loop); }
   }
 
-  window.addEventListener('resize', sizeCanvas, { passive: true });
-
-  /* ---------- звук: импульс на 1,2–1,8 с ---------- */
-  var lastSound = 0;
-
-  function grindSound() {
-    if (reduce) return;
+  /* ---------- звук ---------- */
+  function vzhik() {
     var api = window.__pxSound;
-    if (!api || api.muted()) return;
-    var now = Date.now();
-    if (now - lastSound < 20000) return;     /* не чаще раза в 20 секунд */
-    lastSound = now;
-
+    if (reduce || !api || api.muted()) return;
     var ac = api.ctx();
     if (!ac) return;
-
     var dur = 1.2 + Math.random() * 0.6;
     var len = Math.ceil(ac.sampleRate * dur);
     var buf = ac.createBuffer(1, len, ac.sampleRate);
     var ch = buf.getChannelData(0);
     for (var i = 0; i < len; i++) ch[i] = Math.random() * 2 - 1;
 
-    var src = ac.createBufferSource();
-    src.buffer = buf;
-
-    var lp = ac.createBiquadFilter();
-    lp.type = 'lowpass';
-    lp.frequency.value = 1700;
-
-    var lfo = ac.createOscillator();
-    lfo.type = 'sine';
-    lfo.frequency.value = 7;
-    var lfoGain = ac.createGain();
-    lfoGain.gain.value = 160;
-    lfo.connect(lfoGain);
-    lfoGain.connect(lp.frequency);
+    var src = ac.createBufferSource(); src.buffer = buf;
+    var lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1700;
+    var lfo = ac.createOscillator(); lfo.frequency.value = 7;
+    var lg = ac.createGain(); lg.gain.value = 160;
+    lfo.connect(lg); lg.connect(lp.frequency);
 
     var g = ac.createGain();
     var t = ac.currentTime;
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.linearRampToValueAtTime(0.035, t + 0.08);   /* атака 80 мс */
-    g.gain.setValueAtTime(0.035, t + 0.9);             /* держим */
-    g.gain.linearRampToValueAtTime(0.0001, t + 1.5);   /* затухание */
+    g.gain.linearRampToValueAtTime(0.035, t + 0.08);
+    g.gain.setValueAtTime(0.035, t + 0.9);
+    g.gain.linearRampToValueAtTime(0.0001, t + 1.5);
 
-    src.connect(lp);
-    lp.connect(g);
-    g.connect(ac.destination);
-
-    src.start(t);
-    lfo.start(t);
-    src.stop(t + dur + 0.05);
-    lfo.stop(t + dur + 0.05);
+    src.connect(lp); lp.connect(g); g.connect(ac.destination);
+    src.start(t); lfo.start(t);
+    src.stop(t + dur + 0.05); lfo.stop(t + dur + 0.05);
   }
 
-  function trigger() {
-    burst();
-    grindSound();
+  function ding() {
+    var api = window.__pxSound;
+    if (reduce || !api || api.muted()) return;
+    var ac = api.ctx();
+    if (!ac) return;
+    [1200, 1800].forEach(function (f, i) {
+      var o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+      var g = ac.createGain();
+      var t = ac.currentTime + i * 0.04;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.03, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.4);
+      o.connect(g); g.connect(ac.destination);
+      o.start(t); o.stop(t + 0.45);
+    });
   }
 
-  man.addEventListener('pointerdown', trigger);
+  /* ---------- кнопка ---------- */
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'pz-btn';
+  btn.textContent = 'Нажми на меня — и я всё починю';
+  steps.parentNode.appendChild(btn);
 
-  /* шаг «Заводской монтаж» тоже запускает */
-  var stepEls = steps.querySelectorAll('.step');
-  for (var q = 0; q < stepEls.length; q++) {
-    var t = (stepEls[q].textContent || '');
-    if (t.indexOf('Заводской монтаж') !== -1) {
-      stepEls[q].style.cursor = 'pointer';
-      stepEls[q].addEventListener('click', trigger);
-      break;
+  function face(dir) {
+    if (!svg) return;
+    if (dir === 'third') svg.style.transform = 'scaleX(-1) rotate(-8deg)';
+    else if (dir === 'left') svg.style.transform = 'scaleX(1)';
+    else svg.style.transform = 'scaleX(-1)';
+  }
+
+  var busy = false;
+  function run() {
+    if (busy) return;
+    busy = true;
+    btn.disabled = true;
+    btn.textContent = 'Ремонтирую…';
+
+    var k = mobile ? 0.78 : 1;          /* мобильная сцена короче */
+    var at = function (ms, fn) { setTimeout(fn, ms * k); };
+
+    if (reduce) {
+      cards.forEach(function (c) { c.classList.add('is-clean'); });
+      btn.textContent = 'Готово';
+      setTimeout(function () {
+        busy = false; btn.disabled = false;
+        btn.textContent = 'Нажми на меня — и я всё починю';
+      }, 3000);
+      return;
     }
+
+    up = false;
+    at(0, function () { face('right'); vzhik(); });
+    at(300, function () { burst(); kick(); });
+    at(700, function () { burst(); kick(); });
+    at(1100, function () { burst(); kick(); if (cards[4]) cards[4].classList.add('is-clean'); });
+    at(1500, function () { if (cards[3]) cards[3].classList.add('is-clean'); });
+
+    at(2000, function () { face('left'); vzhik(); });
+    at(2200, function () { burst(); kick(); });
+    at(2600, function () { burst(); kick(); if (cards[2]) cards[2].classList.add('is-clean'); });
+    at(2900, function () { if (cards[1]) cards[1].classList.add('is-clean'); });
+
+    at(4000, function () { up = true; face('third'); vzhik(); });
+    at(4200, function () { burst(); kick(); });
+    at(4500, function () { burst(); kick(); if (cards[0]) cards[0].classList.add('is-clean'); });
+
+    at(5600, function () {
+      shine.classList.remove('is-on');
+      void shine.offsetWidth;
+      shine.classList.add('is-on');
+      ding();
+      if (svg) {
+        var arm = svg.querySelector('#s-pxArmL');
+        if (arm) {
+          arm.style.transition = 'transform .2s ease-out';
+          arm.style.transformBox = 'view-box';
+          arm.style.transformOrigin = '66px 151px';
+          arm.style.transform = 'rotate(-58deg)';
+          setTimeout(function () { arm.style.transform = 'rotate(0deg)'; }, 400);
+        }
+      }
+    });
+
+    at(6600, function () {
+      btn.textContent = 'Готово';
+      setTimeout(function () {
+        busy = false;
+        btn.disabled = false;
+        btn.textContent = 'Нажми на меня — и я всё починю';
+        cards.forEach(function (c) { c.classList.remove('is-clean'); });
+      }, 3000);
+    });
   }
 
-  setTimeout(function () {
-    var r = sec.getBoundingClientRect();
-    if (r.top < window.innerHeight * 0.85 && r.bottom > 0) { reveal(); running = true; startLoop(); }
-  }, 900);
+  btn.addEventListener('click', run);
 })();
 </script>
 
