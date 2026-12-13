@@ -4786,15 +4786,15 @@ if ("serviceWorker" in navigator){
 .px__say:after{content:"";position:absolute;left:62px;top:100%;border:7px solid transparent;
   border-top-color:#08182B}
 
-.px__fab{position:fixed;right:18px;bottom:18px;z-index:96;display:inline-flex;
-  align-items:center;justify-content:center;gap:10px;
-  background:#FF6B1A;color:#fff;border:1px solid transparent;border-radius:2px;
-  padding:15px 26px;cursor:pointer;
-  font:600 14px/1 "Inter","Segoe UI",Arial;letter-spacing:.04em;text-transform:uppercase;
+.px__fab{position:fixed;right:18px;bottom:18px;z-index:96;
+  width:56px;height:56px;border-radius:50%;border:0;padding:0;cursor:pointer;
+  display:grid;place-items:center;
+  background:#FF6B1A;color:#fff;
+  font:700 25px/1 "Inter","Segoe UI",Arial;
   box-shadow:0 10px 26px rgba(8,24,43,.28);
   transition:background .18s ease,transform .18s ease}
-.px__fab:hover{background:#FF8A45;transform:translateY(-1px)}
-.px__fab svg{width:16px;height:16px;fill:#fff}
+.px__fab:hover{background:#FF8A45;transform:scale(1.06)}
+.px__fab:focus-visible{outline:2px solid #08182B;outline-offset:2px}
 
 .px__panel{position:fixed;right:18px;z-index:97;width:min(340px,calc(100vw - 36px));
   background:#fff;border:1px solid #E2E7EC;border-radius:2px;box-shadow:0 18px 44px rgba(8,24,43,.22);
@@ -4823,8 +4823,7 @@ if ("serviceWorker" in navigator){
 @media(max-width:860px){
   .px__mascot{width:108px;bottom:70px}
   .px__say{width:180px;font-size:12px}
-  .px__fab{bottom:76px;padding:12px 18px;font-size:12.5px;gap:8px}
-  .px__fab svg{width:14px;height:14px}
+  .px__fab{bottom:76px;width:48px;height:48px;font-size:22px}
 }
 @media(prefers-reduced-motion:reduce){
   .px__mascot #pxBob,.px__mascot #pxShadow,.px__mascot #pxBody,
@@ -4924,10 +4923,7 @@ if ("serviceWorker" in navigator){
   </svg>
 </div>
 
-<button class="px__fab" id="pxFab" aria-expanded="false">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20z"/></svg>
-  Спросить
-</button>
+<button class="px__fab" id="pxFab" aria-expanded="false" aria-label="Спросить" title="Спросить">?</button>
 
 <div class="px__panel" id="pxPanel" role="dialog" aria-label="Помощник ПХСК">
   <div class="px__head">
@@ -5311,8 +5307,8 @@ if ("serviceWorker" in navigator){
       bottom = Math.max(18, window.innerHeight - r.top + 10);
     }
     fab.style.bottom = bottom + 'px';
-    panel.style.bottom = (bottom + 56) + 'px';
-    panel.style.maxHeight = 'calc(100vh - ' + (bottom + 76) + 'px)';
+    panel.style.bottom = (bottom + 66) + 'px';
+    panel.style.maxHeight = 'calc(100vh - ' + (bottom + 86) + 'px)';
   }
 
   function openPanel() {
