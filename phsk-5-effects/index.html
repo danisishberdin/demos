@@ -4806,14 +4806,7 @@ if ("serviceWorker" in navigator){
       b.classList.add('is-on');
     });
 
-    if (!place.__bound) {
-      place.__bound = true;
-      window.addEventListener('resize', function () {
-        var b2 = box();
-        if (!b2.classList.contains('is-on') || !b2.__hero) return;
-        place(b2.__hero, b2.textContent, 2000, {});
-      }, { passive: true });
-    }
+    /* позиция фиксируется один раз: пока плашка видна, она не двигается */
     b.__hero = hero;
 
     if (!place.__scroll) {
@@ -7652,6 +7645,241 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
       }
     }, { threshold: [0.35] }).observe(sec);
   }
+})();
+</script>
+
+
+<style>
+.px-clock{position:fixed;left:16px;bottom:74px;z-index:94;display:none;
+  align-items:center;gap:8px;background:#041434;color:#fff;padding:9px 13px;
+  border-radius:0;font:600 12px/1 "Montserrat","Inter",sans-serif;
+  letter-spacing:.02em;box-shadow:0 10px 26px rgba(8,24,43,.28);
+  cursor:pointer;user-select:none;pointer-events:auto}
+.px-clock.is-on{display:inline-flex}
+.px-clock svg{width:14px;height:14px;stroke:#F5B301;fill:none;stroke-width:2;
+  stroke-linecap:round;flex:none}
+.px-clock.is-collapsed{padding:0;width:32px;height:32px;justify-content:center}
+.px-clock.is-collapsed span{display:none}
+.px-clock-note{position:fixed;left:16px;bottom:124px;z-index:94;max-width:270px;
+  background:#fff;color:#041434;padding:11px 14px;border-radius:3px;
+  border:1px solid #E1E8EF;font:600 12.5px/1.4 "Inter","Segoe UI",Arial;
+  box-shadow:0 14px 32px rgba(8,24,43,.16);opacity:0;transform:translateY(6px);
+  transition:opacity .25s ease,transform .25s ease;pointer-events:none}
+.px-clock-note.is-on{opacity:1;transform:translateY(0)}
+.pz__man.is-sitting{transform:translate(-50%,12px) rotate(-3deg) !important}
+.px-folder-fly{position:fixed;z-index:145;width:40px;height:30px;pointer-events:none}
+.px-folder-fly svg{width:100%;height:100%;display:block}
+.px-chair{position:absolute;bottom:6px;z-index:2;width:64px;height:74px;
+  pointer-events:none;transition:transform .6s ease,opacity .4s ease}
+@media(max-width:860px){
+  .px-clock{bottom:66px;max-width:150px;padding:8px 10px}
+  .px-clock-note{bottom:110px;max-width:200px}
+}
+@media(prefers-reduced-motion:reduce){
+  .px-clock-note{transition:none}
+}
+</style>
+<script>
+(function () {
+  if (window.__pxClock) return;
+  window.__pxClock = true;
+
+  var IDLE = 30000, SHOW_AT = 45000;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var mobile = window.matchMedia('(max-width: 860px)').matches;
+
+  var active = 0, last = Date.now(), lastAct = Date.now(), vis = !document.hidden;
+  var shown = false, collapsed = false, noteLast = 0;
+  var noted = {}, eggDone = false;
+  var el = null, note = null, label = null;
+
+  function fmt(ms) {
+    var s = Math.floor(ms / 1000);
+    var m = Math.floor(s / 60);
+    s = s % 60;
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
+  function build() {
+    if (el) return;
+    el = document.createElement('div');
+    el.className = 'px-clock';
+    el.title = 'Свернуть';
+    el.innerHTML = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/>' +
+      '<path d="M12 7v5l3 2"/></svg><span>Вы тут 0:00</span>';
+    label = el.querySelector('span');
+    el.addEventListener('click', function () {
+      collapsed = !collapsed;
+      el.classList.toggle('is-collapsed', collapsed);
+      el.title = collapsed ? 'Развернуть' : 'Свернуть';
+    });
+    document.body.appendChild(el);
+
+    note = document.createElement('div');
+    note.className = 'px-clock-note';
+    document.body.appendChild(note);
+  }
+
+  function showNote(text) {
+    var now = Date.now();
+    if (now - noteLast < 60000) return;
+    noteLast = now;
+    if (!note) return;
+    note.textContent = text;
+    note.classList.add('is-on');
+    setTimeout(function () { note.classList.remove('is-on'); }, 4000);
+  }
+
+  /* ---------- звук ---------- */
+  function noiseBurst(freq, type, dur, vol, fall) {
+    if (!window.PXAudio || window.PXAudio.muted()) return;
+    var a = window.PXAudio.ctx();
+    if (!a) return;
+    var len = Math.ceil(a.sampleRate * dur);
+    var buf = a.createBuffer(1, len, a.sampleRate);
+    var ch = buf.getChannelData(0);
+    for (var i = 0; i < len; i++) ch[i] = Math.random() * 2 - 1;
+    var src = a.createBufferSource();
+    src.buffer = buf;
+    var f = a.createBiquadFilter();
+    f.type = type;
+    f.frequency.value = freq;
+    var g = a.createGain();
+    var t = a.currentTime;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(vol, t + 0.03);
+    if (fall) g.gain.linearRampToValueAtTime(0.0001, t + dur);
+    else g.gain.linearRampToValueAtTime(0.0001, t + dur);
+    src.connect(f); f.connect(g); g.connect(a.destination);
+    src.start(t);
+  }
+
+  /* ---------- пасхалка ---------- */
+  function chairScene() {
+    if (eggDone) return;
+    eggDone = true;
+    if (reduce) return;
+
+    var man = document.querySelector('.pz__man');
+    if (!man) return;
+    var sec = man.closest('section') || document.body;
+    var svg = man.querySelector('svg');
+
+    var chair = null;
+    if (!mobile) {
+      chair = document.createElement('div');
+      chair.className = 'px-chair';
+      chair.innerHTML = '<svg viewBox="0 0 64 74">' +
+        '<rect x="10" y="30" width="44" height="7" rx="2" fill="#0A1628"/>' +
+        '<path d="M14 30 L14 6 Q14 2 18 2 L26 2 Q30 2 30 6 L30 30" fill="#9AA7B4"/>' +
+        '<path d="M12 37 L52 37 M14 37 L12 68 M50 37 L52 68" stroke="#9AA7B4" ' +
+        'stroke-width="4" stroke-linecap="round"/>' +
+        '<path d="M12 62 L52 62" stroke="#9AA7B4" stroke-width="3"/>' +
+        '</svg>';
+      chair.style.right = '24%';
+      chair.style.transform = 'translateX(-160px)';
+      chair.style.opacity = '0';
+      sec.appendChild(chair);
+      requestAnimationFrame(function () {
+        chair.style.opacity = '1';
+        chair.style.transform = 'translateX(0)';
+      });
+      noiseBurst(1200, 'bandpass', 0.2, 0.02);
+    }
+
+    setTimeout(function () {
+      man.classList.add('is-sitting');
+      if (window.PXPhrase) window.PXPhrase.say(man, 'Мы тут посидим', { force: true });
+      noiseBurst(600, 'lowpass', 0.5, 0.02, true);
+      if (svg) {
+        svg.style.transition = 'transform .4s ease';
+        svg.style.transform = 'rotate(-4deg)';
+      }
+    }, 650);
+
+    setTimeout(function () {
+      var eng = document.querySelector('.eng-man');
+      if (eng && eng.getBoundingClientRect().width) {
+        eng.style.transition = 'transform .35s ease';
+        eng.style.transform = 'rotate(-6deg)';
+        setTimeout(function () { eng.style.transform = ''; }, 700);
+        flyFolder(eng, man);
+      }
+    }, 2600);
+
+    setTimeout(function () {
+      if (window.PXPhrase) window.PXPhrase.say(man, 'Пока вы думаете, я отдохну', { force: true });
+    }, 3300);
+
+    setTimeout(function () {
+      man.classList.remove('is-sitting');
+      if (svg) svg.style.transform = '';
+      if (chair) {
+        chair.style.transform = 'scaleX(.15)';
+        chair.style.opacity = '0';
+        setTimeout(function () { if (chair.parentNode) chair.parentNode.removeChild(chair); }, 500);
+      }
+    }, 6600);
+  }
+
+  function flyFolder(from, to) {
+    var a = from.getBoundingClientRect();
+    var b = to.getBoundingClientRect();
+    var f = document.createElement('div');
+    f.className = 'px-folder-fly';
+    f.innerHTML = '<svg viewBox="0 0 40 30"><rect x="1" y="4" width="38" height="25" rx="3" ' +
+      'fill="#0A1628"/><rect x="5" y="9" width="30" height="16" rx="2" fill="#fff"/>' +
+      '<path d="M8 21 L14 15 L18 19 L24 12 L30 18" stroke="#1E5A8A" stroke-width="2" fill="none"/></svg>';
+    f.style.left = (a.left + a.width * 0.6) + 'px';
+    f.style.top = (a.top + a.height * 0.45) + 'px';
+    document.body.appendChild(f);
+    var dx = (b.left + b.width * 0.4) - (a.left + a.width * 0.6);
+    var dy = (b.top + b.height * 0.5) - (a.top + a.height * 0.45);
+    f.animate([
+      { transform: 'translate(0,0) rotate(0deg)', opacity: 1 },
+      { transform: 'translate(' + dx + 'px,' + dy + 'px) rotate(-12deg)', opacity: .2 }
+    ], { duration: 600, easing: 'ease-in-out', fill: 'forwards' });
+    setTimeout(function () { if (f.parentNode) f.parentNode.removeChild(f); }, 650);
+  }
+
+  /* ---------- счётчик ---------- */
+  function tick() {
+    var now = Date.now();
+    var dt = now - last;
+    last = now;
+
+    if (vis && now - lastAct < IDLE) active += dt;
+
+    if (active >= SHOW_AT) {
+      if (!shown) { shown = true; build(); }
+      if (el && !el.classList.contains('is-on')) el.classList.add('is-on');
+      if (label) label.textContent = 'Вы тут ' + fmt(active);
+    }
+
+    if (!noted.t2 && active >= 120000) {
+      noted.t2 = 1;
+      showNote('Две минуты. Мы бы уже посчитали смету');
+    }
+    if (!noted.t5 && active >= 300000) {
+      noted.t5 = 1;
+      showNote('Пять минут. Пора звонить');
+      chairScene();
+    }
+    if (!noted.t10 && active >= 600000) {
+      noted.t10 = 1;
+      showNote('Десять. Вы точно выбираете, а не любуетесь');
+    }
+  }
+  setInterval(tick, 1000);
+
+  ['pointerdown', 'mousemove', 'scroll', 'keydown', 'touchstart'].forEach(function (ev) {
+    window.addEventListener(ev, function () { lastAct = Date.now(); }, { passive: true });
+  });
+  document.addEventListener('visibilitychange', function () {
+    vis = !document.hidden;
+    last = Date.now();
+    if (vis) lastAct = Date.now();
+  });
 })();
 </script>
 
