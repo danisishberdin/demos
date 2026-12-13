@@ -5234,7 +5234,7 @@ if ("serviceWorker" in navigator){
   var aEl = document.getElementById('pxA');
 
   /* голос временно выключен: файлы лежат на сервере, включается одним флагом */
-  var VOICE_ON = false;
+  var VOICE_ON = true;
 
   /* сначала пробуем записанный файл voice/<slug>.mp3, синтез — запасной вариант */
   var voiceCache = {};
@@ -5285,7 +5285,7 @@ if ("serviceWorker" in navigator){
       /* ответ всплывает над головой персонажа */
       if (!shown) { shown = true; mascot.classList.add('is-on'); }
       say(item[1], 11000);
-      if (VOICE_ON) speak(item[1], item[2]);
+      if (VOICE_ON) playFile(item[2], item[1]);
     });
     qs.appendChild(b);
   });
