@@ -4770,7 +4770,7 @@ if ("serviceWorker" in navigator){
     return el;
   }
 
-  function place(hero, text, ms) {
+  function place(hero, text, ms, opts) {
     var r = hero.getBoundingClientRect();
     var b = box();
     b.textContent = text;
@@ -4792,7 +4792,8 @@ if ("serviceWorker" in navigator){
 
     /* голова нарисована не от самого края — поднимаемся на её уровень */
     var headTop = r.top + Math.min(34, r.height * 0.16);
-    var top = headTop - h - 6;
+    var lift = opts.dy || 0;
+    var top = headTop - h - 6 - lift;
     var below = false;
     if (top < 8) { top = r.bottom + 8; below = true; }
     b.classList.toggle('is-below', below);
@@ -4810,7 +4811,7 @@ if ("serviceWorker" in navigator){
       window.addEventListener('resize', function () {
         var b2 = box();
         if (!b2.classList.contains('is-on') || !b2.__hero) return;
-        place(b2.__hero, b2.textContent, 2000);
+        place(b2.__hero, b2.textContent, 2000, {});
       }, { passive: true });
     }
     b.__hero = hero;
@@ -4849,7 +4850,7 @@ if ("serviceWorker" in navigator){
       var now = Date.now();
       if (!opts.force && !locked && now - last < 20000) return false;
       if (!opts.force && !locked) last = now;
-      place(hero, text, opts.ms);
+      place(hero, text, opts.ms, opts);
       return true;
     },
     lock: function (v) { locked = !!v; },
@@ -6779,7 +6780,7 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
     /* --- «сори» --- */
     setTimeout(function () {
       if (window.PXPhrase) {
-        window.PXPhrase.say(heroEl, 'Сори', { force: true, ms: 1500 });
+        window.PXPhrase.say(heroEl, 'Сори', { force: true, ms: 1500, dy: 46 });
       }
     }, 3000);
 
@@ -7122,9 +7123,9 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
   var sayLast = 0;
   var sayTimer = null;
 
-  function phrase(text) {
-    if (window.PXPhrase && man) {
-      window.PXPhrase.say(man, text);
+  function phrase(text, force) {
+    if (window.PXPhrase && box) {
+      window.PXPhrase.say(box, text, force ? { force: true } : undefined);
       return;
     }
     say.textContent = text;
@@ -7281,8 +7282,15 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
   }, 17000);
 
   /* клик по инженеру — редкая реплика */
+  var CLICK_WORDS = [
+    'Тут не сходится. Проверим',
+    'Считаю. Не мешайте',
+    'Это не дорого. Это холод',
+    'Плюс монтаж, и будет счастье'
+  ];
+  var cw = 0;
   man.addEventListener('click', function () {
-    phrase('Тут не сходится. Проверим');
+    phrase(CLICK_WORDS[cw++ % CLICK_WORDS.length], true);
     nod();
   });
 })();
