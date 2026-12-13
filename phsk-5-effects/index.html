@@ -4741,7 +4741,7 @@ if ("serviceWorker" in navigator){
 
 <style>
 /* ===== слой эффектов: не трогает вёрстку сайта ===== */
-.px__mascot{display:none !important;position:fixed;left:12px;bottom:16px;z-index:90;width:140px;
+.px__mascot{position:fixed;left:12px;bottom:16px;z-index:90;width:140px;
   filter:drop-shadow(0 8px 18px rgba(8,24,43,.18));cursor:pointer;
   opacity:0;transform:translateY(14px);transition:opacity .4s,transform .4s;pointer-events:none}
 .px__mascot.is-on{opacity:1;transform:none;pointer-events:auto}
@@ -4804,6 +4804,8 @@ if ("serviceWorker" in navigator){
 .px__fab:focus-visible{outline:2px solid #08182B;outline-offset:2px}
 
 /* звук: своя кнопка в правой колонке, жмёт скрытую кнопку сайта */
+/* пока видна сцена ремонта, угловой слесарь уходит в неё */
+body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important}
 .px__snd{position:relative;z-index:96;width:56px;height:56px;border-radius:50%;
   padding:0;cursor:pointer;display:grid;place-items:center;
   background:#08182B;color:#fff;border:1px solid rgba(255,255,255,.35);
@@ -5402,8 +5404,13 @@ if ("serviceWorker" in navigator){
     b.addEventListener('click', function () {
       /* на широком экране ответ над головой, на телефоне — плашкой в панели,
          иначе они наезжают друг на друга */
-      aEl.textContent = item[1];
-      aEl.classList.add('is-on');
+      if (document.body.classList.contains('pz-scene-on')) {
+        aEl.textContent = item[1];
+        aEl.classList.add('is-on');
+      } else {
+        if (!shown) { shown = true; mascot.classList.add('is-on'); }
+        say(item[1], 11000);
+      }
       if (VOICE_ON) playFile(item[2], item[1]);
     });
     qs.appendChild(b);
@@ -5639,8 +5646,13 @@ if ("serviceWorker" in navigator){
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (list) {
       for (var i = 0; i < list.length; i++) {
-        if (list[i].isIntersecting) reveal();
-        else hide();
+        if (list[i].isIntersecting) {
+          reveal();
+          document.body.classList.add('pz-scene-on');
+        } else {
+          hide();
+          document.body.classList.remove('pz-scene-on');
+        }
       }
     }, { threshold: [0, 0.12] }).observe(sec);
   } else {
