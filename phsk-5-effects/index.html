@@ -7534,19 +7534,18 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
     }
 
     var eng = engineOn();
-    var dustTimer = setInterval(function () { dust(el, startX); }, 180);
 
     el.animate([
       { transform: 'translateX(' + startX + 'px)' },
       { transform: 'translateX(' + mid + 'px)' }
     ], { duration: 1750, easing: 'ease-in-out', fill: 'forwards' });
 
-    var dustTick = 0;
+    var t0 = Date.now();
     var dustInt = setInterval(function () {
-      var m = /translateX\((-?[\d.]+)px\)/.exec(el.style.transform || '');
-      dustTick += 1;
-      if (dustTick % 2 === 0 && !mobile && !reduce) dust(el, mid * 0.4);
-    }, 240);
+      if (mobile || reduce) return;
+      var k = Math.min(1, (Date.now() - t0) / 1750);
+      dust(el, startX + (mid - startX) * k - 18);
+    }, 200);
 
     setTimeout(function () {
       el.classList.add('is-paused');
@@ -7564,7 +7563,6 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
         setTimeout(function () {
           engineOff(eng2);
           clearInterval(dustInt);
-          clearInterval(dustTimer);
           setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 300);
         }, 1800);
       }, 600);
