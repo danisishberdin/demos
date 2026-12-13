@@ -5245,31 +5245,45 @@ if ("serviceWorker" in navigator){
       try { currentAudio.pause(); currentAudio.currentTime = 0; } catch (e) {}
       currentAudio = null;
     }
-    if (window.speechSynthesis) speechSynthesis.cancel();
+    if (window.speechSynthesis && speechSynthesis.speaking) speechSynthesis.cancel();
   }
 
   function speakTTS(text) {
     if (!window.speechSynthesis) return;
-    speechSynthesis.cancel();
+    if (speechSynthesis.speaking) speechSynthesis.cancel();
     var u = new SpeechSynthesisUtterance(text);
     u.lang = 'ru-RU'; u.rate = 0.97; u.pitch = 1;
     if (voice) u.voice = voice;
     speechSynthesis.speak(u);
   }
 
+  /* на телефоне надёжнее один элемент, которому меняем источник:
+     новый Audio() на каждый клик iOS иногда не даёт запустить */
+  var player = null;
+
+  function getPlayer() {
+    if (!player) {
+      player = document.createElement('audio');
+      player.setAttribute('playsinline', '');
+      player.setAttribute('webkit-playsinline', '');
+      player.preload = 'auto';
+      player.volume = 1;
+    }
+    return player;
+  }
+
   function playFile(slug, text) {
     stopVoice();
-    var a = voiceCache[slug];
-    if (!a) {
-      a = new Audio('voice/' + slug + '.mp3');
-      a.preload = 'auto';
-      voiceCache[slug] = a;
-    }
+    var a = getPlayer();
+    a.src = 'voice/' + slug + '.mp3';
     currentAudio = a;
-    try { a.currentTime = 0; } catch (e) {}
+    try { a.load(); } catch (e) {}
     var p = a.play();
     if (p && p.catch) {
-      p.catch(function () { speakTTS(text); });
+      p.catch(function () {
+        /* iOS иногда отказывает с первого раза — пробуем синтез */
+        speakTTS(text);
+      });
     }
     return true;
   }
