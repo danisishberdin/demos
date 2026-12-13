@@ -5501,27 +5501,24 @@ if ("serviceWorker" in navigator){
       rgba(0,0,0,.035) 1px 3px),
     repeating-linear-gradient(102deg, rgba(0,0,0,.09) 0 1px,
       rgba(255,255,255,.02) 1px 7px),
-    linear-gradient(145deg,#7C8996 0%,#9AA7B4 36%,#6E7B88 62%,#55616D 100%) !important;
+    linear-gradient(145deg,#C2C2C2 0%,#9A9A9A 32%,#777777 64%,#565656 100%) !important;
   border:1px solid #2A3540 !important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),
-    inset 0 -3px 8px rgba(0,0,0,.38),
-    inset 3px 0 10px rgba(0,0,0,.18) !important}
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),
+    inset 0 -3px 9px rgba(0,0,0,.45),
+    inset 3px 0 12px rgba(0,0,0,.22) !important}
 .pz-host .step::before{content:"";position:absolute;inset:0;pointer-events:none;
-  opacity:.66;transition:opacity .55s ease;mix-blend-mode:multiply;
+  opacity:.7;transition:opacity .55s ease;mix-blend-mode:multiply;
   background:
-    /* мелкая сыпь */
-    radial-gradient(circle at 18% 26%, rgba(60,35,18,.6) 0 1px, transparent 1.4px) 0 0/9px 9px,
-    radial-gradient(circle at 62% 72%, rgba(70,40,20,.5) 0 1px, transparent 1.3px) 0 0/6px 6px,
-    radial-gradient(circle at 84% 40%, rgba(122,74,42,.45) 0 1px, transparent 1.2px) 0 0/11px 11px,
-    /* подтёки сверху вниз */
-    linear-gradient(180deg, rgba(90,58,34,.55) 0%, rgba(90,58,34,0) 46%) 12% 0/22% 100% no-repeat,
-    linear-gradient(180deg, rgba(122,74,42,.45) 0%, rgba(122,74,42,0) 38%) 62% 0/14% 100% no-repeat,
-    /* пятна с яркой кромкой */
-    radial-gradient(34% 26% at 20% 24%, rgba(181,101,29,.85) 0%, rgba(122,74,42,.9) 42%, rgba(122,74,42,0) 74%),
-    radial-gradient(26% 22% at 74% 62%, rgba(90,58,34,.95) 0%, rgba(90,58,34,0) 76%),
-    radial-gradient(20% 16% at 56% 16%, rgba(122,74,42,.85) 0%, rgba(122,74,42,0) 72%),
-    radial-gradient(16% 14% at 12% 82%, rgba(90,58,34,.9) 0%, rgba(90,58,34,0) 78%),
-    radial-gradient(12% 10% at 86% 30%, rgba(181,101,29,.6) 0%, rgba(122,74,42,0) 78%)}
+    radial-gradient(circle at 18% 26%, rgba(58,44,32,.55) 0 1px, transparent 1.4px) 0 0/9px 9px,
+    radial-gradient(circle at 62% 72%, rgba(122,89,65,.5) 0 1px, transparent 1.3px) 0 0/6px 6px,
+    radial-gradient(circle at 84% 40%, rgba(154,107,69,.45) 0 1px, transparent 1.2px) 0 0/11px 11px,
+    linear-gradient(180deg, rgba(122,89,65,.6) 0%, rgba(122,89,65,0) 46%) 12% 0/22% 100% no-repeat,
+    linear-gradient(180deg, rgba(79,58,42,.5) 0%, rgba(79,58,42,0) 38%) 62% 0/14% 100% no-repeat,
+    radial-gradient(34% 26% at 20% 24%, rgba(154,107,69,.9) 0%, rgba(122,89,65,.92) 44%, rgba(122,89,65,0) 74%),
+    radial-gradient(26% 22% at 74% 62%, rgba(79,58,42,.95) 0%, rgba(79,58,42,0) 76%),
+    radial-gradient(20% 16% at 56% 16%, rgba(122,89,65,.85) 0%, rgba(122,89,65,0) 72%),
+    radial-gradient(16% 14% at 12% 82%, rgba(79,58,42,.9) 0%, rgba(79,58,42,0) 78%),
+    radial-gradient(12% 10% at 86% 30%, rgba(154,107,69,.65) 0%, rgba(122,89,65,0) 78%)}
 .pz-host .step.is-clean::before{opacity:0}
 .pz-host .step h3,.pz-host .step p{color:#fff !important;
   text-shadow:0 1px 2px rgba(0,0,0,.5)}
@@ -5754,30 +5751,68 @@ if ("serviceWorker" in navigator){
   }
 
   /* ---------- звук ---------- */
+  /* запись болгарки: 3 секунды, играем 1.5 с с плавными краями */
+  var grinderEl = null;
+  var grindTimer = null;
+
+  function getGrinder() {
+    if (!grinderEl) {
+      grinderEl = document.createElement('audio');
+      grinderEl.src = 'audio/grinder.mp3';
+      grinderEl.preload = 'auto';
+    }
+    return grinderEl;
+  }
+
   function vzhik() {
+    if (reduce) return;
+    var api = window.__pxSound;
+    if (!api || api.muted()) return;
+
+    var a = getGrinder();
+    clearInterval(grindTimer);
+    try { a.currentTime = 0; } catch (e) {}
+    a.volume = 0;
+    var p = a.play();
+    if (p && p.catch) p.catch(function () { synthVzhik(); });
+    if (!p) { synthVzhik(); return; }
+
+    var t0 = Date.now();
+    grindTimer = setInterval(function () {
+      var k = (Date.now() - t0) / 1000;
+      if (k >= 1.5) {
+        clearInterval(grindTimer);
+        a.pause();
+        return;
+      }
+      var v = k < 0.08 ? (k / 0.08) * 0.38
+            : (k > 1.05 ? Math.max(0, 0.38 * (1 - (k - 1.05) / 0.45)) : 0.38);
+      a.volume = Math.max(0, Math.min(0.38, v));
+    }, 40);
+  }
+
+  /* запасной вариант, если файл не загрузился */
+  function synthVzhik() {
     var api = window.__pxSound;
     if (reduce || !api || api.muted()) return;
     var ac = api.ctx();
     if (!ac) return;
-    var dur = 1.2 + Math.random() * 0.6;
+    var dur = 1.5;
     var len = Math.ceil(ac.sampleRate * dur);
     var buf = ac.createBuffer(1, len, ac.sampleRate);
     var ch = buf.getChannelData(0);
     for (var i = 0; i < len; i++) ch[i] = Math.random() * 2 - 1;
-
     var src = ac.createBufferSource(); src.buffer = buf;
     var lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1700;
     var lfo = ac.createOscillator(); lfo.frequency.value = 7;
     var lg = ac.createGain(); lg.gain.value = 160;
     lfo.connect(lg); lg.connect(lp.frequency);
-
     var g = ac.createGain();
     var t = ac.currentTime;
     g.gain.setValueAtTime(0.0001, t);
     g.gain.linearRampToValueAtTime(0.035, t + 0.08);
     g.gain.setValueAtTime(0.035, t + 0.9);
     g.gain.linearRampToValueAtTime(0.0001, t + 1.5);
-
     src.connect(lp); lp.connect(g); g.connect(ac.destination);
     src.start(t); lfo.start(t);
     src.stop(t + dur + 0.05); lfo.stop(t + dur + 0.05);
