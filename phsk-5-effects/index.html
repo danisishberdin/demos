@@ -4740,13 +4740,21 @@ if ("serviceWorker" in navigator){
 <div style="position:fixed;left:0;top:0;z-index:210;background:#FF6B1A;color:#fff;font:700 10px/1 Segoe UI,Arial;letter-spacing:.14em;padding:5px 8px;pointer-events:none">ДЕМО ЭФФЕКТОВ</div>
 
 <style>
-.px-say{position:fixed;z-index:146;max-width:280px;background:#fff;color:#041434;
-  padding:12px 15px;border-radius:0;font:600 13px/1.4 "Inter","Segoe UI",Arial;
-  box-shadow:0 14px 34px rgba(8,24,43,.22);pointer-events:none;
-  opacity:0;transform:translateY(6px);visibility:hidden;
-  transition:opacity .2s ease,transform .2s ease}
-.px-say.is-on{opacity:1;transform:translateY(0);visibility:visible}
-@media(max-width:860px){.px-say{max-width:240px;font-size:12.5px}}
+.px-say{position:fixed;z-index:146;max-width:300px;background:#fff;color:#041434;
+  padding:14px 17px;border-radius:3px;border:1px solid #E1E8EF;
+  font:600 13.5px/1.45 "Inter","Segoe UI",Arial;letter-spacing:.01em;
+  box-shadow:0 16px 38px rgba(8,24,43,.16),0 2px 6px rgba(8,24,43,.06);
+  pointer-events:none;opacity:0;transform:translateY(8px) scale(.97);
+  visibility:hidden;
+  transition:opacity .2s ease,transform .2s cubic-bezier(.2,.8,.3,1)}
+.px-say.is-on{opacity:1;transform:translateY(0) scale(1);visibility:visible}
+.px-say::after{content:"";position:absolute;left:50%;bottom:-6px;width:11px;height:11px;
+  background:#fff;border-right:1px solid #E1E8EF;border-bottom:1px solid #E1E8EF;
+  transform:translateX(-50%) rotate(45deg);border-radius:1px;
+  left:var(--tail,50%)}
+.px-say.is-below::after{bottom:auto;top:-6px;border:0;
+  border-left:1px solid #E1E8EF;border-top:1px solid #E1E8EF}
+@media(max-width:860px){.px-say{max-width:240px;font-size:12.5px;padding:12px 14px}}
 </style>
 <script>
 (function () {
@@ -4782,12 +4790,15 @@ if ("serviceWorker" in navigator){
       left = Math.max(8, Math.min(window.innerWidth - w - 8, left));
     }
 
-    var top = r.top - h - 12;
-    if (top < 8) top = r.bottom + 12;
+    var top = r.top - h - 14;
+    var below = false;
+    if (top < 8) { top = r.bottom + 14; below = true; }
+    b.classList.toggle('is-below', below);
     b.style.left = left + 'px';
     b.style.top = top + 'px';
     b.style.visibility = 'visible';
 
+    b.style.setProperty('--tail', (r.left + r.width / 2 - left) + 'px');
     requestAnimationFrame(function () {
       b.classList.add('is-on');
     });
@@ -6746,7 +6757,7 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
     /* --- «сори» --- */
     setTimeout(function () {
       if (window.PXPhrase) {
-        window.PXPhrase.say(heroEl, 'сори', { force: true, ms: 1500 });
+        window.PXPhrase.say(heroEl, 'Сори', { force: true, ms: 1500 });
       }
     }, 3000);
 
@@ -7389,7 +7400,7 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
 
 <style>
 .pz-crate{position:absolute;width:34px;height:26px;pointer-events:none;z-index:129}
-.pz-fork{position:absolute;left:0;bottom:20px;width:130px;height:80px;pointer-events:none;
+.pz-fork{position:absolute;left:0;bottom:20px;width:170px;height:105px;pointer-events:none;
   z-index:1;will-change:transform}
 .pz-fork svg{width:100%;height:100%;display:block}
 .pz-fork .pz-wheel{transform-box:fill-box;transform-origin:center;
@@ -7400,7 +7411,7 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
 @keyframes pzForkBob{0%,100%{transform:translateY(0)}50%{transform:translateY(2px)}}
 .pz-dustball{position:absolute;border-radius:50%;background:#C9D6E2;opacity:.4;
   pointer-events:none;z-index:0}
-@media(max-width:860px){.pz-fork{width:95px;height:58px;bottom:14px}}
+@media(max-width:860px){.pz-fork{width:120px;height:74px;bottom:14px}}
 @media(prefers-reduced-motion:reduce){
   .pz-fork .pz-wheel,.pz-fork .pz-forks{animation:none}
 }
@@ -7420,27 +7431,62 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
     var el = document.createElement('div');
     el.className = 'pz-fork';
     el.innerHTML =
-      '<svg viewBox="0 0 130 80" aria-hidden="true">' +
-        '<rect x="8" y="34" width="66" height="27" rx="5" fill="#F5B301"/>' +
-        '<path d="M24 34 L30 14 L64 14 L70 34 Z" fill="#0A1628"/>' +
-        '<path d="M34 18 h22 M32 23 h26 M30 28 h30" stroke="#3B4A5C" stroke-width="1.4"/>' +
-        '<rect x="84" y="18" width="6" height="46" rx="2" fill="#9AA7B4"/>' +
-        '<rect x="8" y="52" width="66" height="9" rx="3" fill="#E0A200"/>' +
+      '<svg viewBox="0 0 170 105" aria-hidden="true">' +
+        /* противовес и корпус */
+        '<rect x="4" y="62" width="26" height="22" rx="3" fill="#6E7B88"/>' +
+        '<rect x="6" y="42" width="94" height="38" rx="7" fill="#F5B301"/>' +
+        '<rect x="6" y="60" width="94" height="6" fill="#E0A200"/>' +
+        '<rect x="6" y="70" width="94" height="3" fill="#C98F00" opacity=".55"/>' +
+        /* кабина */
+        '<path d="M30 42 L39 14 L87 14 L96 42 Z" fill="#0A1628"/>' +
+        '<path d="M34 39 L41 18 L85 18 L92 39 Z" fill="#13253C"/>' +
+        '<path d="M44 20 v19 M56 20 v19 M68 20 v19 M80 20 v19" ' +
+          'stroke="#3B4A5C" stroke-width="1.2" opacity=".8"/>' +
+        /* водитель */
+        '<circle cx="64" cy="27" r="4.6" fill="#1E5A8A"/>' +
+        '<path d="M55 40 Q64 30 73 40 Z" fill="#1E5A8A"/>' +
+        /* крыша и труба */
+        '<rect x="33" y="10" width="60" height="6" rx="3" fill="#0A1628"/>' +
+        '<rect x="22" y="30" width="5" height="14" rx="2" fill="#6E7B88"/>' +
+        /* фара */
+        '<circle cx="96" cy="50" r="4" fill="#FFF2C2"/>' +
+        '<circle cx="96" cy="50" r="6" fill="#FFF2C2" opacity=".25"/>' +
+        /* мачта, цепь, гидравлика */
+        '<rect x="104" y="16" width="9" height="74" rx="2" fill="#9AA7B4"/>' +
+        '<rect x="104" y="16" width="3" height="74" fill="#B7C1CB"/>' +
+        '<path d="M108 20 v66" stroke="#DCE3EA" stroke-width="1.6" ' +
+          'stroke-dasharray="3 3"/>' +
+        '<rect x="114" y="38" width="7" height="50" rx="3" fill="#6E7B88"/>' +
+        '<rect x="115.5" y="42" width="4" height="40" rx="2" fill="#9AA7B4"/>' +
+        /* паллета с коробками */
         '<g class="pz-forks">' +
-          '<rect x="90" y="58" width="34" height="4" rx="2" fill="#9AA7B4"/>' +
-          '<rect x="90" y="64" width="34" height="4" rx="2" fill="#9AA7B4"/>' +
-          '<rect x="92" y="46" width="32" height="12" rx="2" fill="#8B5A2B"/>' +
-          '<rect x="95" y="36" width="12" height="11" rx="1" fill="#C89A6A"/>' +
-          '<rect x="108" y="36" width="12" height="11" rx="1" fill="#C89A6A"/>' +
-          '<rect x="101" y="25" width="12" height="11" rx="1" fill="#C89A6A"/>' +
+          '<rect x="112" y="78" width="56" height="5" rx="2" fill="#9AA7B4"/>' +
+          '<rect x="112" y="86" width="56" height="5" rx="2" fill="#9AA7B4"/>' +
+          '<rect x="114" y="64" width="50" height="14" rx="2" fill="#8B5A2B"/>' +
+          '<path d="M118 64 v14 M126 64 v14 M134 64 v14 M142 64 v14 M150 64 v14" ' +
+            'stroke="#6F4622" stroke-width="2"/>' +
+          '<rect x="116" y="50" width="16" height="14" rx="1" fill="#C89A6A"/>' +
+          '<rect x="134" y="50" width="16" height="14" rx="1" fill="#C89A6A"/>' +
+          '<rect x="152" y="56" width="12" height="8" rx="1" fill="#C89A6A"/>' +
+          '<rect x="124" y="36" width="16" height="14" rx="1" fill="#D2A877"/>' +
+          '<path d="M124 43 h16 M132 36 v14" stroke="#A87A4A" stroke-width="1.6"/>' +
+          '<path d="M116 57 h16 M134 57 h16" stroke="#A87A4A" stroke-width="1.6"/>' +
+        '</g>' +
+        /* крылья и колёса */
+        '<path d="M18 80 L54 80 L50 88 L22 88 Z" fill="#C98F00"/>' +
+        '<path d="M62 80 L98 80 L94 88 L66 88 Z" fill="#C98F00"/>' +
+        '<g class="pz-wheel">' +
+          '<circle cx="36" cy="90" r="15" fill="#101820" stroke="#9AA7B4" stroke-width="3.5"/>' +
+          '<circle cx="36" cy="90" r="5" fill="#5B6672"/>' +
+          '<path d="M36 77 v26 M23 90 h26" stroke="#5B6672" stroke-width="2.2"/>' +
         '</g>' +
         '<g class="pz-wheel">' +
-          '<circle cx="28" cy="63" r="11" fill="#101820" stroke="#9AA7B4" stroke-width="3"/>' +
-          '<path d="M28 55 v16 M20 63 h16" stroke="#5B6672" stroke-width="2"/>' +
+          '<circle cx="82" cy="90" r="15" fill="#101820" stroke="#9AA7B4" stroke-width="3.5"/>' +
+          '<circle cx="82" cy="90" r="5" fill="#5B6672"/>' +
+          '<path d="M82 77 v26 M69 90 h26" stroke="#5B6672" stroke-width="2.2"/>' +
         '</g>' +
         '<g class="pz-wheel">' +
-          '<circle cx="62" cy="63" r="11" fill="#101820" stroke="#9AA7B4" stroke-width="3"/>' +
-          '<path d="M62 55 v16 M54 63 h16" stroke="#5B6672" stroke-width="2"/>' +
+          '<circle cx="16" cy="94" r="9" fill="#101820" stroke="#9AA7B4" stroke-width="3"/>' +
         '</g>' +
       '</svg>';
     return el;
@@ -7519,9 +7565,9 @@ body.pz-scene-on .px__mascot{opacity:0 !important;pointer-events:none !important
 
     var el = build();
     var w = sec.clientWidth || sec.getBoundingClientRect().width;
-    var startX = -160;
+    var startX = -200;
     var mid = Math.round(w * 0.42);
-    var endX = w + 70;
+    var endX = w + 90;
 
     el.style.transform = 'translateX(' + startX + 'px)';
     sec.appendChild(el);
