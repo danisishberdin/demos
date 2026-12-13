@@ -4814,17 +4814,6 @@ if ("serviceWorker" in navigator){
 .px__a.is-on{display:block}
 .px__foot{padding:9px 14px;border-top:1px solid #E2E7EC;font-size:11px;color:#7A8590}
 
-/* искры от клика: то, что предлагаем вместо курсора-палочки */
-.px__spark{position:fixed;pointer-events:none;z-index:200;width:0;height:0}
-.px__spark i{position:absolute;left:-1px;top:0;width:2px;height:9px;border-radius:1px;
-  background:#FF6B1A;transform-origin:50% 0;animation:pxSpark .5s ease-out forwards}
-@keyframes pxSpark{
-  from{opacity:1;transform:rotate(var(--a)) translateY(2px) scaleY(.7)}
-  to{opacity:0;transform:rotate(var(--a)) translateY(24px) scaleY(1.1)}
-}
-.px__spark::after{content:"";position:absolute;left:-10px;top:-10px;width:20px;height:20px;
-  border:2px solid #FF6B1A;border-radius:50%;animation:pxRing .5s ease-out forwards}
-@keyframes pxRing{from{transform:scale(.35);opacity:.85}to{transform:scale(2.1);opacity:0}}
 
 @media(max-width:860px){
   .px__mascot{width:108px;bottom:70px}
@@ -5352,30 +5341,6 @@ if ("serviceWorker" in navigator){
   }
   syncMute();
 
-  /* ------------------------------------------------------ искры от клика */
-  var reduceMotion = window.matchMedia &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  function spark(x, y) {
-    if (reduceMotion) return;
-    var s = document.createElement('div');
-    s.className = 'px__spark';
-    s.style.left = x + 'px';
-    s.style.top = y + 'px';
-    for (var i = 0; i < 6; i++) {
-      var line = document.createElement('i');
-      line.style.setProperty('--a', (i * 60) + 'deg');
-      s.appendChild(line);
-    }
-    document.body.appendChild(s);
-    setTimeout(function () {
-      if (s.parentNode) s.parentNode.removeChild(s);
-    }, 560);
-  }
-
-  document.addEventListener('pointerdown', function (e) {
-    spark(e.clientX, e.clientY);
-  }, { passive: true });
 })();
 </script>
 
