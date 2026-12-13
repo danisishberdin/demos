@@ -4694,20 +4694,22 @@ if ("serviceWorker" in navigator){
 })();
 </script>
 <script>
-/* фото открыто — фоновая мелодия на паузе */
+/* фото открыто — фоновая музыка молчит, при закрытии возвращается */
 (function () {
   var music = document.getElementById("bgMusic");
   if (!music) return;
-  var was = false;
+  var wasMuted = true;
   function stop() {
-    was = !music.paused;
-    if (!music.paused) music.pause();
+    wasMuted = music.muted;
+    music.muted = true;
   }
   function back() {
-    if (!was) return;
-    was = false;
-    var p = music.play();
-    if (p && p.catch) p.catch(function () {});
+    music.muted = wasMuted;
+    if (wasMuted) return;
+    if (music.paused) {
+      var p = music.play();
+      if (p && p.catch) p.catch(function () {});
+    }
   }
   function wrap() {
     if (window.openLb && !window.openLb.__muteWrapped) {
@@ -4791,7 +4793,7 @@ if ("serviceWorker" in navigator){
 </style>
 
 <div class="px__mascot" id="pxMascot" role="img" aria-label="Слесарь ПХСК">
-  <audio id="pxHum" src="audio/hum.mp3" preload="none" loop playsinline></audio>
+  <audio id="pxHum" src="audio/hum.mp3" preload="none" playsinline></audio>
   <div class="px__say" id="pxSay"></div>
   <svg viewBox="0 0 220 280" aria-hidden="true">
     <g id="pxBob">
@@ -4901,6 +4903,26 @@ if ("serviceWorker" in navigator){
   var humEl = document.getElementById('pxHum');
   var fadeTimer = null;
   var HUM_VOL = 0.32;
+  var HUM_START = 1;           // первая секунда записи — щелчок, её пропускаем
+
+  function skipHead() {
+    if (!humEl || humEl.readyState < 1) return;
+    if (humEl.currentTime < HUM_START) {
+      try { humEl.currentTime = HUM_START; } catch (e) {}
+    }
+  }
+
+  if (humEl) {
+    humEl.addEventListener('loadedmetadata', skipHead);
+    humEl.addEventListener('play', skipHead);
+    humEl.addEventListener('ended', function () {   // зацикливаем без первой секунды
+      skipHead();
+      if (!muted) {
+        var p = humEl.play();
+        if (p && p.catch) p.catch(function () {});
+      }
+    });
+  }
 
   function fadeTo(target) {
     clearInterval(fadeTimer);
@@ -4922,6 +4944,7 @@ if ("serviceWorker" in navigator){
     if (on) {
       synthHum(false);
       humEl.volume = 0;
+      skipHead();
       var p = humEl.play();
       if (p && p.catch) p.catch(function () { synthHum(true); });
       fadeTo(HUM_VOL);
