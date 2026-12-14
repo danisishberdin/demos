@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Окна XXI века — окна и остекление в Казани</title>
+<meta name="description" content="Пластиковые и деревянные окна, балконы и витражи. Замер, производство, монтаж.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Onest:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{--bg:#F6F2EC;--ink:#16120F;--green:#1F3A2E;--copper:#B08968;--sand:#D9C3A5;
+--muted:#6F675E;--line:rgba(22,18,15,.15);--pad:clamp(20px,4vw,56px)}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Onest',system-ui,sans-serif;
+font-weight:300;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;letter-spacing:-.01em;
+line-height:1.03;margin:0}
+p{margin:0}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--pad)}
+.label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 28px;
+border:1px solid var(--ink);border-radius:2px;font-size:12px;letter-spacing:.14em;
+text-transform:uppercase;background:transparent;color:var(--ink);transition:background .25s,color .25s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn--solid{background:var(--copper);border-color:var(--copper);color:#fff}
+.btn--solid:hover{background:#9C7654;color:#fff}
+.btn--light{border-color:rgba(255,255,255,.5);color:#fff}
+.btn--light:hover{background:#fff;color:var(--ink)}
+[data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+[data-reveal].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){[data-reveal]{opacity:1;transform:none;transition:none}
+html{scroll-behavior:auto}}
+
+.top{border-bottom:1px solid var(--line)}
+.top__in{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:26px 0}
+.brand{font-family:'Cormorant Garamond',serif;font-size:26px;letter-spacing:.01em}
+.brand span{display:block;font-family:'Onest';font-size:10px;letter-spacing:.2em;
+text-transform:uppercase;color:var(--muted);margin-top:2px}
+.nav{display:flex;gap:30px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.nav a:hover{color:var(--ink)}
+.top__phone{font-size:14px;letter-spacing:.04em}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,72px);
+padding:clamp(44px,6vw,96px) 0 clamp(32px,4vw,56px);align-items:start}
+.hero h1{font-size:clamp(46px,5.4vw,86px);margin:18px 0 24px}
+.hero__sub{font-size:17px;max-width:38ch;color:#332b24}
+.hero__actions{display:flex;gap:14px;margin-top:38px;flex-wrap:wrap}
+.meta{display:flex;gap:clamp(18px,3vw,44px);border-top:1px solid var(--line);margin-top:48px;padding-top:22px}
+.meta b{display:block;font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:500;line-height:1}
+.meta span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.hero__media{position:relative;aspect-ratio:4/5;overflow:hidden;background:#e7e0d6}
+.hero__cap{position:absolute;left:0;bottom:0;background:var(--bg);padding:14px 18px;
+font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.sec{padding:clamp(64px,8vw,120px) 0}
+.sec__head{display:flex;justify-content:space-between;align-items:baseline;gap:24px;margin-bottom:34px}
+.sec h2{font-size:clamp(34px,4vw,58px)}
+.srow{display:grid;grid-template-columns:56px 1.1fr 1.4fr 40px;gap:24px;align-items:baseline;
+padding:26px 0;border-top:1px solid var(--line)}
+.srow:last-child{border-bottom:1px solid var(--line)}
+.srow__n{font-size:12px;letter-spacing:.12em;color:var(--copper)}
+.srow h3{font-size:clamp(22px,2.2vw,30px)}
+.srow p{color:var(--muted);font-size:14px}
+.srow__arr{font-size:18px;color:var(--copper);text-align:right}
+.projects{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,36px)}
+.project{display:grid;gap:14px;margin:0}
+.project--wide{grid-column:1/-1}
+.project figure{margin:0;aspect-ratio:4/3;overflow:hidden;background:#e7e0d6}
+.project--wide figure{aspect-ratio:21/9}
+.project figcaption{display:flex;justify-content:space-between;gap:16px;align-items:baseline;
+border-top:1px solid var(--line);padding-top:12px}
+.project h3{font-size:22px}
+.project span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,2.4vw,32px)}
+.step{border-top:1px solid var(--ink);padding-top:18px}
+.step b{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:500;display:block;margin-bottom:10px}
+.step p{font-size:14px;color:var(--muted)}
+.cta{position:relative;min-height:72vh;display:grid;align-items:end;overflow:hidden}
+.cta img{position:absolute;inset:0}
+.cta::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,10,8,.1),rgba(12,10,8,.72))}
+.cta__in{position:relative;z-index:2;color:#fff;padding:clamp(40px,7vw,96px) 0}
+.cta h2{font-size:clamp(38px,5vw,72px);max-width:16ch}
+.cta p{margin:18px 0 28px;color:rgba(255,255,255,.8);max-width:42ch}
+.foot{border-top:1px solid var(--line);padding:44px 0;margin-top:0}
+.foot__in{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.foot__brand{font-family:'Cormorant Garamond',serif;font-size:22px;margin-bottom:6px}
+.foot__muted{font-size:11px;color:var(--muted);margin-top:6px}
+.foot__phone{font-size:15px}
+@media (max-width:900px){
+.hero{grid-template-columns:1fr}
+.hero__media{aspect-ratio:16/10}
+.meta{flex-wrap:wrap;gap:20px}
+.nav{display:none}
+.srow{grid-template-columns:40px 1fr;gap:10px 16px}
+.srow p{grid-column:2}
+.srow__arr{display:none}
+.projects{grid-template-columns:1fr}
+.project--wide{grid-column:auto}
+.steps{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+.steps{grid-template-columns:1fr}
+.top__in{padding:18px 0}
+}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Окна XXI века", "telephone": "+79534944144", "address": {"@type": "PostalAddress", "addressLocality": "Казань", "streetAddress": "улица Гаврилова, 5"}}</script>
+</head>
+<body>
+
+<header class="top"><div class="wrap top__in">
+  <a class="brand" href="#top">Окна XXI века<span>окна и остекление</span></a>
+  <nav class="nav"><a href="#services">Услуги</a><a href="#projects">Объекты</a>
+  <a href="#steps">Этапы</a><a href="#contacts">Контакты</a></nav>
+  <a class="top__phone" href="tel:+79534944144">+7 (953) 494-41-44</a>
+</div></header>
+
+<main id="top">
+<section class="wrap hero">
+  <div>
+    <div class="label">Окна и остекление · Казань</div>
+    <h1>Окна, балконы и витражи</h1>
+    <p class="hero__sub">Пластиковые и деревянные окна, балконы и витражи. Замер, производство, монтаж.</p>
+    <div class="hero__actions">
+      <a class="btn btn--solid" href="tel:+79534944144">Позвонить</a>
+      <a class="btn" href="#projects">Смотреть объекты</a>
+    </div>
+    <div class="meta"><div><b>4,9</b><span>рейтинг в 2ГИС</span></div><div><b>123</b><span>отзыва</span></div><div><b>с 2004</b><span>на рынке</span></div></div>
+  </div>
+  <div class="hero__media"><img src="img/hero.jpg" alt="Окна XXI века — окна в Казани">
+    <div class="hero__cap">Казань, улица Гаврилова, 5</div></div>
+</section>
+
+<section class="wrap sec" id="services">
+  <div class="sec__head"><div><div class="label">01 · услуги</div><h2>Что делаем</h2></div>
+  <p style="max-width:34ch;color:var(--muted);font-size:14px">От замера до монтажа и отделки.
+  Один подрядчик на весь объём.</p></div>
+  <div class="srow"><div class="srow__n">01</div><h3>Пластиковые окна</h3><p>Профиль, стеклопакет, фурнитура. Монтаж по ГОСТ.</p><div class="srow__arr">→</div></div>
+<div class="srow"><div class="srow__n">02</div><h3>Деревянные окна</h3><p>Сосна, лиственница, дуб. Для старых домов и новых проектов.</p><div class="srow__arr">→</div></div>
+<div class="srow"><div class="srow__n">03</div><h3>Балконы и лоджии</h3><p>Остекление, утепление, внутренняя отделка.</p><div class="srow__arr">→</div></div>
+<div class="srow"><div class="srow__n">04</div><h3>Витражные конструкции</h3><p>Алюминий, стекло, входные группы.</p><div class="srow__arr">→</div></div>
+</section>
+
+<section class="wrap sec" id="projects">
+  <div class="sec__head"><div><div class="label">02 · объекты</div><h2>Работы</h2></div></div>
+  <div class="projects"><article class="project project--wide"><figure><img src="img/p1.jpg" alt="Квартира в новостройке"></figure><figcaption><h3>Квартира в новостройке</h3><span>Остекление, 6 окон</span></figcaption></article><article class="project"><figure><img src="img/p2.jpg" alt="Балкон под ключ"></figure><figcaption><h3>Балкон под ключ</h3><span>Утепление и отделка</span></figcaption></article><article class="project"><figure><img src="img/p3.jpg" alt="Дом в пригороде"></figure><figcaption><h3>Дом в пригороде</h3><span>Панорамное остекление</span></figcaption></article><article class="project"><figure><img src="img/p4.jpg" alt="Входная группа"></figure><figcaption><h3>Входная группа</h3><span>Витраж, алюминий</span></figcaption></article></div>
+</section>
+
+<section class="wrap sec" id="steps">
+  <div class="sec__head"><div><div class="label">03 · этапы</div><h2>Как работаем</h2></div></div>
+  <div class="steps"><div class="step"><b>01</b><h3 style="font-size:20px;margin-bottom:8px">Замер</h3><p>Выезд, обмер, замер проёма.</p></div><div class="step"><b>02</b><h3 style="font-size:20px;margin-bottom:8px">Производство</h3><p>Изготовление под размер.</p></div><div class="step"><b>03</b><h3 style="font-size:20px;margin-bottom:8px">Монтаж</h3><p>Демонтаж, установка, откосы.</p></div><div class="step"><b>04</b><h3 style="font-size:20px;margin-bottom:8px">Сдача</h3><p>Проверка, регулировка, гарантия.</p></div></div>
+</section>
+
+<section class="cta" id="contacts">
+  <img src="img/hero.jpg" alt="">
+  <div class="wrap cta__in">
+    <div class="label" style="color:rgba(255,255,255,.6)">04 · контакты</div>
+    <h2>Приедем на замер и посчитаем</h2>
+    <p>Казань, улица Гаврилова, 5 · ежедневно, 9:00–20:00</p>
+    <a class="btn btn--light" href="tel:+79534944144">+7 (953) 494-41-44</a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div><div class="foot__brand">Окна XXI века</div><p class="foot__muted">Казань, улица Гаврилова, 5</p></div>
+    <div><a href="tel:+79534944144" class="foot__phone">+7 (953) 494-41-44</a>
+    <p class="foot__muted">Ежедневно, 9:00–20:00</p></div>
+    <div class="foot__muted">© 2026 Окна XXI века. Демо-версия сайта.</div>
+  </div>
+</footer>
+<script>(function(){var e=document.querySelectorAll('[data-reveal]');
+if(!('IntersectionObserver' in window)){e.forEach(function(x){x.classList.add('in')});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(x){
+if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
+e.forEach(function(x){io.observe(x)})})();</script>
+</body>
+</html>
