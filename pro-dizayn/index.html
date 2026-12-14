@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Про Дизайн — дизайн интерьера в Казани</title>
+<meta name="description" content="Проект, визуализация, надзор. Квартиры и дома в Казани.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Onest:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{--bg:#F6F2EC;--ink:#16120F;--green:#1F3A2E;--copper:#B08968;--sand:#D9C3A5;
+--muted:#6F675E;--line:rgba(22,18,15,.15);--pad:clamp(20px,4vw,56px)}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Onest',system-ui,sans-serif;
+font-weight:300;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;letter-spacing:-.01em;
+line-height:1.03;margin:0}
+p{margin:0}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--pad)}
+.label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 28px;
+border:1px solid var(--ink);border-radius:2px;font-size:12px;letter-spacing:.14em;
+text-transform:uppercase;background:transparent;color:var(--ink);transition:background .25s,color .25s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn--solid{background:var(--copper);border-color:var(--copper);color:#fff}
+.btn--solid:hover{background:#9C7654;color:#fff}
+.btn--light{border-color:rgba(255,255,255,.5);color:#fff}
+.btn--light:hover{background:#fff;color:var(--ink)}
+[data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+[data-reveal].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){[data-reveal]{opacity:1;transform:none;transition:none}
+html{scroll-behavior:auto}}
+
+.top{padding:30px 0 0}
+.top__in{display:flex;flex-direction:column;align-items:center;gap:14px}
+.brand{font-family:'Cormorant Garamond',serif;font-size:30px;letter-spacing:.02em}
+.brand span{display:block;text-align:center;font-family:'Onest';font-size:10px;letter-spacing:.24em;
+text-transform:uppercase;color:var(--muted);margin-top:4px}
+.nav{display:flex;gap:26px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+color:var(--muted);flex-wrap:wrap;justify-content:center}
+.narrow{max-width:1060px;margin:0 auto;padding:0 clamp(20px,4vw,32px)}
+.hero{padding:clamp(44px,6vw,84px) 0 0;text-align:center}
+.hero h1{font-size:clamp(44px,6vw,86px);margin:16px auto 0;max-width:16ch}
+.hero p{max-width:46ch;margin:18px auto 0;color:#332b24}
+.hero__actions{margin-top:28px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hero__media{margin-top:clamp(36px,5vw,64px);aspect-ratio:21/9;overflow:hidden;background:#e7e0d6}
+.sec{padding:clamp(56px,8vw,116px) 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);text-align:left}
+.cols p{color:#332b24;font-size:16px}
+.cols p + p{margin-top:14px}
+.center{text-align:center}
+.center h2{font-size:clamp(34px,4.4vw,58px);margin:12px 0 0}
+.serv{max-width:820px;margin:34px auto 0;text-align:left}
+.serv__row{display:flex;justify-content:space-between;gap:24px;align-items:baseline;
+padding:22px 0;border-top:1px solid var(--line)}
+.serv__row:last-child{border-bottom:1px solid var(--line)}
+.serv__row h3{font-size:clamp(22px,2.6vw,32px)}
+.serv__row span{font-size:12px;color:var(--muted);text-align:right;max-width:24ch}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,28px)}
+.duo figure{margin:0;aspect-ratio:4/5;overflow:hidden;background:#e7e0d6}
+.quote{text-align:center;padding:clamp(48px,7vw,96px) 0}
+.quote blockquote{margin:0 auto;font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3.8vw,50px);
+line-height:1.14;max-width:24ch}
+.quote cite{display:block;margin-top:20px;font-style:normal;font-size:11px;letter-spacing:.16em;
+text-transform:uppercase;color:var(--muted)}
+.cta{padding:clamp(56px,8vw,110px) 0;border-top:1px solid var(--line);text-align:center}
+.cta h2{font-size:clamp(38px,5.4vw,72px);max-width:16ch;margin:0 auto 26px}
+.foot{border-top:1px solid var(--line);padding:40px 0;text-align:center}
+.foot__brand{font-family:'Cormorant Garamond',serif;font-size:22px}
+.foot__muted{font-size:11px;color:var(--muted);margin-top:8px}
+@media (max-width:800px){
+.cols{grid-template-columns:1fr}
+.duo{grid-template-columns:1fr}
+.hero__media{aspect-ratio:4/3}
+.serv__row{display:block}
+.serv__row span{display:block;text-align:left;margin-top:6px}
+}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Про Дизайн", "telephone": "+79600402684", "address": {"@type": "PostalAddress", "addressLocality": "Казань", "streetAddress": "улица Шамиля Усманова, 32а"}}</script>
+</head>
+<body>
+
+<header class="top"><div class="wrap top__in">
+  <a class="brand" href="#top">Про Дизайн<span>дизайн интерьера</span></a>
+  <nav class="nav"><a href="#about">О студии</a><a href="#services">Услуги</a>
+  <a href="#works">Работы</a><a href="#contacts">Контакты</a></nav>
+</div></header>
+
+<main id="top">
+<section class="narrow hero">
+  <div class="label">Дизайн интерьера · Казань</div>
+  <h1>Дизайн без лишнего</h1>
+  <p>Проект, визуализация, надзор. Квартиры и дома в Казани.</p>
+  <div class="hero__actions">
+    <a class="btn btn--solid" href="tel:+79600402684">Обсудить проект</a>
+    <a class="btn" href="#works">Смотреть работы</a>
+  </div>
+  <div class="hero__media"><img src="img/hero.jpg" alt="Про Дизайн — интерьер"></div>
+</section>
+
+<section class="narrow sec" id="about">
+  <div class="center"><div class="label">О студии</div><h2>Проект делает тот, кто его ведёт</h2></div>
+  <div class="cols" style="margin-top:36px">
+    <p>Небольшая студия: проект делает тот, кто потом ведёт объект. Без передачи через менеджеров и потери деталей.</p>
+    <p>Сначала планировка и свет, потом материалы и мебель. Смета собирается вместе с проектом,
+    чтобы не было сюрпризов на объекте.</p>
+  </div>
+</section>
+
+<section class="narrow sec" id="services" style="padding-top:0">
+  <div class="center"><div class="label">Услуги</div><h2>Состав работы</h2></div>
+  <div class="serv"><div class="serv__row"><h3>Дизайн-проект</h3><span>Планировки, чертежи, смета.</span></div><div class="serv__row"><h3>Визуализация</h3><span>Свет, материалы, мебель.</span></div><div class="serv__row"><h3>Надзор</h3><span>Выезды и контроль работ.</span></div><div class="serv__row"><h3>Декорирование</h3><span>Финальные штрихи.</span></div></div>
+</section>
+
+<section class="narrow sec" id="works" style="padding-top:0">
+  <div class="center" style="margin-bottom:28px"><div class="label">Работы</div></div>
+  <div class="duo">
+    <figure><img src="img/p1.jpg" alt="Квартира"></figure>
+    <figure><img src="img/p2.jpg" alt="Дом"></figure>
+  </div>
+  <div style="margin-top:clamp(16px,2.4vw,28px);aspect-ratio:21/9;overflow:hidden;background:#e7e0d6">
+    <img src="img/p3.jpg" alt="Кухня-гостиная">
+  </div>
+</section>
+
+<section class="narrow quote">
+  <blockquote>Сдержанно, тепло и точно по размеру жизни.</blockquote>
+  <cite>Про Дизайн · Казань</cite>
+</section>
+
+<section class="narrow cta" id="contacts">
+  <div class="label">Контакты</div>
+  <h2>Начнём с разговора</h2>
+  <p style="color:var(--muted);margin-bottom:24px">Казань, улица Шамиля Усманова, 32а<br>Ежедневно, 9:00–20:00</p>
+  <a class="btn btn--solid" href="tel:+79600402684">+7 (960) 040-26-84</a>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div><div class="foot__brand">Про Дизайн</div><p class="foot__muted">Казань, улица Шамиля Усманова, 32а</p></div>
+    <div><a href="tel:+79600402684" class="foot__phone">+7 (960) 040-26-84</a>
+    <p class="foot__muted">Ежедневно, 9:00–20:00</p></div>
+    <div class="foot__muted">© 2026 Про Дизайн. Демо-версия сайта.</div>
+  </div>
+</footer>
+<script>(function(){var e=document.querySelectorAll('[data-reveal]');
+if(!('IntersectionObserver' in window)){e.forEach(function(x){x.classList.add('in')});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(x){
+if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
+e.forEach(function(x){io.observe(x)})})();</script>
+</body>
+</html>
