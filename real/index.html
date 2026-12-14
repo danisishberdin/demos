@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real — ремонт квартир под ключ в Казани</title>
+<meta name="description" content="Ремонт квартир под ключ в Казани. Своя бригада, смета и сроки в договоре. 420 объектов с 2013 года.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Onest:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F6F2EC;
+  --ink:#16120F;
+  --green:#1F3A2E;
+  --copper:#B08968;
+  --sand:#D9C3A5;
+  --muted:#6F675E;
+  --line:rgba(22,18,15,.15);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Onest",sans-serif;font-weight:300;font-size:18px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1440px;margin:0 auto;padding:0 56px}
+h1,h2,h3{font-family:"Cormorant Garamond",serif;font-weight:500;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(44px,6vw,92px);line-height:1.02}
+h2{font-size:clamp(32px,4.2vw,58px);line-height:1.06}
+h3{font-size:clamp(24px,2.2vw,30px);line-height:1.15}
+p{margin:0}
+.lead{font-size:clamp(17px,1.5vw,21px);color:var(--muted);max-width:62ch}
+.label{
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  font-weight:400;color:var(--copper);
+}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:16px 28px;border-radius:2px;border:1px solid var(--ink);
+  background:var(--ink);color:var(--paper);
+  font-family:"Onest",sans-serif;font-size:15px;font-weight:400;
+  transition:background .2s,color .2s;
+}
+.btn:hover{background:var(--green);border-color:var(--green)}
+.btn--ghost{background:transparent;color:var(--ink)}
+.btn--ghost:hover{background:var(--ink);color:var(--paper)}
+
+/* шапка */
+.hdr{position:sticky;top:0;z-index:50;background:rgba(246,242,236,.94);
+  border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.hdr__in{display:flex;align-items:center;justify-content:space-between;
+  gap:24px;height:76px}
+.logo{font-family:"Cormorant Garamond",serif;font-size:28px;letter-spacing:.16em}
+.logo span{color:var(--copper)}
+.hdr__nav{display:flex;gap:28px;font-size:14.5px;color:var(--muted)}
+.hdr__nav a:hover{color:var(--ink)}
+.hdr__right{display:flex;align-items:center;gap:22px}
+.hdr__tel{font-size:16px;font-weight:400;white-space:nowrap}
+@media(max-width:1023px){
+  .hdr__nav{display:none}
+  .wrap{padding:0 24px}
+}
+@media(max-width:600px){
+  .hdr__tel{display:none}
+  .hdr__in{height:64px}
+}
+
+/* герой */
+.hero{position:relative;min-height:78vh;display:flex;align-items:flex-end;
+  padding:120px 0 64px;color:var(--paper);overflow:hidden}
+.hero__bg{position:absolute;inset:0}
+.hero__bg img{width:100%;height:100%;object-fit:cover}
+.hero__bg::after{content:"";position:absolute;inset:0;background:rgba(22,18,15,.5)}
+.hero .wrap{position:relative;z-index:2}
+.hero h1{max-width:15ch;margin-bottom:24px}
+.hero p{max-width:46ch;color:rgba(246,242,236,.82);font-size:clamp(16px,1.4vw,20px)}
+.hero__actions{display:flex;gap:16px;flex-wrap:wrap;margin-top:36px}
+.hero__actions .btn{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.hero__actions .btn:hover{background:var(--copper);border-color:var(--copper);color:#fff}
+.hero__actions .btn--ghost{background:transparent;color:var(--paper);border-color:rgba(246,242,236,.5)}
+.hero__actions .btn--ghost:hover{background:var(--paper);color:var(--ink)}
+
+/* цифры */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+  background:var(--line);border-block:1px solid var(--line)}
+.stat{background:var(--paper);padding:44px 32px}
+.stat b{display:block;font-family:"Cormorant Garamond",serif;font-weight:500;
+  font-size:clamp(48px,5vw,76px);line-height:1}
+.stat span{display:block;margin-top:8px;font-size:14px;color:var(--muted)}
+@media(max-width:640px){.stats{grid-template-columns:1fr}.stat{padding:28px 24px}}
+
+/* секции */
+.sec{padding:clamp(72px,9vw,140px) 0}
+.sec__head{display:flex;justify-content:space-between;align-items:flex-end;
+  gap:40px;margin-bottom:56px;flex-wrap:wrap}
+.sec__head p{max-width:44ch}
+
+/* галерея */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.gal figure{margin:0;position:relative;overflow:hidden;background:var(--sand)}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .5s ease}
+.gal figure:hover img{transform:scale(1.03)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px 16px;
+  font-size:13px;color:var(--paper);background:rgba(22,18,15,.55)}
+@media(max-width:900px){.gal{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.gal{grid-template-columns:1fr}}
+
+/* услуги */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.card{border-top:1px solid var(--line);padding-top:22px}
+.card h3{margin-bottom:10px}
+.card p{font-size:15px;color:var(--muted);line-height:1.55}
+@media(max-width:900px){.grid4{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.grid4{grid-template-columns:1fr}}
+
+/* цены */
+.prices{border-top:1px solid var(--line)}
+.price{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:baseline;
+  padding:26px 0;border-bottom:1px solid var(--line)}
+.price h3{font-size:clamp(22px,2vw,28px)}
+.price p{font-size:14.5px;color:var(--muted);margin-top:6px}
+.price b{font-family:"Cormorant Garamond",serif;font-weight:500;
+  font-size:clamp(24px,2.4vw,34px);white-space:nowrap}
+@media(max-width:560px){.price{grid-template-columns:1fr;gap:8px}}
+
+/* этапы */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.step{counter-increment:s;border-top:1px solid var(--line);padding-top:22px}
+.step::before{content:counter(s,decimal-leading-zero);display:block;
+  font-family:"Cormorant Garamond",serif;font-size:22px;color:var(--copper);margin-bottom:10px}
+.step p{font-size:15px;color:var(--muted);margin-top:8px}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+
+/* форма */
+.form-sec{background:var(--green);color:var(--paper)}
+.form-sec h2{color:var(--paper)}
+.form-sec .lead{color:rgba(246,242,236,.75)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:760px;margin-top:36px}
+.form input{
+  width:100%;padding:16px 4px;background:transparent;border:0;
+  border-bottom:1px solid rgba(246,242,236,.35);color:var(--paper);
+  font-family:"Onest",sans-serif;font-size:16px;font-weight:300;outline:none;
+}
+.form input::placeholder{color:rgba(246,242,236,.5)}
+.form input:focus{border-bottom-color:var(--sand)}
+.form input.err{border-bottom-color:#E07A5F}
+.form__full{grid-column:1/-1}
+.form .btn{background:var(--paper);color:var(--ink);border-color:var(--paper);justify-self:start}
+.form .btn:hover{background:var(--sand);border-color:var(--sand)}
+.form__note{grid-column:1/-1;font-size:13px;color:rgba(246,242,236,.6)}
+@media(max-width:640px){.form{grid-template-columns:1fr}}
+
+/* подвал */
+.ftr{padding:56px 0;border-top:1px solid var(--line)}
+.ftr__in{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;align-items:flex-start}
+.ftr__col p{font-size:14px;color:var(--muted);line-height:1.7}
+.ftr__col a:hover{color:var(--copper)}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="wrap hdr__in">
+    <a class="logo" href="#top">REA<span>L</span></a>
+    <nav class="hdr__nav">
+      <a href="#works">Работы</a>
+      <a href="#services">Что делаем</a>
+      <a href="#prices">Цены</a>
+      <a href="#steps">Этапы</a>
+    </nav>
+    <div class="hdr__right">
+      <a class="hdr__tel" href="tel:+79000000000">+7 (900) 000-00-00</a>
+      <a class="btn" href="#form">Вызвать замерщика</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero__bg"><img src="img/hero.jpg" alt="Ремонт квартиры под ключ"></div>
+  <div class="wrap">
+    <h1>Ремонт квартир под ключ</h1>
+    <p>Своя бригада, смета до начала работ и сроки в договоре. 420 объектов в Казани с 2013 года.</p>
+    <div class="hero__actions">
+      <a class="btn" href="#form">Рассчитать стоимость</a>
+      <a class="btn btn--ghost" href="#works">Смотреть работы</a>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat"><b>12</b><span>лет на рынке Казани</span></div>
+  <div class="stat"><b>420</b><span>объектов сдано</span></div>
+  <div class="stat"><b>5</b><span>лет гарантии на работы</span></div>
+</div>
+
+<section class="sec" id="works">
+  <div class="wrap">
+    <div class="sec__head">
+      <div>
+        <div class="label">Портфолио</div>
+        <h2 style="margin-top:16px">Наши объекты</h2>
+      </div>
+      <p>Фотографии с реальных квартир. Без рендеров и постановочных кадров — только то, что сдали заказчику.</p>
+    </div>
+    <div class="gal">
+      <figure><img src="img/w01.jpg" alt="Ремонт квартиры, Казань" loading="lazy"><figcaption>ЖК «Манхэттен», 78 м²</figcaption></figure>
+      <figure><img src="img/w02.jpg" alt="Ремонт квартиры, Казань" loading="lazy"><figcaption>ЖК «Аквамарин», 62 м²</figcaption></figure>
+      <figure><img src="img/w03.jpg" alt="Ремонт квартиры, Казань" loading="lazy"><figcaption>ул. Достоевского, 54 м²</figcaption></figure>
+      <figure><img src="img/w04.jpg" alt="Ремонт квартиры, Казань" loading="lazy"><figcaption>ЖК «Салават Купере», 90 м²</figcaption></figure>
+      <figure><img src="img/w05.jpg" alt="Ремонт квартиры, Казань" loading="lazy"><figcaption>ЖК «Арт Сити», 71 м²</figcaption></figure>
+      <figure><img src="img/w06.jpg" alt="Ремонт квартиры, Казань" loading="lazy"><figcaption>ул. Павлюхина, 48 м²</figcaption></figure>
+      <figure><img src="img/w07.jpg" alt="Ремонт квартиры, Казань" loading="lazy"><figcaption>ЖК «Мега», 66 м²</figcaption></figure>
+      <figure><img src="img/w08.jpg" alt="Ремонт квартиры, Казань" loading="lazy"><figcaption>ЖК «Весна», 83 м²</figcaption></figure>
+      <figure><img src="img/w09.jpg" alt="Ремонт квартиры, Казань" loading="lazy"><figcaption>ул. Баумана, 39 м²</figcaption></figure>
+      <figure><img src="img/w10.jpg" alt="Ремонт квартиры, Казань" loading="lazy"><figcaption>ЖК «Южный парк», 74 м²</figcaption></figure>
+      <figure><img src="img/w11.jpg" alt="Ремонт квартиры, Казань" loading="lazy"><figcaption>ЖК «Солнечный город», 58 м²</figcaption></figure>
+      <figure><img src="img/w12.jpg" alt="Ремонт квартиры, Казань" loading="lazy"><figcaption>ул. Чистопольская, 67 м²</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="services" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec__head">
+      <div>
+        <div class="label">Что делаем</div>
+        <h2 style="margin-top:16px">Полный цикл</h2>
+      </div>
+    </div>
+    <div class="grid4">
+      <div class="card">
+        <h3>Черновые работы</h3>
+        <p>Демонтаж, электрика, сантехника, стяжка, штукатурка. Скрытые работы показываем фотоотчётом.</p>
+      </div>
+      <div class="card">
+        <h3>Чистовая отделка</h3>
+        <p>Плитка, обои, покраска, натяжные потолки, укладка пола. Материалы закупаем со скидкой поставщика.</p>
+      </div>
+      <div class="card">
+        <h3>Дизайн-проект</h3>
+        <p>Планировка, 3D-визуализация, ведомость материалов. Проект входит в стоимость ремонта под ключ.</p>
+      </div>
+      <div class="card">
+        <h3>Сдача и гарантия</h3>
+        <p>Приёмка по чек-листу, устранение замечаний за 5 дней. Гарантия 5 лет на работы.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="prices" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec__head">
+      <div>
+        <div class="label">Цены</div>
+        <h2 style="margin-top:16px">Стоимость работ</h2>
+      </div>
+      <p>Цена зависит от площади и состояния квартиры. Точную смету считаем после замера — бесплатно.</p>
+    </div>
+    <div class="prices">
+      <div class="price">
+        <div><h3>Косметический ремонт</h3><p>Обои, покраска, полы, потолки. Без перепланировки.</p></div>
+        <b>от 9 000 ₽/м²</b>
+      </div>
+      <div class="price">
+        <div><h3>Ремонт под ключ</h3><p>Полный цикл с материалами и дизайн-проектом.</p></div>
+        <b>от 18 000 ₽/м²</b>
+      </div>
+      <div class="price">
+        <div><h3>Дизайнерский ремонт</h3><p>Сложные решения, авторский надзор, премиальные материалы.</p></div>
+        <b>от 32 000 ₽/м²</b>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="steps" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec__head">
+      <div>
+        <div class="label">Как работаем</div>
+        <h2 style="margin-top:16px">Четыре шага</h2>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>Замер</h3><p>Приезжаем в удобное время, замеряем, обсуждаем задачу. Бесплатно.</p></div>
+      <div class="step"><h3>Смета</h3><p>Считаем работы и материалы, фиксируем цену и сроки в договоре.</p></div>
+      <div class="step"><h3>Ремонт</h3><p>Работаем по графику, каждую неделю присылаем фотоотчёт.</p></div>
+      <div class="step"><h3>Сдача</h3><p>Принимаете по чек-листу, устраняем замечания, выдаём гарантию.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec form-sec" id="form">
+  <div class="wrap">
+    <div class="label">Заявка</div>
+    <h2 style="margin-top:16px">Вызвать замерщика</h2>
+    <p class="lead" style="margin-top:16px">Приедем, замерим и посчитаем смету. Без навязывания — решение принимаете вы.</p>
+    <form class="form" id="leadForm" novalidate>
+      <input type="text" name="name" id="name" placeholder="Как к вам обращаться" autocomplete="name">
+      <input type="tel" name="phone" id="phone" placeholder="Телефон" autocomplete="tel" inputmode="tel">
+      <input class="form__full" type="text" name="area" id="area" placeholder="Площадь квартиры, м²">
+      <button class="btn form__full" type="submit">Отправить заявку</button>
+      <p class="form__note">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
+    </form>
+  </div>
+</section>
+
+<footer class="ftr">
+  <div class="wrap ftr__in">
+    <div class="ftr__col">
+      <div class="logo" style="margin-bottom:14px">REA<span>L</span></div>
+      <p>Ремонт квартир под ключ в Казани.<br>Своя бригада, смета и сроки в договоре.</p>
+    </div>
+    <div class="ftr__col">
+      <p><a href="tel:+79000000000">+7 (900) 000-00-00</a></p>
+      <p><a href="mailto:info@real-kazan.ru">info@real-kazan.ru</a></p>
+      <p>Казань, ул. Пушкина, 12</p>
+      <p>Пн–Сб, 9:00–19:00</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var form = document.getElementById("leadForm");
+  if (!form) return;
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = document.getElementById("name");
+    var phone = document.getElementById("phone");
+    var digits = (phone.value || "").replace(/\D/g, "");
+    name.classList.remove("err");
+    phone.classList.remove("err");
+    if (!name.value.trim()){ name.classList.add("err"); name.focus(); return; }
+    if (digits.length < 11){ phone.classList.add("err"); phone.focus(); return; }
+    var text = "Заявка с сайта REAL\n" +
+      "Имя: " + name.value.trim() + "\n" +
+      "Телефон: " + phone.value.trim() + "\n" +
+      "Площадь: " + (document.getElementById("area").value || "не указана");
+    window.open("https://wa.me/79000000000?text=" + encodeURIComponent(text), "_blank");
+    var btn = form.querySelector("button[type=submit]");
+    btn.textContent = "Заявка сформирована";
+    btn.disabled = true;
+  });
+})();
+</script>
+</body>
+</html>
