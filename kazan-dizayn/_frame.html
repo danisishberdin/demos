@@ -1,0 +1,29 @@
+﻿<!doctype html><html><body style="margin:0">
+<iframe id="a" src="index.html" style="width:1440px;height:900px;border:0"></iframe>
+<pre id="out"></pre>
+<script>
+window.addEventListener("load",function(){setTimeout(function(){
+ var f=document.getElementById("a"),w=f.contentWindow,d=w.document;
+ var figs=d.querySelector(".figs");
+ w.scrollTo(0, figs.offsetTop-200);
+ setTimeout(function(){
+   var nums=[...d.querySelectorAll("[data-count]")].map(function(e){return e.dataset.count+"=>"+e.textContent;}).join(",");
+   var rev=[...d.querySelectorAll("[data-reveal]")].filter(function(e){return e.classList.contains("in")}).length;
+   // form test
+   var opened="";
+   w.open=function(u){opened=u;return null;};
+   d.getElementById("f-name").value="Анна";
+   var ph=d.getElementById("f-phone");
+   ph.value="89053778062";
+   ph.dispatchEvent(new w.Event("input"));
+   var masked=ph.value;
+   d.getElementById("f-area").value="78";
+   d.getElementById("waForm").dispatchEvent(new w.Event("submit"));
+   var err=d.getElementById("f-err").textContent;
+   document.getElementById("out").textContent=[
+     "counters="+nums,"revealed="+rev+"/"+d.querySelectorAll("[data-reveal]").length,
+     "masked="+masked,"openURL="+opened,"err="+err
+   ].join("\n");
+ },2200);
+},2000)});
+</script></body></html>
