@@ -1,0 +1,1037 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ПХСК холод — промышленный холод и холодильные камеры под ключ</title>
+<meta name="description" content="Холодильные камеры и склады под ключ: проектирование, панели PIR/PUR, монтаж и сервис. Казань и вся Россия.">
+<meta name="theme-color" content="#0F2A47">
+<link rel="stylesheet" href="fonts.css">
+<style>
+/* ============ ДИЗАЙН-СИСТЕМА ============ */
+:root{
+  --navy:#0F2A47;
+  --navy-800:#15345A;
+  --navy-900:#0A1E34;
+  --gold:#F5B301;
+  --gold-h:#FFC42E;
+  --ice:#F5F7FA;
+  --line:#E2E8F0;
+  --ink:#0F172A;
+  --muted:#5B6675;
+  --r:10px;
+  --pad:20px;
+  --shadow:0 6px 20px rgba(15,42,71,.07);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);
+  font-family:"Inter",-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.55;
+  -webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-family:"Montserrat",sans-serif;letter-spacing:-.02em;margin:0;color:var(--navy)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--pad)}
+.sec{padding:52px 0}
+.sec--ice{background:var(--ice)}
+.eyebrow{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+  font-weight:700;margin-bottom:10px}
+h2{font-size:clamp(24px,6vw,38px);line-height:1.12;font-weight:800}
+.sub{color:var(--muted);margin-top:12px;max-width:640px}
+
+/* ============ КНОПКИ ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:14px 24px;border-radius:var(--r);font-family:"Montserrat",sans-serif;
+  font-size:14.5px;font-weight:700;cursor:pointer;border:1px solid transparent;
+  transition:transform .18s,box-shadow .18s,background .18s;text-align:center}
+.btn--gold{background:var(--gold);color:var(--navy-900);box-shadow:0 6px 16px rgba(245,179,1,.28)}
+.btn--gold:hover{background:var(--gold-h);transform:translateY(-2px);
+  box-shadow:0 12px 26px rgba(245,179,1,.34)}
+.btn--ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.btn--ghost:hover{background:rgba(255,255,255,.1)}
+.btn--navy{background:var(--navy);color:#fff}
+.btn--navy:hover{background:var(--navy-800)}
+.btn--line{background:#fff;color:var(--navy);border-color:var(--line)}
+.btn--line:hover{border-color:var(--navy)}
+.btn--full{width:100%}
+
+/* ============ ШАПКА ============ */
+.topbar{background:var(--navy-900);color:#C7D5E3;font-size:12.5px}
+.topbar__in{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between;
+  padding:8px 0}
+.topbar b{color:#fff}
+.topbar a{color:#fff;font-weight:600}
+.header{position:sticky;top:0;z-index:60;background:#fff;border-bottom:1px solid var(--line)}
+.header__in{display:flex;align-items:center;gap:18px;height:70px}
+.logo{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.logo__mark{width:36px;height:36px;border-radius:9px;background:var(--navy);display:grid;place-items:center}
+.logo__mark svg{width:20px;height:20px;stroke:var(--gold)}
+.logo b{display:block;font-family:"Montserrat",sans-serif;font-size:15.5px;font-weight:800;color:var(--navy);line-height:1.1}
+.logo span{display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.nav{display:none;gap:20px;margin-left:auto}
+.nav a{font-size:13.5px;color:#33465E;font-weight:500;padding:6px 0;border-bottom:1.5px solid transparent;
+  transition:color .2s,border-color .2s}
+.nav a:hover{color:var(--navy);border-bottom-color:var(--gold)}
+.header__phone{display:none;text-align:right;line-height:1.2}
+.header__phone b{display:block;font-family:"Montserrat",sans-serif;font-size:15px;color:var(--navy)}
+.header__phone span{display:block;font-size:11px;color:#1E9E6A;font-weight:600}
+.header__cta{display:none}
+.burger{margin-left:auto;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;
+  background:#fff;display:grid;place-items:center;cursor:pointer}
+.burger svg{width:22px;height:22px;stroke:var(--navy)}
+
+/* мобильное меню */
+.sheet{position:fixed;inset:0;z-index:80;display:none}
+.sheet.is-open{display:block}
+.sheet__veil{position:absolute;inset:0;background:rgba(10,30,52,.55)}
+.sheet__panel{position:absolute;right:0;top:0;bottom:0;width:min(340px,86vw);background:#fff;
+  padding:18px;overflow:auto}
+.sheet__top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.sheet__close{width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:#fff;
+  font-size:22px;line-height:1;cursor:pointer;color:var(--muted)}
+.sheet a.sheet__link{display:block;padding:14px 2px;border-top:1px solid var(--line);font-weight:500}
+.sheet__foot{padding-top:14px;display:grid;gap:8px}
+
+/* ============ HERO ============ */
+.hero{position:relative;color:#fff;overflow:hidden;
+  background:linear-gradient(rgba(10,30,52,.86),rgba(10,30,52,.92)),url("img/hero.jpg") center/cover no-repeat}
+.hero__in{display:grid;gap:28px;padding:40px 0 0}
+.hero__kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#9FC0DC;font-weight:700}
+.hero h1{margin:14px 0 0;font-size:clamp(28px,7.4vw,52px);line-height:1.06;font-weight:800;
+  color:#fff;letter-spacing:-.02em}
+.hero p{margin:16px 0 0;color:#C3D4E4;font-size:15.5px;max-width:560px}
+.hero__actions{display:grid;gap:10px;margin-top:24px}
+
+/* стеклянная карточка */
+.glass{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.20);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:14px;padding:20px}
+.glass h3{color:#9FC0DC;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+.glass__temp{font-family:"Montserrat",sans-serif;font-size:clamp(44px,12vw,64px);font-weight:800;
+  color:#fff;line-height:1;margin:8px 0 18px}
+.glass__scale{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;font-size:11px;color:#C3D4E4}
+.glass__scale div{border-top:2px solid rgba(255,255,255,.25);padding-top:8px}
+.glass__scale b{display:block;color:#fff;font-size:12px}
+.glass__scale .is-on{border-top-color:var(--gold)}
+.glass__scale .is-on b{color:var(--gold)}
+
+.hero__stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.14);
+  margin:32px 0 0}
+.hero__stats div{background:rgba(10,30,52,.55);padding:16px}
+.hero__stats b{display:block;font-family:"Montserrat",sans-serif;font-size:24px;color:#fff}
+.hero__stats span{display:block;font-size:12.5px;color:#A9BCCE;margin-top:2px}
+
+/* ============ КАЛЬКУЛЯТОР ============ */
+.calc{display:grid;gap:20px;margin-top:26px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+
+.model{position:relative;height:260px;border-radius:12px;overflow:hidden;
+  background:linear-gradient(180deg,#F8FAFC,#E7EEF5);display:flex;align-items:center;justify-content:center;
+  perspective:900px}
+.mroom{position:relative;width:0;height:0;transform-style:preserve-3d;
+  transform:rotateX(-18deg) rotateY(-32deg) scale3d(1,1,1);transition:transform .2s ease}
+.mface{position:absolute;border:1px solid #7FA8C9;background:rgba(79,164,211,.18)}
+.mfloor{width:160px;height:110px;left:-80px;top:-55px;transform:translate3d(0,50px,0) rotateX(90deg);
+  background:#8FA3B5}
+.mback{width:160px;height:100px;left:-80px;top:-50px;transform:translateZ(-55px);background:#BBD3E6}
+.mleft{width:110px;height:100px;left:-55px;top:-50px;transform:translate3d(-80px,0,0) rotateY(90deg);
+  background:#9FB9CE}
+.mright{width:110px;height:100px;left:-55px;top:-50px;transform:translate3d(80px,0,0) rotateY(90deg);
+  background:#AEC7DA}
+.mtop{width:160px;height:110px;left:-80px;top:-55px;transform:translate3d(0,-50px,0) rotateX(90deg);
+  background:#DCE9F3}
+.dim{position:absolute;font-size:11px;font-weight:700;color:var(--navy);background:#fff;
+  border:1px solid var(--line);border-radius:6px;padding:2px 7px}
+.dim--w{left:12px;bottom:12px}
+.dim--l{right:12px;bottom:12px}
+.dim--h{left:12px;top:12px}
+
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px}
+.metrics div{background:var(--ice);border-radius:8px;padding:12px}
+.metrics span{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.metrics b{display:block;font-family:"Montserrat",sans-serif;font-size:19px;color:var(--navy);margin-top:3px}
+.price{margin:0 16px 16px;border-top:1px solid var(--line);padding-top:14px}
+.price span{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.price b{display:block;font-family:"Montserrat",sans-serif;font-size:20px;color:var(--navy);margin-top:4px}
+
+/* форма */
+.calc-form{padding:20px}
+.field{margin-bottom:14px}
+.field > label{display:block;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:6px}
+.row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.row output{font-family:"Montserrat",sans-serif;font-weight:700;color:var(--navy);font-size:14px}
+
+/* range */
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:5px;border-radius:99px;
+  background:linear-gradient(90deg,var(--navy) 0%,var(--navy) var(--fill,40%),#DCE3EB var(--fill,40%),#DCE3EB 100%);
+  outline:0;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;
+  background:#fff;border:3px solid var(--navy);box-shadow:0 2px 6px rgba(15,42,71,.25)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;
+  border:3px solid var(--navy)}
+
+/* сегменты */
+.seg{display:grid;grid-template-columns:1fr;gap:6px}
+.seg button{padding:11px 12px;border:1px solid var(--line);background:#fff;border-radius:8px;
+  font-family:"Inter",sans-serif;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer;
+  text-align:left;transition:all .18s}
+.seg button:hover{border-color:var(--navy)}
+.seg button.is-on{background:var(--navy);border-color:var(--navy);color:#fff}
+
+/* двери */
+.doors{display:grid;gap:10px;margin-bottom:14px}
+.doors .seg{grid-template-columns:1fr 1fr}
+.counter{display:flex;align-items:center;gap:10px}
+.counter button{width:38px;height:38px;border:1px solid var(--line);background:#fff;border-radius:8px;
+  font-size:18px;cursor:pointer;color:var(--navy);font-weight:700}
+.counter button:hover{border-color:var(--navy)}
+.counter span{font-family:"Montserrat",sans-serif;font-weight:700;min-width:24px;text-align:center}
+
+/* чекбоксы */
+.check{display:grid;gap:8px;margin-bottom:16px}
+.check label{display:flex;align-items:center;gap:9px;font-size:14px;cursor:pointer}
+.check input{width:18px;height:18px;accent-color:var(--navy)}
+
+/* ============ ОТРАСЛИ И ОБОРУДОВАНИЕ ============ */
+.grid3{display:grid;gap:16px;margin-top:24px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.tile:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(15,42,71,.12)}
+.tile img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.tile__body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tile__body h3{font-size:17px;font-weight:800;line-height:1.25}
+.tile__body ul{margin:0;padding-left:16px;color:var(--muted);font-size:13.5px;display:grid;gap:5px}
+.tile__body .btn{margin-top:auto}
+
+/* ============ ПОРТФОЛИО ============ */
+.tabs{display:flex;gap:8px;overflow-x:auto;margin-top:18px;padding-bottom:4px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;padding:9px 15px;border-radius:99px;border:1px solid var(--line);background:#fff;
+  font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;transition:all .18s}
+.tab:hover{border-color:var(--navy);color:var(--navy)}
+.tab.is-active{background:var(--navy);border-color:var(--navy);color:#fff}
+.gallery{display:grid;gap:16px;margin-top:18px}
+.shot{position:relative;cursor:pointer}
+.shot__img{position:relative;border-radius:10px;overflow:hidden;background:#E7EEF5}
+.shot__img img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .4s}
+.shot:hover .shot__img img{transform:scale(1.04)}
+.play{position:absolute;inset:0;display:grid;place-items:center}
+.play span{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.82);
+  display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.play svg{width:18px;height:18px;fill:var(--navy);margin-left:2px}
+.shot__tag{display:inline-block;margin-top:10px;font-size:11.5px;color:var(--muted);font-weight:600}
+.shot h3{font-size:15px;font-weight:700;margin-top:4px;color:var(--navy);line-height:1.3}
+
+/* ============ ЭТАПЫ ============ */
+.steps{display:grid;gap:14px;margin-top:24px}
+.step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;position:relative}
+.step__num{font-family:"Montserrat",sans-serif;font-size:13px;font-weight:800;color:var(--gold);
+  letter-spacing:.1em}
+.step h3{font-size:15.5px;font-weight:700;margin-top:8px}
+.step p{margin:6px 0 0;font-size:13.5px;color:var(--muted)}
+
+/* ============ ДОВЕРИЕ ============ */
+.dealer{background:var(--navy-900);color:#fff}
+.dealer h2{color:#fff}
+.dealer p{color:#B9CBDF}
+.dealer__grid{display:grid;gap:24px;align-items:center}
+.adv{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px}
+.adv li{display:flex;gap:10px;font-size:14.5px;color:#D6E4F0;align-items:center}
+.adv i{width:8px;height:8px;background:var(--gold);display:block;flex:0 0 8px}
+.dealer__actions{display:grid;gap:10px;margin-top:22px}
+.cert{background:#fff;border-radius:10px;padding:8px}
+.cert figcaption{color:var(--navy);font-size:11px;text-align:center;padding-top:6px}
+
+/* ============ FAQ ============ */
+.acc{background:#fff;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;overflow:hidden}
+.acc__head{width:100%;display:flex;gap:12px;align-items:center;padding:15px 16px;background:none;border:0;
+  text-align:left;font-family:"Inter",sans-serif;font-size:15px;font-weight:600;color:var(--navy);cursor:pointer}
+.acc__head svg{width:16px;height:16px;margin-left:auto;stroke:var(--navy);transition:transform .25s}
+.acc.is-open .acc__head svg{transform:rotate(180deg)}
+.acc__body{max-height:0;overflow:hidden;transition:max-height .3s}
+.acc.is-open .acc__body{max-height:320px}
+.acc__body p{margin:0;padding:0 16px 16px;color:var(--muted);font-size:14px}
+
+/* ============ КОНТАКТЫ ============ */
+.contacts{display:grid;gap:16px;margin-top:22px}
+.clist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.clist li{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#fff}
+.clist b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.clist span{display:block;font-size:15px;font-weight:600;margin-top:2px}
+.clist small{display:block;color:var(--muted);font-size:12.5px}
+
+/* ============ ФУТЕР ============ */
+.footer{background:var(--navy-900);color:#8FA6BF;padding:32px 0;font-size:13.5px}
+.footer__in{display:grid;gap:18px}
+.footer b{color:#fff;display:block;margin-bottom:6px;font-family:"Montserrat",sans-serif}
+.footer a{color:#C7D5E3}
+.footer__bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:14px;font-size:12.5px}
+
+/* ============ ДЕСКТОП ============ */
+@media(min-width:760px){
+  .grid3{grid-template-columns:1fr 1fr}
+  .gallery{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .contacts{grid-template-columns:1fr 1fr;align-items:start}
+  .hero__stats{grid-template-columns:repeat(4,1fr)}
+  .seg{grid-template-columns:1fr 1fr 1fr}
+}
+@media(min-width:1024px){
+  :root{--pad:32px}
+  .sec{padding:80px 0}
+  .header__in{height:80px}
+  .nav{display:flex}
+  .header__phone{display:block}
+  .header__cta{display:inline-flex;padding:12px 20px;font-size:13.5px}
+  .burger{display:none}
+  .hero__in{grid-template-columns:1.05fr .95fr;gap:48px;padding:64px 0 0;align-items:start}
+  .hero__actions{display:flex;gap:12px}
+  .hero__actions .btn{width:auto}
+  .calc{grid-template-columns:1.05fr .95fr;gap:24px;align-items:start}
+  .model{height:320px}
+  .grid3{grid-template-columns:repeat(3,1fr)}
+  .gallery{grid-template-columns:repeat(3,1fr)}
+  .steps{grid-template-columns:repeat(5,1fr)}
+  .dealer__grid{grid-template-columns:1.1fr .9fr;gap:40px}
+  .dealer__actions{display:flex}
+  .footer__in{grid-template-columns:1.3fr 1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== 1. ШАПКА ===== -->
+<div class="topbar">
+  <div class="wrap topbar__in">
+    <span><b>Официальный дилер завода «Технологии холода»</b></span>
+    <span>Пн–Пт 9:00–18:00 · сервис 24/7</span>
+    <a href="tel:+79372934728">+7 (937) 293-47-28</a>
+  </div>
+</div>
+
+<header class="header">
+  <div class="wrap header__in">
+    <a class="logo" href="#top">
+      <span class="logo__mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round">
+          <path d="M12 2v20M4.5 6.5l15 11M19.5 6.5l-15 11M12 6l3-2M12 6L9 4M12 18l3 2M12 18l-3 2"/>
+        </svg>
+      </span>
+      <span><b>ПХСК холод</b><span>промышленный холод</span></span>
+    </a>
+
+    <nav class="nav">
+      <a href="#solutions">Решения</a>
+      <a href="#calc">Калькулятор</a>
+      <a href="#device">Устройство камеры</a>
+      <a href="#industries">Отрасли</a>
+      <a href="#objects">Объекты</a>
+      <a href="#about">О компании</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+
+    <div class="header__phone">
+      <b><a href="tel:+79372934728">+7 (937) 293-47-28</a></b>
+      <span>Инженер на связи 24/7</span>
+    </div>
+    <a class="btn btn--gold header__cta" href="#calc">Получить смету</a>
+
+    <button class="burger" id="burger" aria-label="Меню">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round">
+        <path d="M4 7h16M4 12h16M4 17h16"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div class="sheet" id="sheet">
+  <div class="sheet__veil" data-close></div>
+  <div class="sheet__panel">
+    <div class="sheet__top">
+      <b style="font-family:'Montserrat';color:var(--navy)">Меню</b>
+      <button class="sheet__close" data-close>×</button>
+    </div>
+    <a class="sheet__link" href="#solutions">Решения</a>
+    <a class="sheet__link" href="#calc">Калькулятор</a>
+    <a class="sheet__link" href="#device">Устройство камеры</a>
+    <a class="sheet__link" href="#industries">Отрасли</a>
+    <a class="sheet__link" href="#objects">Объекты</a>
+    <a class="sheet__link" href="#about">О компании</a>
+    <a class="sheet__link" href="#contacts">Контакты</a>
+    <div class="sheet__foot">
+      <a class="btn btn--gold btn--full" href="tel:+79372934728">Позвонить инженеру</a>
+      <a class="btn btn--line btn--full" href="#calc">Получить смету</a>
+    </div>
+  </div>
+</div>
+
+<main id="top">
+
+  <!-- ===== 2. HERO ===== -->
+  <section class="hero">
+    <div class="wrap hero__in">
+      <div>
+        <div class="hero__kicker">Холодильные камеры и склады под ключ</div>
+        <h1>Промышленный холод и холодильные камеры под ключ</h1>
+        <p>Проектирование, производство сэндвич-панелей PIR/PUR, сборка камер от 10 до 15 000 м³.
+        Свой монтаж, документы для тендеров, сервис 24/7.</p>
+        <div class="hero__actions">
+          <a class="btn btn--gold" href="#calc">Рассчитать стоимость камеры</a>
+          <a class="btn btn--ghost" href="#calc">Выезд инженера на замер — 0 ₽</a>
+        </div>
+      </div>
+
+      <div class="glass">
+        <h3>Режим камеры</h3>
+        <div class="glass__temp" id="glassTemp">−18 °C</div>
+        <div class="glass__scale">
+          <div data-mode="fresh"><b>+5 °C</b>Фрэш</div>
+          <div data-mode="chill"><b>0 °C</b>Охлажд.</div>
+          <div data-mode="freeze" class="is-on"><b>−18 °C</b>Заморозка</div>
+          <div data-mode="shock"><b>−35 °C</b>Шок</div>
+        </div>
+      </div>
+
+      <div class="hero__stats">
+        <div><b>12+</b><span>лет опыта</span></div>
+        <div><b>350+</b><span>объектов сдано</span></div>
+        <div><b>3 года</b><span>официальной гарантии</span></div>
+        <div><b>24/7</b><span>сервис</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 3. КАЛЬКУЛЯТОР ===== -->
+  <section class="sec sec--ice" id="calc">
+    <div class="wrap">
+      <div class="eyebrow">Калькулятор</div>
+      <h2>Камеры, склады и холод — от панели до пуска</h2>
+      <p class="sub">Двигайте ползунки: размеры, площадь панелей и стоимость пересчитываются сразу.</p>
+
+      <div class="calc">
+        <!-- левая колонка -->
+        <div>
+          <div class="model" id="model">
+            <div class="mroom" id="mroom">
+              <div class="mface mfloor"></div>
+              <div class="mface mback"></div>
+              <div class="mface mleft"></div>
+              <div class="mface mright"></div>
+              <div class="mface mtop"></div>
+            </div>
+            <span class="dim dim--h">Высота <b id="dimH">3.0</b> м</span>
+            <span class="dim dim--l">Длина <b id="dimL">6.0</b> м</span>
+            <span class="dim dim--w">Ширина <b id="dimW">4.0</b> м</span>
+          </div>
+
+          <div class="card" style="margin-top:14px">
+            <div class="metrics">
+              <div><span>Площадь панелей</span><b id="mArea">132,4 м²</b></div>
+              <div><span>Объём камеры</span><b id="mVolume">91,0 м³</b></div>
+            </div>
+            <div class="price">
+              <span>Ориентировочная стоимость</span>
+              <b id="mPrice">2 200 000 – 2 750 000 ₽</b>
+            </div>
+          </div>
+        </div>
+
+        <!-- правая колонка -->
+        <div class="card calc-form">
+          <div class="field">
+            <div class="row"><label for="rL">Длина</label><output id="oL">6.0 м</output></div>
+            <input type="range" id="rL" min="2" max="12" step="0.5" value="6">
+          </div>
+          <div class="field">
+            <div class="row"><label for="rW">Ширина</label><output id="oW">4.0 м</output></div>
+            <input type="range" id="rW" min="2" max="12" step="0.5" value="4">
+          </div>
+          <div class="field">
+            <div class="row"><label for="rH">Высота</label><output id="oH">3.0 м</output></div>
+            <input type="range" id="rH" min="2" max="4" step="0.1" value="3">
+          </div>
+
+          <div class="field">
+            <label>Температурный режим</label>
+            <div class="seg" id="segMode">
+              <button type="button" data-temp="5" data-price="1">Среднетемп. +5 °C</button>
+              <button type="button" data-temp="-18" data-price="1.15" class="is-on">Низкотемп. −18 °C</button>
+              <button type="button" data-temp="-35" data-price="1.35">Шоковая −35 °C</button>
+            </div>
+          </div>
+
+          <div class="doors">
+            <label>Двери</label>
+            <div class="seg" id="segDoor">
+              <button type="button" data-door="swing" class="is-on">Распашная</button>
+              <button type="button" data-door="slide">Откатная</button>
+            </div>
+            <div class="counter">
+              <button type="button" id="doorMinus">−</button>
+              <span id="doorCount">2</span>
+              <button type="button" id="doorPlus">+</button>
+            </div>
+          </div>
+
+          <div class="check">
+            <label><input type="checkbox" id="optUnit" checked> Холодильный агрегат</label>
+            <label><input type="checkbox" id="optDelivery" checked> Доставка</label>
+            <label><input type="checkbox" id="optInstall" checked> Монтаж</label>
+            <label><input type="checkbox" id="optFloor"> Утеплённый пол</label>
+          </div>
+
+          <div class="field">
+            <label for="cName">Имя</label>
+            <input id="cName" type="text" placeholder="Как к вам обращаться" required
+                   style="width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:8px;font-size:15px">
+          </div>
+          <div class="field">
+            <label for="cPhone">Как с вами связаться</label>
+            <input id="cPhone" type="tel" inputmode="tel" value="+7 " placeholder="+7 (___) ___-__-__"
+                   style="width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:8px;font-size:15px">
+          </div>
+
+          <button class="btn btn--gold btn--full" id="calcSend" type="button">Получить точную смету</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 4. ОТРАСЛИ И ОБОРУДОВАНИЕ ===== -->
+  <section class="sec" id="industries">
+    <div class="wrap">
+      <div class="eyebrow">Отрасли</div>
+      <h2>Решения под задачи</h2>
+      <div class="grid3">
+        <article class="tile">
+          <img src="img/cat-1.jpg" alt="Мясокомбинат">
+          <div class="tile__body">
+            <h3>Мясокомбинаты</h3>
+            <ul><li>Камеры охлаждения и созревания</li><li>Монорельс и подвесные пути</li><li>Режимы 0…+4 и −18 °C</li></ul>
+            <a class="btn btn--navy" href="#calc">Запросить расчёт</a>
+          </div>
+        </article>
+        <article class="tile">
+          <img src="img/cat-2.jpg" alt="Овощехранилище">
+          <div class="tile__body">
+            <h3>Овощехранилища</h3>
+            <ul><li>Режимы +1…+4 °C, влажность до 95%</li><li>Вентиляция и лечебная сушка</li><li>Камеры под палеты</li></ul>
+            <a class="btn btn--navy" href="#calc">Запросить расчёт</a>
+          </div>
+        </article>
+        <article class="tile">
+          <img src="img/cat-3.jpg" alt="Фармацевтика">
+          <div class="tile__body">
+            <h3>Фармацевтика</h3>
+            <ul><li>Режим +2…+8 °C с валидацией</li><li>Резервирование агрегатов</li><li>Документы для лицензии</li></ul>
+            <a class="btn btn--navy" href="#calc">Запросить расчёт</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="eyebrow" style="margin-top:44px">Оборудование</div>
+      <h2>Что поставляем</h2>
+      <div class="grid3">
+        <article class="tile">
+          <img src="img/cat-holodilniki.jpg" alt="Промышленные холодильники">
+          <div class="tile__body">
+            <h3>Промышленные холодильники</h3>
+            <ul><li>600–2000+ литров</li><li>Вентиляторное охлаждение</li><li>Нержавеющий корпус</li></ul>
+            <a class="btn btn--line" href="#calc">Запросить цены</a>
+          </div>
+        </article>
+        <article class="tile">
+          <img src="img/cat-bonety.jpg" alt="Бонеты">
+          <div class="tile__body">
+            <h3>Бонеты</h3>
+            <ul><li>Открытая выкладка</li><li>Подбор по размеру и RAL</li><li>Подсветка и корзины</li></ul>
+            <a class="btn btn--line" href="#calc">Запросить цены</a>
+          </div>
+        </article>
+        <article class="tile">
+          <img src="img/cat-lari.jpg" alt="Морозильные лари">
+          <div class="tile__body">
+            <h3>Лари</h3>
+            <ul><li>Режим до −25 °C</li><li>Минимальные потери холода</li><li>Колёса и корзины</li></ul>
+            <a class="btn btn--line" href="#calc">Запросить цены</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 5. ПОРТФОЛИО ===== -->
+  <section class="sec sec--ice" id="objects">
+    <div class="wrap">
+      <div class="eyebrow">Объекты</div>
+      <h2>Что мы построили</h2>
+      <p class="sub">Кадры с объектов: камеры, склады и стеллажи после монтажа.
+      Нажмите на фото, чтобы открыть крупно.</p>
+
+      <div class="tabs" id="tabs">
+        <button class="tab is-active" data-filter="all">Все</button>
+        <button class="tab" data-filter="logistics">Склады и РЦ</button>
+        <button class="tab" data-filter="food">Пищевое производство</button>
+        <button class="tab" data-filter="veg">Овощи и фрукты</button>
+        <button class="tab" data-filter="racks">Стеллажи</button>
+      </div>
+
+      <div class="gallery" id="gallery">
+        <div class="shot" data-cat="logistics">
+          <div class="shot__img"><img src="img/obj-1.jpg" alt="Монтаж стеллажей на складе">
+            <div class="play"><span><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></span></div></div>
+          <span class="shot__tag">Видео</span>
+          <h3>Монтаж стеллажей на складе</h3>
+        </div>
+        <div class="shot" data-cat="racks">
+          <div class="shot__img"><img src="img/obj-2.jpg" alt="Проход между стеллажами">
+            <div class="play"><span><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></span></div></div>
+          <span class="shot__tag">Стеллажи</span>
+          <h3>Проход между стеллажами после монтажа</h3>
+        </div>
+        <div class="shot" data-cat="food">
+          <div class="shot__img"><img src="img/obj-3.jpg" alt="Камера охлаждения">
+            <div class="play"><span><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></span></div></div>
+          <span class="shot__tag">Видео</span>
+          <h3>Камера охлаждения на мясокомбинате</h3>
+        </div>
+        <div class="shot" data-cat="veg">
+          <div class="shot__img"><img src="img/obj-4.jpg" alt="Овощехранилище">
+            <div class="play"><span><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></span></div></div>
+          <span class="shot__tag">Видео</span>
+          <h3>Овощехранилище на 650 тонн</h3>
+        </div>
+        <div class="shot" data-cat="logistics">
+          <div class="shot__img"><img src="img/obj-5.jpg" alt="Холодильный склад">
+            <div class="play"><span><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></span></div></div>
+          <span class="shot__tag">Склады</span>
+          <h3>Холодильный склад распределительного центра</h3>
+        </div>
+        <div class="shot" data-cat="food">
+          <div class="shot__img"><img src="img/obj-6.jpg" alt="Фарм-камера">
+            <div class="play"><span><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></span></div></div>
+          <span class="shot__tag">Видео</span>
+          <h3>Фарм-камера с дублированием агрегатов</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 6. ЭТАПЫ ===== -->
+  <section class="sec" id="device">
+    <div class="wrap">
+      <div class="eyebrow">Как мы работаем</div>
+      <h2>От заявки до пуска за 5 шагов</h2>
+      <div class="steps">
+        <div class="step"><div class="step__num">01</div><h3>Заявка и замер</h3><p>Выезд инженера, обмеры, техническое задание.</p></div>
+        <div class="step"><div class="step__num">02</div><h3>Теплорасчёт и 3D</h3><p>Схема камеры, подбор оборудования, смета.</p></div>
+        <div class="step"><div class="step__num">03</div><h3>Договор</h3><p>Фиксированная цена, график, документы.</p></div>
+        <div class="step"><div class="step__num">04</div><h3>Монтаж</h3><p>Панели и агрегаты с завода, свои бригады.</p></div>
+        <div class="step"><div class="step__num">05</div><h3>Пуск и сервис</h3><p>Паспорт, обучение, сервис 24/7.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 7. ДОВЕРИЕ ===== -->
+  <section class="sec dealer" id="about">
+    <div class="wrap dealer__grid">
+      <div>
+        <div class="eyebrow" style="color:#9FC0DC">Статус и гарантии</div>
+        <h2>Официальный дилер завода «Технологии холода»</h2>
+        <p style="margin-top:14px">Работаем напрямую с производителем: заводские цены, аттестованный
+        монтаж и гарантия на оборудование и работы.</p>
+        <ul class="adv">
+          <li><i></i>Прямые цены завода</li>
+          <li><i></i>Гарантия 3 года</li>
+          <li><i></i>Аттестованный монтаж</li>
+          <li><i></i>Склад запчастей и сервис 24/7</li>
+        </ul>
+        <div class="dealer__actions">
+          <button class="btn btn--gold" id="certOpen" type="button">Посмотреть сертификат</button>
+          <a class="btn btn--ghost" href="img/cert.jpg" download>Скачать PDF</a>
+        </div>
+      </div>
+      <figure class="cert">
+        <img src="img/cert.jpg" alt="Сертификат официального дилера">
+        <figcaption>Сертификат № ПХСК-2026</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===== 8. FAQ ===== -->
+  <section class="sec" id="faq">
+    <div class="wrap">
+      <div class="eyebrow">Вопросы</div>
+      <h2>Часто задаваемые вопросы</h2>
+      <div style="margin-top:20px;max-width:900px">
+        <div class="acc">
+          <button class="acc__head">Каковы реальные сроки поставки?
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="acc__body"><p>Стандартное оборудование — 5–15 рабочих дней. Камеры под проект — 3–5 недель. Срок фиксируем в договоре.</p></div>
+        </div>
+        <div class="acc">
+          <button class="acc__head">Как заказать под нестандартные размеры?
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="acc__body"><p>Делаем замер, строим 3D-схему, панели режем под фактические габариты.</p></div>
+        </div>
+        <div class="acc">
+          <button class="acc__head">Какая нагрузка на паллетные стеллажи?
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="acc__body"><p>До 1000 кг на паллетоместо, усиленные системы — до 1500 кг.</p></div>
+        </div>
+        <div class="acc">
+          <button class="acc__head">Работаете с юрлицами с НДС 20%?
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="acc__body"><p>Да. ООО «ПХСК», ИНН 1655514810. Договор, счёт, УПД и акты с НДС 20%.</p></div>
+        </div>
+        <div class="acc">
+          <button class="acc__head">Предоставляется ли гарантия?
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="acc__body"><p>3 года на оборудование и монтаж, сервис 24/7 по договору.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 9. КОНТАКТЫ ===== -->
+  <section class="sec sec--ice" id="contacts">
+    <div class="wrap">
+      <div class="eyebrow">Контакты</div>
+      <h2>Обсудим вашу задачу</h2>
+      <div class="contacts">
+        <ul class="clist">
+          <li><b>Отдел продаж</b><span><a href="tel:+79372934728">+7 (937) 293-47-28</a></span><small>Пн–Пт 9:00–18:00</small></li>
+          <li><b>Инженерный отдел</b><span><a href="tel:+79372934728">+7 (937) 293-47-28</a></span><small>круглосуточно</small></li>
+          <li><b>Email</b><span><a href="mailto:info@phsk-holod.ru">info@phsk-holod.ru</a></span></li>
+          <li><b>Юрлицо</b><span>ООО «ПХСК»</span><small>ИНН 1655514810</small></li>
+        </ul>
+
+        <div class="card calc-form">
+          <div class="field"><label for="fName">Имя</label>
+            <input id="fName" type="text" placeholder="Ваше имя"
+                   style="width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:8px;font-size:15px"></div>
+          <div class="field"><label for="fPhone">Телефон</label>
+            <input id="fPhone" type="tel" inputmode="tel" value="+7 " placeholder="+7 (___) ___-__-__"
+                   style="width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:8px;font-size:15px"></div>
+          <div class="field"><label for="fComment">Комментарий</label>
+            <textarea id="fComment" placeholder="Что нужно и в какие сроки"
+              style="width:100%;min-height:88px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;font-size:15px;font-family:inherit"></textarea></div>
+          <button class="btn btn--gold btn--full" id="formSend" type="button">Оставить заявку</button>
+          <p style="font-size:12px;color:var(--muted);text-align:center;margin:10px 0 0">
+            Нажимая кнопку, вы соглашаетесь с политикой конфиденциальности</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__in">
+    <div>
+      <b>ПХСК холод</b>
+      Холодильные камеры и склады под ключ. Казань и вся Россия.
+    </div>
+    <div>
+      <b>Разделы</b>
+      <div><a href="#calc">Калькулятор</a></div>
+      <div><a href="#industries">Отрасли</a></div>
+      <div><a href="#objects">Объекты</a></div>
+      <div><a href="#faq">Вопросы</a></div>
+    </div>
+    <div>
+      <b>Контакты</b>
+      <div><a href="tel:+79372934728">+7 (937) 293-47-28</a></div>
+      <div><a href="mailto:info@phsk-holod.ru">info@phsk-holod.ru</a></div>
+      <div>Казань, ул. Вишневского, 22</div>
+    </div>
+    <div class="footer__bottom">© 2026 ПХСК холод · Демонстрационный прототип</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- меню ---------- */
+  var sheet = document.getElementById("sheet");
+  document.getElementById("burger").addEventListener("click", function(){
+    sheet.classList.add("is-open"); document.body.style.overflow = "hidden";
+  });
+  sheet.querySelectorAll("[data-close]").forEach(function(el){
+    el.addEventListener("click", function(){
+      sheet.classList.remove("is-open"); document.body.style.overflow = "";
+    });
+  });
+  sheet.querySelectorAll("a").forEach(function(a){
+    a.addEventListener("click", function(){ sheet.classList.remove("is-open"); document.body.style.overflow = ""; });
+  });
+
+  /* ---------- калькулятор ---------- */
+  var rL = document.getElementById("rL");
+  var rW = document.getElementById("rW");
+  var rH = document.getElementById("rH");
+  var oL = document.getElementById("oL");
+  var oW = document.getElementById("oW");
+  var oH = document.getElementById("oH");
+  var mArea = document.getElementById("mArea");
+  var mVolume = document.getElementById("mVolume");
+  var mPrice = document.getElementById("mPrice");
+  var mroom = document.getElementById("mroom");
+  var dimL = document.getElementById("dimL");
+  var dimW = document.getElementById("dimW");
+  var dimH = document.getElementById("dimH");
+  var glassTemp = document.getElementById("glassTemp");
+
+  var tempFactor = 1.15;
+  var doorType = "swing";
+  var doors = 2;
+  var modeTemp = -18;
+
+  function fmt(n){ return n.toLocaleString("ru-RU"); }
+  function fill(el){
+    var p = (el.value - el.min) / (el.max - el.min) * 100;
+    el.style.setProperty("--fill", p + "%");
+  }
+
+  function recalc(){
+    var l = parseFloat(rL.value);
+    var w = parseFloat(rW.value);
+    var h = parseFloat(rH.value);
+
+    var area = 2 * (l * w) + 2 * (l + w) * h;
+    var volume = l * w * h;
+
+    var optUnit = document.getElementById("optUnit").checked ? 0.35 : 0;
+    var optDelivery = document.getElementById("optDelivery").checked ? 0.04 : 0;
+    var optInstall = document.getElementById("optInstall").checked ? 0.12 : 0;
+    var optFloor = document.getElementById("optFloor").checked ? 0.06 : 0;
+
+    var doorFactor = doorType === "slide" ? 1.08 : 1;
+    var doorsFactor = 1 + (doors - 1) * 0.04;
+
+    var base = area * 12000;
+    var price = base * tempFactor * doorFactor * doorsFactor *
+                (1 + optUnit + optDelivery + optInstall + optFloor);
+    var low = Math.round(price / 10000) * 10000;
+    var high = Math.round(price * 1.25 / 10000) * 10000;
+
+    mArea.textContent = fmt(Math.round(area * 10) / 10) + " м²";
+    mVolume.textContent = fmt(Math.round(volume * 10) / 10) + " м³";
+    mPrice.textContent = fmt(low) + " – " + fmt(high) + " ₽";
+
+    dimL.textContent = l.toFixed(1);
+    dimW.textContent = w.toFixed(1);
+    dimH.textContent = h.toFixed(1);
+    oL.textContent = l.toFixed(1) + " м";
+    oW.textContent = w.toFixed(1) + " м";
+    oH.textContent = h.toFixed(1) + " м";
+
+    glassTemp.textContent = (modeTemp > 0 ? "+" : "−") + Math.abs(modeTemp) + " °C";
+
+    /* мини-модель */
+    var sx = l / 6, sy = h / 3, sz = w / 4;
+    mroom.style.transform =
+      "rotateX(-18deg) rotateY(-32deg) scale3d(" +
+      sx.toFixed(3) + "," + sy.toFixed(3) + "," + sz.toFixed(3) + ")";
+
+    [rL, rW, rH].forEach(fill);
+  }
+
+  [rL, rW, rH].forEach(function(el){ el.addEventListener("input", recalc); });
+  ["optUnit","optDelivery","optInstall","optFloor"].forEach(function(id){
+    document.getElementById(id).addEventListener("change", recalc);
+  });
+
+  document.getElementById("segMode").addEventListener("click", function(e){
+    var b = e.target.closest("button");
+    if (!b) return;
+    this.querySelectorAll("button").forEach(function(x){ x.classList.remove("is-on"); });
+    b.classList.add("is-on");
+    modeTemp = parseFloat(b.getAttribute("data-temp"));
+    tempFactor = parseFloat(b.getAttribute("data-price"));
+    recalc();
+  });
+
+  document.getElementById("segDoor").addEventListener("click", function(e){
+    var b = e.target.closest("button");
+    if (!b) return;
+    this.querySelectorAll("button").forEach(function(x){ x.classList.remove("is-on"); });
+    b.classList.add("is-on");
+    doorType = b.getAttribute("data-door");
+    recalc();
+  });
+
+  var doorCount = document.getElementById("doorCount");
+  document.getElementById("doorPlus").addEventListener("click", function(){
+    doors = Math.min(6, doors + 1); doorCount.textContent = doors; recalc();
+  });
+  document.getElementById("doorMinus").addEventListener("click", function(){
+    doors = Math.max(1, doors - 1); doorCount.textContent = doors; recalc();
+  });
+
+  recalc();
+
+  /* ---------- табы галереи ---------- */
+  var tabs = document.querySelectorAll("#tabs .tab");
+  var shots = document.querySelectorAll("#gallery .shot");
+  tabs.forEach(function(tab){
+    tab.addEventListener("click", function(){
+      tabs.forEach(function(t){ t.classList.remove("is-active"); });
+      tab.classList.add("is-active");
+      var f = tab.getAttribute("data-filter");
+      shots.forEach(function(s){
+        s.style.display = (f === "all" || s.getAttribute("data-cat") === f) ? "" : "none";
+      });
+    });
+  });
+
+  /* ---------- аккордеон ---------- */
+  document.querySelectorAll(".acc__head").forEach(function(head){
+    head.addEventListener("click", function(){
+      var acc = head.parentElement, open = acc.classList.contains("is-open");
+      document.querySelectorAll(".acc").forEach(function(a){ a.classList.remove("is-open"); });
+      if (!open) acc.classList.add("is-open");
+    });
+  });
+
+  /* ---------- телефон ---------- */
+  function dg(v){ return (v || "").replace(/\D/g, ""); }
+  function bp(d){
+    if (d.charAt(0) === "8") d = "7" + d.slice(1);
+    if (!d) return "+7 ";
+    if (d.charAt(0) !== "7") d = "7" + d;
+    d = d.slice(0, 11);
+    var o = "+7";
+    if (d.length > 1) o += " (" + d.slice(1, 4);
+    if (d.length >= 4) o += ") " + d.slice(4, 7);
+    if (d.length >= 7) o += "-" + d.slice(7, 9);
+    if (d.length >= 9) o += "-" + d.slice(9, 11);
+    return o;
+  }
+  function mask(inp){
+    if (!inp) return;
+    inp.addEventListener("input", function(){
+      var caret = inp.selectionStart || 0;
+      var left = dg(inp.value.slice(0, caret)).length;
+      var next = bp(dg(inp.value));
+      inp.value = next;
+      var pos = 0, seen = 0;
+      while (pos < next.length && seen < left){
+        if (/\d/.test(next.charAt(pos))) seen++;
+        pos++;
+      }
+      try { inp.setSelectionRange(pos, pos); } catch(e){}
+    });
+    inp.addEventListener("keydown", function(e){
+      if (e.key === "Backspace" && (inp.selectionStart || 0) <= 3) e.preventDefault();
+    });
+  }
+  mask(document.getElementById("cPhone"));
+  mask(document.getElementById("fPhone"));
+
+  /* ---------- отправка ---------- */
+  function send(btn, nameId, phoneId){
+    var n = document.getElementById(nameId);
+    var p = document.getElementById(phoneId);
+    if (!n.value.trim()){ n.style.borderColor = "#D93A4A"; n.focus(); return; }
+    if (dg(p.value).length < 11){ p.style.borderColor = "#D93A4A"; p.focus(); return; }
+
+    var text = "Здравствуйте! Заявка с сайта ПХСК холод.\n" +
+      "Имя: " + n.value.trim() + "\nТелефон: " + p.value + "\n" +
+      "Камера: " + rL.value + "×" + rW.value + "×" + rH.value + " м, " + modeTemp + " °C\n" +
+      "Объём: " + mVolume.textContent + ", площадь панелей: " + mArea.textContent + "\n" +
+      "Ориентир: " + mPrice.textContent;
+    window.open("https://wa.me/79372934728?text=" + encodeURIComponent(text), "_blank");
+    btn.textContent = "Отправлено";
+  }
+
+  document.getElementById("calcSend").addEventListener("click", function(){ send(this, "cName", "cPhone"); });
+  document.getElementById("formSend").addEventListener("click", function(){ send(this, "fName", "fPhone"); });
+})();
+</script>
+<style id="dsh-rhythm-header">
+/* DSH: вертикальный ритм секций + единая компактная sticky-шапка 76-84px */
+html{scroll-padding-top:96px}
+:where(section[id],[id]){scroll-margin-top:96px !important}
+
+/* ритм секций */
+:where(section, .band, .sec, .section):not(:where([class*="hero"])){
+  padding-top:clamp(88px,9vw,148px) !important;
+  padding-bottom:clamp(88px,9vw,148px) !important;
+}
+:where(.band--paper + .band--paper, .band--green + .band--green){padding-top:clamp(88px,9vw,148px) !important}
+
+/* шапка */
+header,.top,.site-header,.header,.bar{
+  position:sticky !important;top:0 !important;z-index:1000 !important;
+  min-height:76px !important;height:auto !important;max-height:88px !important;
+  overflow:hidden !important;padding:0 !important;
+  display:flex !important;align-items:center !important;
+  background:#F6F2EC !important;color:#16120F !important;
+  border-bottom:1px solid rgba(22,18,15,.15) !important;
+  box-shadow:none !important;
+  -webkit-backdrop-filter:none !important;backdrop-filter:none !important;
+}
+header > *:not(:first-child){display:none !important}
+header > .wrap,header > div:first-of-type,.top__in,.hdr__in,.header__in,.bar__in{
+  max-width:1360px;width:100%;margin-inline:auto;
+  display:flex !important;flex-direction:row !important;flex-wrap:nowrap !important;
+  align-items:center !important;justify-content:space-between !important;gap:20px;
+  padding-block:14px !important;
+  min-height:0 !important;height:auto !important;max-height:none !important;
+}
+header nav,header [class*="nav"],header .menu{
+  display:flex !important;flex-direction:row !important;flex-wrap:nowrap !important;
+  align-items:center !important;gap:24px !important;margin:0 !important;padding:0 !important;
+  height:auto !important;font-size:13.5px !important;line-height:1.2 !important;
+}
+header nav a,header [class*="nav"] a,header [class*="menu"] a{
+  white-space:nowrap !important;font-size:13.5px !important;line-height:1.2 !important;
+  display:inline-block !important;
+}
+header .brand,header .logo,header [class*="brand"],header [class*="logo"]{
+  font-size:30px !important;line-height:1.05 !important;margin:0 !important;
+  white-space:nowrap !important;
+}
+header .brand span,header .logo small,header .logo span,
+header .brand small,header .logo em,header [class*="logo"] small,
+header [class*="brand"] span{
+  display:block !important;font-size:10.5px !important;line-height:1.15 !important;
+  letter-spacing:.14em !important;margin-top:3px !important;
+}
+header [class*="phone"],header .top__tel,header [class*="tel"]{
+  font-size:15.5px !important;white-space:nowrap !important;
+}
+header a,header .brand,header .logo,header [class*="phone"]{color:#16120F !important}
+header nav a,header [class*="nav"] a,header .nav{color:#6F675E !important}
+header a:hover,header nav a:hover{color:#B08968 !important}
+header .btn,header [class*="btn"]{
+  height:48px !important;min-height:48px !important;line-height:1 !important;
+  padding:0 22px !important;font-size:12px !important;white-space:nowrap !important;
+}
+body{overflow-x:clip !important}
+:where(main > section:first-of-type, body > section:first-of-type){
+  padding-top:clamp(28px,4vw,56px) !important;
+}
+
+@media (max-width:600px){
+  :where(section, .band, .sec, .section):not(:where([class*="hero"])){
+    padding-top:clamp(64px,10vw,96px) !important;
+    padding-bottom:clamp(64px,10vw,96px) !important;
+  }
+  header,.top,.site-header,.header,.bar{min-height:64px !important;max-height:68px !important;overflow:hidden !important;padding:0 !important}
+  header nav,header [class*="nav"],header .menu{display:none !important}
+  header > .wrap,header > div:first-of-type,.top__in,.hdr__in,.header__in,.bar__in{
+    padding-block:10px !important;gap:12px;
+    min-height:0 !important;height:auto !important;
+  }
+  header .brand,header .logo,header [class*="brand"],header [class*="logo"]{font-size:24px !important}
+  header .brand span,header .logo small,header .logo span,header [class*="brand"] span{font-size:9.5px !important}
+  header [class*="phone"]{font-size:14px !important}
+  header .btn,header [class*="btn"]{
+    height:42px !important;min-height:42px !important;padding:0 16px !important;font-size:11px !important;
+  }
+}
+</style>
+</body>
+</html>
