@@ -49,7 +49,7 @@ color:rgba(255,255,255,.8);padding:clamp(80px,8vw,120px) 0;border-top:1px solid 
 .hero__slide img{transform:scale(1.06);animation:kenburns 24s ease-out both}
 @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.08)}}
 .hero::after{content:"";position:absolute;inset:0;
-background:linear-gradient(180deg,rgba(8,7,6,.5) 0%,rgba(8,7,6,.35) 40%,rgba(8,7,6,.8) 100%)}
+background:rgba(22,18,15,.5)}
 .hero__in{position:relative;z-index:3;padding:clamp(40px,6vw,84px) 0}
 .hero h1{font-size:clamp(38px,6vw,92px);max-width:17ch;margin:12px 0 18px}
 .hero p{max-width:46ch;color:rgba(255,255,255,.85)}
@@ -190,7 +190,6 @@ html{scroll-behavior:auto}
   <div class="dots"><button aria-label="Фото 1" class="is-on"></button><button aria-label="Фото 2"></button><button aria-label="Фото 3"></button></div>
 </section>
 
-<div class="dsh-mq" aria-hidden="true"><div class="dsh-mq__track"><span class="dsh-mq__item">Свой цех в Казани</span><span class="dsh-mq__item">Срок 3–5 дней</span><span class="dsh-mq__item">Замер бесплатно</span><span class="dsh-mq__item">Гарантия на монтаж</span><span class="dsh-mq__item">Свои монтажники</span><span class="dsh-mq__item">Свой цех в Казани</span><span class="dsh-mq__item">Срок 3–5 дней</span><span class="dsh-mq__item">Замер бесплатно</span><span class="dsh-mq__item">Гарантия на монтаж</span><span class="dsh-mq__item">Свои монтажники</span></div></div>
 <div class="mq" aria-hidden="true"><div class="mq__track"><span class="mq__item">свой цех в Казани</span><span class="mq__item">замер бесплатно</span><span class="mq__item">3–5 дней от замера</span><span class="mq__item">гарантия 5 лет</span><span class="mq__item">монтаж своей бригадой</span><span class="mq__item">свой цех в Казани</span><span class="mq__item">замер бесплатно</span><span class="mq__item">3–5 дней от замера</span><span class="mq__item">гарантия 5 лет</span><span class="mq__item">монтаж своей бригадой</span></div></div>
 
 <section class="band band--paper" id="cases">
@@ -292,10 +291,6 @@ html{scroll-behavior:auto}
       <tr><th>Этап</th><th>Срок</th><th>Кто отвечает</th><th>Оплата</th></tr>
       <tr><td><b>Замер</b></td><td>1 день</td><td>замерщик</td><td>бесплатно</td></tr><tr><td><b>Производство</b></td><td>3–5 дней</td><td>цех</td><td>50% предоплата</td></tr><tr><td><b>Монтаж</b></td><td>1 день</td><td>бригада</td><td>по факту</td></tr><tr><td><b>Сдача</b></td><td>1 день</td><td>мастер</td><td>остаток</td></tr>
     </table>
-    <div style="margin-top:26px"><details><summary>Замер · 1 день</summary><p>Обмер проёма, замер откосов, проверка проёма под монтаж.</p></details>
-<details><summary>Производство · 3–5 дней</summary><p>Резка профиля и сборка стеклопакета под размер, без склада посредника.</p></details>
-<details><summary>Монтаж · 1 день</summary><p>Демонтаж, установка, откосы, подоконник, уборка после работ.</p></details>
-<details><summary>Сдача · 1 день</summary><p>Регулировка створок, проверка на продувание, гарантийный талон.</p></details></div>
   </div>
 </section>
 
@@ -513,4 +508,265 @@ html{scroll-behavior:auto}
   });
 })();
 </script>
+<style id="dsh-rhythm-header">
+/* DSH: вертикальный ритм секций + единая компактная sticky-шапка 76-84px */
+html{scroll-padding-top:96px}
+:where(section[id],[id]){scroll-margin-top:96px !important}
+
+/* ритм секций */
+:where(section, .band, .sec, .section):not(:where([class*="hero"])){
+  padding-top:clamp(88px,9vw,148px) !important;
+  padding-bottom:clamp(88px,9vw,148px) !important;
+}
+:where(.band--paper + .band--paper, .band--green + .band--green){padding-top:clamp(88px,9vw,148px) !important}
+
+/* шапка */
+header,.top,.site-header,.header,.bar{
+  position:sticky !important;top:0 !important;z-index:1000 !important;
+  min-height:76px !important;height:auto !important;max-height:88px !important;
+  overflow:hidden !important;padding:0 !important;
+  display:flex !important;align-items:center !important;
+  background:#F6F2EC !important;color:#16120F !important;
+  border-bottom:1px solid rgba(22,18,15,.15) !important;
+  box-shadow:none !important;
+  -webkit-backdrop-filter:none !important;backdrop-filter:none !important;
+}
+header > *:not(:first-child){display:none !important}
+header > .wrap,header > div:first-of-type,.top__in,.hdr__in,.header__in,.bar__in{
+  max-width:1360px;width:100%;margin-inline:auto;
+  display:flex !important;flex-direction:row !important;flex-wrap:nowrap !important;
+  align-items:center !important;justify-content:space-between !important;gap:20px;
+  padding-block:14px !important;
+  min-height:0 !important;height:auto !important;max-height:none !important;
+}
+header nav,header [class*="nav"],header .menu{
+  display:flex !important;flex-direction:row !important;flex-wrap:nowrap !important;
+  align-items:center !important;gap:24px !important;margin:0 !important;padding:0 !important;
+  height:auto !important;font-size:13.5px !important;line-height:1.2 !important;
+}
+header nav a,header [class*="nav"] a,header [class*="menu"] a{
+  white-space:nowrap !important;font-size:13.5px !important;line-height:1.2 !important;
+  display:inline-block !important;
+}
+header .brand,header .logo,header [class*="brand"],header [class*="logo"]{
+  font-size:30px !important;line-height:1.05 !important;margin:0 !important;
+  white-space:nowrap !important;
+}
+header .brand span,header .logo small,header .logo span,
+header .brand small,header .logo em,header [class*="logo"] small,
+header [class*="brand"] span{
+  display:block !important;font-size:10.5px !important;line-height:1.15 !important;
+  letter-spacing:.14em !important;margin-top:3px !important;
+}
+header [class*="phone"],header .top__tel,header [class*="tel"]{
+  font-size:15.5px !important;white-space:nowrap !important;
+}
+header a,header .brand,header .logo,header [class*="phone"]{color:#16120F !important}
+header nav a,header [class*="nav"] a,header .nav{color:#6F675E !important}
+header a:hover,header nav a:hover{color:#B08968 !important}
+header .btn,header [class*="btn"]{
+  height:48px !important;min-height:48px !important;line-height:1 !important;
+  padding:0 22px !important;font-size:12px !important;white-space:nowrap !important;
+}
+body{overflow-x:clip !important}
+:where(main > section:first-of-type, body > section:first-of-type){
+  padding-top:clamp(28px,4vw,56px) !important;
+}
+
+@media (max-width:600px){
+  :where(section, .band, .sec, .section):not(:where([class*="hero"])){
+    padding-top:clamp(64px,10vw,96px) !important;
+    padding-bottom:clamp(64px,10vw,96px) !important;
+  }
+  header,.top,.site-header,.header,.bar{min-height:64px !important;max-height:68px !important;overflow:hidden !important;padding:0 !important}
+  header nav,header [class*="nav"],header .menu{display:none !important}
+  header > .wrap,header > div:first-of-type,.top__in,.hdr__in,.header__in,.bar__in{
+    padding-block:10px !important;gap:12px;
+    min-height:0 !important;height:auto !important;
+  }
+  header .brand,header .logo,header [class*="brand"],header [class*="logo"]{font-size:24px !important}
+  header .brand span,header .logo small,header .logo span,header [class*="brand"] span{font-size:9.5px !important}
+  header [class*="phone"]{font-size:14px !important}
+  header .btn,header [class*="btn"]{
+    height:42px !important;min-height:42px !important;padding:0 16px !important;font-size:11px !important;
+  }
+}
+</style>
+<style id="dsh-fix-visuals">
+/* DSH: точечные правки визуала — шапка, фото-секции, формы */
+:root{--dsh-ink:#16120F;--dsh-muted:#6F675E}
+
+/* 2. подпись под логотипом — вторичный цвет, не белый */
+header .brand span,header .logo span,header .logo small,
+header [class*="brand"] span,header [class*="logo"] small{
+  color:var(--dsh-muted) !important;opacity:1 !important;
+}
+
+/* 3. меню без линии поверх букв, всегда одна строка */
+header .nav,header nav,header [class*="nav"]{
+  border-top:0 !important;border-bottom:0 !important;
+  padding:0 !important;margin:0 !important;flex-wrap:nowrap !important;
+  align-items:center !important;line-height:1.1 !important;
+}
+header .nav a,header nav a,header [class*="nav"] a{
+  border-bottom:0 !important;text-decoration:none !important;
+  padding:4px 0 !important;line-height:1.1 !important;display:inline-flex !important;
+  align-items:center !important;
+}
+header{overflow:visible !important;border-bottom:1px solid rgba(22,18,15,.15) !important}
+
+/* 1. никаких серых зазоров между героем, лентой и секциями */
+.hero{margin-bottom:0 !important}
+.mq,.dsh-mq{margin:0 !important}
+
+/* 4. фото-секции: ровный тёмный оверлей и полупрозрачные плашки */
+.band--photo::before{background:rgba(22,18,15,.62) !important}
+.band--photo .grid2 > div{
+  background:rgba(22,18,15,.4) !important;
+  border:1px solid rgba(255,255,255,.25) !important;
+  border-top:1px solid rgba(255,255,255,.25) !important;
+  border-radius:2px;padding:20px 22px !important;
+}
+.band--photo .wrap{overflow:visible !important;max-width:1360px;margin-inline:auto;
+  padding-inline:clamp(24px,4vw,56px)}
+.band--photo .grid2{margin-inline:0 !important}
+
+/* 5. аккордеон: без сырых треугольников */
+summary{list-style:none !important;display:flex !important;align-items:baseline;gap:10px}
+summary::-webkit-details-marker{display:none !important}
+summary::marker{content:"" !important}
+summary::before{content:"+";color:var(--copper,#B08968);font-size:18px;line-height:1;flex:none}
+details[open] > summary::before{content:"−"}
+
+/* 6. формы на тёмном фоне */
+.band--photo input,.band--green input{
+  background:rgba(22,18,15,.6) !important;
+  border:1px solid rgba(255,255,255,.5) !important;
+  color:#fff !important;border-radius:2px;
+}
+.band--photo input::placeholder,.band--green input::placeholder{color:rgba(255,255,255,.8) !important}
+
+/* 6b. светлая карточка формы: тёмный текст на бумаге */
+div[style*="background:var(--bg)"] input,
+div[style*="background: var(--bg)"] input{
+  background:#fff !important;color:#16120F !important;
+  border:1px solid rgba(22,18,15,.25) !important;
+}
+div[style*="background:var(--bg)"] input::placeholder,
+div[style*="background: var(--bg)"] input::placeholder{color:#6F675E !important}
+
+/* 6c. плавающая кнопка не наезжает на контент */
+.fab,.floating,.wa-fab,.call-fab{bottom:24px !important;right:24px !important;z-index:900 !important}
+@media (max-width:600px){.fab,.floating,.wa-fab,.call-fab{bottom:16px !important;right:16px !important}}
+</style>
+<style id="dsh-fix10">
+/* DSH: затемнение фото-секций, стыки лент, формы, компактная шапка */
+:root{--dsh-ink:#16120F;--dsh-muted:#6F675E}
+
+/* 1,3,4,5,6,7,9: фото-секции затемнены на всю высоту, ровным слоем */
+.band--photo,.band--dark,.band--ink{position:relative !important;isolation:isolate}
+.band--photo::before{
+  content:"" !important;position:absolute !important;
+  inset:0 !important;width:100% !important;height:100% !important;
+  background:rgba(22,18,15,.68) !important;z-index:0 !important;
+}
+.band--photo > *{position:relative !important;z-index:1 !important}
+
+/* карточки/плитки на фото — полупрозрачные, чтобы фото было видно */
+.band--photo .grid2 > div,.band--photo .tile,.band--photo .card{
+  background:rgba(22,18,15,.4) !important;
+  border:1px solid rgba(255,255,255,.25) !important;
+  border-radius:2px;
+}
+.band--photo .tile{padding:10px}
+
+/* формы на фото: тёмная плашка + контрастные поля */
+.band--photo form,.band--photo .form{
+  background:rgba(22,18,15,.38) !important;
+  border:1px solid rgba(255,255,255,.25) !important;
+  border-radius:2px;padding:20px !important;
+}
+.band--photo input{
+  background:rgba(22,18,15,.62) !important;color:#fff !important;
+  border:1px solid rgba(255,255,255,.5) !important;
+}
+.band--photo input::placeholder{color:rgba(255,255,255,.82) !important}
+div[style*="background:var(--bg)"] input{
+  background:#fff !important;color:#16120F !important;
+  border:1px solid rgba(22,18,15,.25) !important;
+}
+div[style*="background:var(--bg)"] input::placeholder{color:#6F675E !important}
+
+/* 6,10: лента вплотную к соседям, без светлых полос и наложений */
+.mq{margin:0 !important}
+.mq + .band{padding-top:clamp(48px,6vw,72px) !important}
+.mq + .band .label,.mq + .band h2{position:relative;z-index:2}
+
+/* 8: компактная шапка pro-dizayn и остальных */
+header,.top,.site-header,.header,.bar{
+  min-height:76px !important;max-height:88px !important;
+  overflow:visible !important;padding:0 !important;
+  display:flex !important;align-items:center !important;
+  position:sticky !important;top:0 !important;z-index:1000 !important;
+  background:#F6F2EC !important;color:#16120F !important;
+  border-bottom:1px solid rgba(22,18,15,.15) !important;
+  box-shadow:none !important;backdrop-filter:none !important;
+}
+header > .wrap,header > div:first-of-type,.top__in,.hdr__in,.header__in,.bar__in{
+  display:flex !important;flex-wrap:nowrap !important;align-items:center !important;
+  justify-content:space-between !important;gap:20px;
+  max-width:1360px;width:100%;margin-inline:auto;
+  padding-block:14px !important;height:auto !important;min-height:0 !important;
+}
+header .brand,header .logo{font-size:30px !important;line-height:1.05 !important}
+header .brand span,header .logo span,header [class*="brand"] span{
+  color:var(--dsh-muted) !important;font-size:10.5px !important;margin-top:3px !important;
+}
+header .nav a,header nav a{font-size:13.5px !important;color:var(--dsh-muted) !important}
+header [class*="phone"]{font-size:15.5px !important;color:var(--dsh-ink) !important}
+header .btn{height:48px !important;min-height:48px !important;padding:0 22px !important;font-size:12px !important}
+
+/* 9: герой не чёрный — затемнение 52-58% */
+.hero::after{background:rgba(22,18,15,.55) !important;inset:0 !important;height:100% !important}
+.hero{overflow:hidden}
+section:first-of-type [class*="hero__media"]::after,
+section:first-of-type [class*="hero__bg"]::after{
+  background:rgba(22,18,15,.55) !important;
+}
+
+/* 8b: у первой секции не должно быть гигантского верхнего отступа */
+section.band:first-of-type{padding-top:clamp(32px,4vw,48px) !important}
+
+@media (max-width:600px){
+  header,.top,.site-header,.header,.bar{min-height:64px !important;max-height:68px !important}
+  header > .wrap,header > div:first-of-type,.top__in,.hdr__in,.header__in,.bar__in{
+    padding-block:10px !important;gap:12px;
+  }
+  header .brand,header .logo{font-size:24px !important}
+  header .nav,header nav,header [class*="nav"]{display:none !important}
+}
+</style>
+<style id="dsh-fix-grid">
+/* DSH: сетки без пустых ячеек, кадры без водяного знака 2GIS */
+#works .tiles,#cases .cases,#cases .tiles{display:grid !important;column-gap:clamp(16px,2.4vw,28px)}
+#works .tile__ph img,#cases img{object-position:left center !important}
+#works .tile--wide{grid-column:1 / -1}
+@media (max-width:700px){
+  #works .tiles{grid-template-columns:1fr !important}
+  #works .tile--wide{grid-column:auto !important}
+}
+</style>
+<style id="dsh-fix-label">
+/* DSH: лейблы на фото/тёмных секциях — светлые, в шапке — вторичные */
+.hero .label,.hero [class*="kicker"],.hero [class*="eyebrow"],
+.band--photo .label,.band--green .label,.band--dark .label,.band--ink .label,
+.dyn-photo .label,.dyn-green .label,.cta .label,.quote .label{
+  color:rgba(255,255,255,.88) !important;
+}
+.band--photo .label::before,.band--green .label::before,.band--dark .label::before,
+.hero .label::before{background:rgba(255,255,255,.7) !important}
+.hero h1,.hero p{color:#fff}
+.band--paper .label,.band--sand .label,.band--photo .band--paper .label{color:var(--muted) !important}
+header .brand span,header .logo span,header [class*="brand"] span{color:#6F675E !important}
+</style>
 </body></html>
