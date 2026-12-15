@@ -94,7 +94,7 @@
   .hero__veil{position:absolute;inset:0;
     background:linear-gradient(180deg,rgba(12,14,13,.55) 0%,rgba(12,14,13,.28) 38%,rgba(12,14,13,.88) 100%)}
   .hero__in{position:relative;padding-top:200px}
-  .hero h1{max-width:15ch;text-shadow:0 2px 30px rgba(0,0,0,.25)}
+  .hero h1{max-width:15ch;}
   .hero .lead{color:rgba(255,255,255,.84);margin-top:28px;max-width:520px}
   .hero__actions{display:flex;gap:12px;margin-top:40px;flex-wrap:wrap}
   .hero__meta{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
@@ -861,6 +861,31 @@ body{background:#F2F5F6;background-image:none}
  text-transform:uppercase;white-space:nowrap;pointer-events:none}
 .project__cap h3{flex:1}
 </style>
+<style id="dsh-shared-polish">
+/* DSH: общий контейнер, ритм секций, разделители, фото-подложки, якоря */
+html{scroll-padding-top:96px}
+:where(section[id],[id]){scroll-margin-top:96px}
+:root{
+  --dsh-paper:#F6F2EC; --dsh-deep:#1F3A2E; --dsh-line:rgba(22,18,15,.15);
+  --dsh-pad:clamp(24px,4vw,56px); --dsh-sec:clamp(72px,8vw,120px);
+  --dsh-photo:url("img/n1-01.jpg"); --dsh-photo2:url("img/n1-02.jpg");
+}
+.wrap{max-width:1360px;width:100%;margin-inline:auto;padding-inline:var(--dsh-pad)}
+.dsh-ritm{padding-block:var(--dsh-sec)}
+.dsh-line > .wrap{border-top:1px solid var(--dsh-line);padding-top:clamp(24px,3vw,40px)}
+section.dsh-photo{position:relative;isolation:isolate}
+section.dsh-photo::before{content:"";position:absolute;inset:0;z-index:0;
+  background:var(--dsh-photo) center/cover no-repeat;opacity:.16}
+section.dsh-photo::after{content:"";position:absolute;inset:0;z-index:1;
+  background:rgba(246,242,236,.9)}
+section.dsh-photo > *{position:relative;z-index:2}
+section.dsh-photo.dsh-photo--alt::before{background-image:var(--dsh-photo2)}
+@media(max-width:640px){
+  .dsh-ritm{padding-block:clamp(56px,7vw,80px)}
+  section.dsh-photo::before{opacity:.12}
+  section.dsh-photo::after{background:rgba(246,242,236,.94)}
+}
+</style>
 </head>
 <body>
 
@@ -913,7 +938,7 @@ body{background:#F2F5F6;background-image:none}
 </div>
 
 <!-- ============ 2. О КОМПАНИИ + ЦИФРЫ ============ -->
-<section class="sec">
+<section class="sec dsh-ritm">
   <div class="wrap">
     <div class="intro">
       <div>
@@ -937,7 +962,7 @@ body{background:#F2F5F6;background-image:none}
 </section>
 
 <!-- ============ 3. УСЛУГИ ============ -->
-<section class="sec" id="services">
+<section class="sec dsh-ritm dsh-photo dsh-line" id="services">
   <div class="wrap">
     <div class="label" data-reveal>Что делаем</div>
     <h2 data-reveal style="margin-top:20px;--d:.08s">Разные задачи. Один уровень качества</h2>
@@ -965,7 +990,7 @@ body{background:#F2F5F6;background-image:none}
 </section>
 
 <!-- ============ 4. ОБЪЕКТЫ ============ -->
-<section class="sec" id="projects">
+<section class="sec dsh-ritm" id="projects">
   <div class="wrap">
     <div class="label" data-reveal>Проекты</div>
     <h2 data-reveal style="margin-top:20px;--d:.08s">Реализованные объекты</h2>
@@ -1017,7 +1042,7 @@ body{background:#F2F5F6;background-image:none}
 
 <!-- ============ 5. ЭТАПЫ ============ -->
 
-<section class="sec" id="office">
+<section class="sec dsh-ritm dsh-photo dsh-photo--alt dsh-line" id="office">
   <div class="wrap">
     <div class="label" data-reveal>О проекте</div>
     <h2 data-reveal style="margin-top:20px;--d:.08s">Как устроено пространство офиса</h2>
@@ -1040,7 +1065,7 @@ body{background:#F2F5F6;background-image:none}
 
 
 
-<section class="sec" id="process">
+<section class="sec dsh-ritm" id="process">
   <div class="wrap">
     <div class="label" data-reveal>Как работаем</div>
     <h2 data-reveal style="margin-top:20px;--d:.08s">Пять этапов, каждый можно проверить</h2>
@@ -1075,7 +1100,7 @@ body{background:#F2F5F6;background-image:none}
 </section>
 
 <!-- ============ 6. ЦИТАТА ============ -->
-<section class="sec quote">
+<section class="sec quote dsh-ritm dsh-line">
   <div class="wrap quote__grid">
     <blockquote data-reveal>Хороший ремонт не тот, что красив на фото, а тот, где через пять лет нечего переделывать</blockquote>
     <div data-reveal style="--d:.12s">
@@ -1085,7 +1110,7 @@ body{background:#F2F5F6;background-image:none}
 </section>
 
 <!-- ============ 7. FAQ ============ -->
-<section class="sec" id="faq">
+<section class="sec dsh-ritm dsh-photo" id="faq">
   <div class="wrap">
     <div class="label" data-reveal>Вопросы</div>
     <h2 data-reveal style="margin-top:20px;--d:.08s">Отвечаем заранее</h2>
@@ -1115,7 +1140,7 @@ body{background:#F2F5F6;background-image:none}
 </section>
 
 <!-- ============ 8. ПРИЗЫВ ============ -->
-<section class="sec cta">
+<section class="sec cta dsh-ritm">
   <div class="cta__bg"></div>
   <div class="cta__veil"></div>
   <div class="wrap">
@@ -1429,5 +1454,89 @@ body{background:#F2F5F6;background-image:none}
   reformat();
 })();
 </script>
+<style id="dsh-rhythm-header">
+/* DSH: вертикальный ритм секций + единая компактная sticky-шапка 76-84px */
+html{scroll-padding-top:96px}
+:where(section[id],[id]){scroll-margin-top:96px !important}
+
+/* ритм секций */
+:where(section, .band, .sec, .section):not(:where([class*="hero"])){
+  padding-top:clamp(88px,9vw,148px) !important;
+  padding-bottom:clamp(88px,9vw,148px) !important;
+}
+:where(.band--paper + .band--paper, .band--green + .band--green){padding-top:clamp(88px,9vw,148px) !important}
+
+/* шапка */
+header,.top,.site-header,.header,.bar{
+  position:sticky !important;top:0 !important;z-index:1000 !important;
+  min-height:76px !important;height:auto !important;max-height:88px !important;
+  overflow:hidden !important;padding:0 !important;
+  display:flex !important;align-items:center !important;
+  background:#F6F2EC !important;color:#16120F !important;
+  border-bottom:1px solid rgba(22,18,15,.15) !important;
+  box-shadow:none !important;
+  -webkit-backdrop-filter:none !important;backdrop-filter:none !important;
+}
+header > *:not(:first-child){display:none !important}
+header > .wrap,header > div:first-of-type,.top__in,.hdr__in,.header__in,.bar__in{
+  max-width:1360px;width:100%;margin-inline:auto;
+  display:flex !important;flex-direction:row !important;flex-wrap:nowrap !important;
+  align-items:center !important;justify-content:space-between !important;gap:20px;
+  padding-block:14px !important;
+  min-height:0 !important;height:auto !important;max-height:none !important;
+}
+header nav,header [class*="nav"],header .menu{
+  display:flex !important;flex-direction:row !important;flex-wrap:nowrap !important;
+  align-items:center !important;gap:24px !important;margin:0 !important;padding:0 !important;
+  height:auto !important;font-size:13.5px !important;line-height:1.2 !important;
+}
+header nav a,header [class*="nav"] a,header [class*="menu"] a{
+  white-space:nowrap !important;font-size:13.5px !important;line-height:1.2 !important;
+  display:inline-block !important;
+}
+header .brand,header .logo,header [class*="brand"],header [class*="logo"]{
+  font-size:30px !important;line-height:1.05 !important;margin:0 !important;
+  white-space:nowrap !important;
+}
+header .brand span,header .logo small,header .logo span,
+header .brand small,header .logo em,header [class*="logo"] small,
+header [class*="brand"] span{
+  display:block !important;font-size:10.5px !important;line-height:1.15 !important;
+  letter-spacing:.14em !important;margin-top:3px !important;
+}
+header [class*="phone"],header .top__tel,header [class*="tel"]{
+  font-size:15.5px !important;white-space:nowrap !important;
+}
+header a,header .brand,header .logo,header [class*="phone"]{color:#16120F !important}
+header nav a,header [class*="nav"] a,header .nav{color:#6F675E !important}
+header a:hover,header nav a:hover{color:#B08968 !important}
+header .btn,header [class*="btn"]{
+  height:48px !important;min-height:48px !important;line-height:1 !important;
+  padding:0 22px !important;font-size:12px !important;white-space:nowrap !important;
+}
+body{overflow-x:clip !important}
+:where(main > section:first-of-type, body > section:first-of-type){
+  padding-top:clamp(28px,4vw,56px) !important;
+}
+
+@media (max-width:600px){
+  :where(section, .band, .sec, .section):not(:where([class*="hero"])){
+    padding-top:clamp(64px,10vw,96px) !important;
+    padding-bottom:clamp(64px,10vw,96px) !important;
+  }
+  header,.top,.site-header,.header,.bar{min-height:64px !important;max-height:68px !important;overflow:hidden !important;padding:0 !important}
+  header nav,header [class*="nav"],header .menu{display:none !important}
+  header > .wrap,header > div:first-of-type,.top__in,.hdr__in,.header__in,.bar__in{
+    padding-block:10px !important;gap:12px;
+    min-height:0 !important;height:auto !important;
+  }
+  header .brand,header .logo,header [class*="brand"],header [class*="logo"]{font-size:24px !important}
+  header .brand span,header .logo small,header .logo span,header [class*="brand"] span{font-size:9.5px !important}
+  header [class*="phone"]{font-size:14px !important}
+  header .btn,header [class*="btn"]{
+    height:42px !important;min-height:42px !important;padding:0 16px !important;font-size:11px !important;
+  }
+}
+</style>
 </body>
 </html>
