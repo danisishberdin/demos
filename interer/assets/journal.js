@@ -928,13 +928,24 @@ for(const button of [sound,quiet]){
  for(const event of ['pointerdown','input','pointerup'])control.addEventListener(event,reveal)
 }
 let tourIndex=0,layer=0,turn=0,clock,halted,oldTrack,hideTimer,full=false
+const touchTour=matchMedia('(pointer:coarse), (max-width:760px), (max-height:540px)')
+function hideTourControls(){
+ clearTimeout(hideTimer)
+ if(tour.open)tour.classList.add('idle')
+}
 function revealControls(){
  clearTimeout(hideTimer)
  tour.classList.remove('idle')
- if(tour.open&&!halted&&!reduced.matches)hideTimer=setTimeout(()=>{
-  if(!slider.matches(':active'))tour.classList.add('idle')
- },2500)
+ if(tour.open && (touchTour.matches||(!halted&&!reduced.matches))){
+  hideTimer=setTimeout(()=>{
+   if(tour.querySelector('input:active,button:active,select:active'))return
+   hideTourControls()
+  },touchTour.matches?1800:2500)
+ }
 }
+matchMedia('(orientation:landscape)').addEventListener('change',()=>{
+ if(tour.open && touchTour.matches)hideTourControls()
+})
 function schedule(){
  clearTimeout(clock)
  label(freeze,halted?'Продолжить':'Пауза',svg(halted?'play':'pause'))
@@ -992,7 +1003,23 @@ button(steps,'Следующий кадр',svg('next',26),()=>shiftTour(1))
 jump.onchange=()=>{tourIndex=order.indexOf(jump.value)*5;shiftTour(0);revealControls()}
 $('.leave').onclick=closeTour
 tour.oncancel=e=>{e.preventDefault();closeTour()}
-tour.onpointermove=tour.onpointerdown=tour.onpointerup=tour.onfocusin=revealControls
+tour.onfocusin=revealControls
+tour.onpointermove=tour.onpointerdown=tour.onpointerup=e=>{
+ if(!touchTour.matches||!e.target.closest('.screen'))revealControls()
+}
+let touchOrigin
+const photoSurface=tour.querySelector('.screen')
+photoSurface.addEventListener('pointerdown',e=>{
+ if(e.isPrimary&&touchTour.matches)touchOrigin=[e.clientX,e.clientY]
+})
+photoSurface.addEventListener('pointercancel',()=>{touchOrigin=null})
+photoSurface.addEventListener('pointerup',e=>{
+ if(!touchOrigin||!e.isPrimary)return
+ const distance=Math.hypot(e.clientX-touchOrigin[0],e.clientY-touchOrigin[1])
+ touchOrigin=null
+ if(distance<10 && tour.classList.contains('idle'))revealControls()
+ else hideTourControls()
+})
 tour.onkeydown=e=>{
  e.stopPropagation()
  revealControls()
