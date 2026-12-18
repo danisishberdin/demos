@@ -78,7 +78,7 @@ function roomBackground(selector,rooms){
  let visible=false,stopped=reduced.matches
  const control=button(section,'Пауза','',()=>{stopped=!stopped;sync()},'roomPause')
  function sync(){
-  layer.classList.toggle('running',visible&&!document.hidden&&!stopped&&!tour.open&&!scope.querySelector('details[open]'))
+  layer.classList.toggle('running',visible&&!document.hidden&&!stopped&&!scope.querySelector('details[open]'))
   label(control,stopped?'Включить смену фона':'Остановить смену фона',svg(stopped?'play':'pause',16))
  }
  function preference(){stopped=reduced.matches;sync()}
@@ -88,14 +88,12 @@ function roomBackground(selector,rooms){
  document.addEventListener('visibilitychange',sync)
  document.addEventListener('journalimmersive',sync)
  reduced.addEventListener('change',preference)
- tour.addEventListener('close',sync)
  sync()
  cleanups.push(()=>{
   observer.disconnect()
   document.removeEventListener('visibilitychange',sync)
   document.removeEventListener('journalimmersive',sync)
   reduced.removeEventListener('change',preference)
-  tour.removeEventListener('close',sync)
  })
 }
 function studioFilm(){
@@ -106,7 +104,7 @@ function studioFilm(){
  const pause=button(wrap,'Пауза','',()=>{hold=!hold;sync()},'roomPause')
  reel.onend=()=>{hold=true;sync()}
  function sync(){
-  const play=visible&&!hold&&!document.hidden&&!selection.open&&!tour.open
+  const play=visible&&!hold&&!document.hidden&&!selection.open
   if(play)reel.play()
   else reel.pause()
   reel.el.classList.toggle('running',play)
@@ -115,7 +113,7 @@ function studioFilm(){
  function preference(){hold=reduced.matches||!!navigator.connection?.saveData;sync()}
  const io=new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()})
  io.observe(wrap)
- const listeners=[[document,'visibilitychange',sync],[reduced,'change',preference],[tour,'close',sync],[document,'journalimmersive',sync],[$('.selection'),'close',sync]]
+ const listeners=[[document,'visibilitychange',sync],[reduced,'change',preference],[document,'journalimmersive',sync],[$('.selection'),'close',sync]]
  listeners.forEach(([el,event,fn])=>el.addEventListener(event,fn,{passive:true}))
  sync()
  cleanups.push(()=>{
@@ -212,13 +210,13 @@ function prepareSound(){
 applyGain(actualGain)
 function indicator(){
  const on=enabled&&!audio.muted&&volume>0
- for(const b of [sound,quiet]){
+ for(const b of [sound]){
   b.setAttribute('aria-pressed',String(on))
   b.title=on?'Выключить музыку':'Включить музыку'
   b.setAttribute('aria-label',b.title)
   b.querySelector('path:last-child').style.display=on?'none':''
  }
- for(const s of [level,slider]){
+ for(const s of [level]){
   s.step='.005'
   if(s.valueAsNumber!==volume)s.value=volume
   s.setAttribute('aria-valuetext',Math.round(volume*100)+' %')
@@ -303,9 +301,6 @@ function swipe(el,move){
   start=null
   if(Math.abs(dx)>Math.max(38,Math.abs(dy)*1.25))move(dx<0?1:-1)
  }
-}
-function enterButton(parent,key){
- return button(parent,'Погружение',svg('expand',19)+'Погружение',()=>openTour(key),'enterTour')
 }
 let current,heroPaused=reduced.matches
 const styleFrames=['Гостиная','Кухня и столовая','Спальня','Ванная','Детали']
@@ -454,7 +449,7 @@ function gallery(d,key,initial=0){
  }
  function restart(){
   clearTimeout(timer)
-  const running=!selection.open&&!paused&&visible&&!document.hidden&&!tour.open&&!film
+  const running=!selection.open&&!paused&&visible&&!document.hidden&&!film
   frame.classList.toggle('running',running)
   if(running)timer=setTimeout(()=>show(requested+1,true),home?5000:6800)
   const next=(pos+1)%count
@@ -500,7 +495,7 @@ function gallery(d,key,initial=0){
  if(home){
   const links=document.createElement('div');links.className='actions'
   links.innerHTML='<a href="#/" data-to="styles">Все стили '+svg('down',18)+'</a>'
-  enterButton(links);bar.append(links)
+  bar.append(links)
  }else{
   const strip=document.createElement('div')
   strip.className='strip'
@@ -565,7 +560,7 @@ function portfolio(){
 }
 const cleanups=[],clips=[]
 function updateClips(){
- const active=document.hidden||tour.open||selection.open?null:clips.filter(c=>c.visible&&!c.hold).sort((a,b)=>b.visible-a.visible)[0]
+ const active=document.hidden||selection.open?null:clips.filter(c=>c.visible&&!c.hold).sort((a,b)=>b.visible-a.visible)[0]
  for(const c of clips){
   const play=c===active
   if(c.playing===play)continue
@@ -735,7 +730,7 @@ function furnishing(){
   else v.pause()
  })
  observer.observe(section)
- const onHide=()=>{if(document.hidden||tour.open)v.pause()}
+ const onHide=()=>{if(document.hidden)v.pause()}
  document.addEventListener('visibilitychange',onHide);document.addEventListener('journalimmersive',onHide)
  cleanups.push(()=>{disposed=true;observer.disconnect()
   document.removeEventListener('visibilitychange',onHide);document.removeEventListener('journalimmersive',onHide);v.onerror=null;v.pause();v.removeAttribute('src');v.load()})
@@ -889,12 +884,12 @@ function decorate(restoring){
  if(overlay)overlay.classList.remove('lit')
  }
  function start(){
- if(cycle||reduced.matches||tour.open)return
+ if(cycle||reduced.matches)return
  releasePreview?.();releasePreview=()=>{stop();if(overlay)overlay.getAnimations().forEach(a=>a.finish())}
  if(!overlay){overlay=new Image();overlay.alt='';overlay.className='peek';crop.append(overlay)}
  const id=++seq
  async function flip(){
- if(document.hidden||tour.open||tile.getBoundingClientRect().bottom<0||tile.getBoundingClientRect().top>innerHeight)return stop()
+ if(document.hidden||tile.getBoundingClientRect().bottom<0||tile.getBoundingClientRect().top>innerHeight)return stop()
  if(overlay.classList.contains('lit')){overlay.classList.remove('lit');return}
  index=(index+1)%d.photos.length||1
  picture(overlay,d.photos[index],previewSize(crop))
@@ -908,15 +903,9 @@ function decorate(restoring){
  cleanups.push(stop)
  }
 }
-const tour=document.createElement('dialog')
-tour.className='theatre'
-tour.setAttribute('aria-label','Погружение')
-tour.innerHTML='<div class="topTour"><div class="jump"><select aria-label="Выбрать стиль">'+order.map((k,i)=>'<option value="'+k+'">'+pad(i+1)+'   '+catalog.style[k].name+'</option>').join('')+'</select></div><button class="leave" aria-label="Выйти из погружения">'+svg('close',26)+'</button></div><div class="screen"><img alt=""><img alt=""></div><div class="bottomTour"><small></small><div class="steps"></div><div class="mini"><button>'+sound.innerHTML.replace('id="slash"','')+'</button><input aria-label="Громкость музыки" type="range" min="0" max="1" step=".01"></div></div>'
-document.body.append(tour)
-const screens=[...tour.querySelectorAll('img')],steps=$('.steps'),jump=$('.jump select')
-const quiet=$('.mini button'),slider=$('.mini input')
-quiet.onclick=sound.onclick;slider.oninput=changeVolume;indicator()
-for(const button of [sound,quiet]){
+indicator()
+{
+ const button=sound
  let hide
  const reveal=()=>{
   clearTimeout(hide)
@@ -927,116 +916,8 @@ for(const button of [sound,quiet]){
  const control=button.parentElement.querySelector('input')
  for(const event of ['pointerdown','input','pointerup'])control.addEventListener(event,reveal)
 }
-let tourIndex=0,layer=0,turn=0,clock,halted,oldTrack,hideTimer,full=false
-const touchTour=matchMedia('(pointer:coarse), (max-width:760px), (max-height:540px)')
-function hideTourControls(){
- clearTimeout(hideTimer)
- if(tour.open)tour.classList.add('idle')
-}
-function revealControls(){
- clearTimeout(hideTimer)
- tour.classList.remove('idle')
- if(tour.open && (touchTour.matches||(!halted&&!reduced.matches))){
-  hideTimer=setTimeout(()=>{
-   if(tour.querySelector('input:active,button:active,select:active'))return
-   hideTourControls()
-  },touchTour.matches?1800:2500)
- }
-}
-matchMedia('(orientation:landscape)').addEventListener('change',()=>{
- if(tour.open && touchTour.matches)hideTourControls()
-})
-function schedule(){
- clearTimeout(clock)
- label(freeze,halted?'Продолжить':'Пауза',svg(halted?'play':'pause'))
- if(!halted&&tour.open&&!document.hidden)clock=setTimeout(()=>shiftTour(1),6800)
-}
-async function shiftTour(step){
- const id=++turn
- clearTimeout(clock)
- tourIndex=(tourIndex+step+order.length*5)%(order.length*5)
- const n=Math.floor(tourIndex/5),k=order[n],d=catalog.style[k],i=tourIndex%5
- const pic=screens[1-layer]
- picture(pic,d.photos[i])
- try{await pic.decode()}catch{if(id===turn)schedule();return}
- if(id!==turn||!tour.open)return
- tint(k,tour);pic.alt=d.name
- const first=!screens[layer].hasAttribute('src')
- screens[layer].className=first?'':'previous'
- pic.className=first?'front initial':'front';layer=1-layer
- jump.value=k
- selection.bind(selection.tourPin,d.photos[i])
- tour.style.setProperty('--tour-fill',((i+1)*20)+'%')
- for(const offset of [-1,1]){
-  const j=(tourIndex+offset+order.length*5)%(order.length*5)
-  const next=new Image()
-  next.fetchPriority='low';picture(next,catalog.style[order[Math.floor(j/5)]].photos[j%5])
- }
- tour.querySelector('small').textContent=pad(i+1)+' / 05'
- chooseMusic(d.track);schedule()
-}
-const tourViewport=document.querySelector('meta[name="viewport"]')
-const normalViewport=tourViewport.content
-function openTour(k){
- if(navigator.maxTouchPoints)tourViewport.content=normalViewport+',viewport-fit=cover'
- oldTrack=musicKey
- current.suspend()
- tourIndex=Math.max(0,order.indexOf(k))*5+(k?current.pos:0)
- halted=reduced.matches
- tour.showModal();document.dispatchEvent(new Event('journalimmersive'))
- document.body.classList.add('watching')
- if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{})
- updateClips();revealControls();shiftTour(0)
-}
-function closeTour(){
- if(!tour.open)return
- clearTimeout(clock);clearTimeout(hideTimer);turn++
- if(full&&document.fullscreenElement===document.documentElement)document.exitFullscreen().catch(()=>{})
- full=false;tour.close();tourViewport.content=normalViewport;document.body.classList.remove('watching')
- screens.forEach(p=>{p.className='';p.removeAttribute('srcset');p.removeAttribute('src')})
- chooseMusic(oldTrack)
- current.restart();updateClips()
-}
-button(steps,'Предыдущий кадр',svg('prev',26),()=>shiftTour(-1))
-const freeze=button(steps,'Пауза','',()=>{halted=!halted;schedule();revealControls()})
-button(steps,'Следующий кадр',svg('next',26),()=>shiftTour(1))
-jump.onchange=()=>{tourIndex=order.indexOf(jump.value)*5;shiftTour(0);revealControls()}
-$('.leave').onclick=closeTour
-tour.oncancel=e=>{e.preventDefault();closeTour()}
-tour.onfocusin=revealControls
-tour.onpointermove=tour.onpointerdown=tour.onpointerup=e=>{
- if(!touchTour.matches||!e.target.closest('.screen'))revealControls()
-}
-let touchOrigin
-const photoSurface=tour.querySelector('.screen')
-photoSurface.addEventListener('pointerdown',e=>{
- if(e.isPrimary&&touchTour.matches)touchOrigin=[e.clientX,e.clientY]
-})
-photoSurface.addEventListener('pointercancel',()=>{touchOrigin=null})
-photoSurface.addEventListener('pointerup',e=>{
- if(!touchOrigin||!e.isPrimary)return
- const distance=Math.hypot(e.clientX-touchOrigin[0],e.clientY-touchOrigin[1])
- touchOrigin=null
- if(distance<10 && tour.classList.contains('idle'))revealControls()
- else hideTourControls()
-})
-tour.onkeydown=e=>{
- e.stopPropagation()
- revealControls()
- if(e.key==='Escape'){e.preventDefault();closeTour();return}
- if(e.target===slider||e.target===jump)return
- if(e.key==='ArrowRight')shiftTour(1)
- if(e.key==='ArrowLeft')shiftTour(-1)
- if(e.code==='Space'){e.preventDefault();freeze.click()}
-}
-swipe($('.screen'),shiftTour)
-document.addEventListener('fullscreenchange',()=>{
- if(tour.open&&document.fullscreenElement===document.documentElement)full=true
- else if(full)closeTour()
-})
 document.addEventListener('visibilitychange',()=>{
- if(tour.open)schedule()
- if(document.hidden||tour.open)current.suspend()
+ if(document.hidden)current.suspend()
  else current.restart()
  updateClips()
 })
@@ -1074,11 +955,10 @@ let scrollFrame=0
 addEventListener('scroll',()=>{
  if(!scrollFrame)scrollFrame=requestAnimationFrame(()=>{scrollFrame=0;scrollState()})
  clearTimeout(saving)
- saving=setTimeout(()=>{if(!tour.open)savePosition()},150)
+ saving=setTimeout(()=>{savePosition()},150)
 },{passive:true})
 function render(state={},section){
  clearTimeout(saving)
- if(tour.open)closeTour()
  if(selection.open)selection.close()
  setMenu(false)
  current?.destroy()
@@ -1135,7 +1015,6 @@ function render(state={},section){
   root.style.setProperty('--display',titleFamily(d))
   const style=type==='style',q=d.quote
   root.innerHTML='<div class="row"><a href="#/" data-back>'+svg('prev',20)+'Назад</a><h1>'+d.name+'</h1></div><div class="folder '+(style?'series':'')+'"></div>'
-  if(style)enterButton($('.row'),key)
   const folder=$('.folder')
   folder.append(gallery(d,key,pos))
   if(type==='project'){
@@ -1210,8 +1089,7 @@ addEventListener('keydown',e=>{
 addEventListener('popstate',e=>render(e.state||{}))
 reduced.addEventListener('change',()=>{
  if(reduced.matches){
-  heroPaused=true;current.stop();halted=true;clips.forEach(c=>c.hold=true)
-  if(tour.open){schedule();revealControls()}
+  heroPaused=true;current.stop();clips.forEach(c=>c.hold=true)
   current.suspend();current.sync()
   current.sync();updateClips()
  }

@@ -39,9 +39,6 @@ function createSelection(){
   return b
  }
  function bind(b,path){b.dataset.fileId=path;refresh()}
- const tourPin=pin(tour.querySelector('.topTour'))
- tour.querySelector('.leave').before(tourPin)
- tourPin.hidden=true
  function open(view){
   setMenu(false)
   current.suspend()
@@ -158,7 +155,7 @@ function createSelection(){
   if(n)button(body,'Назад','← Назад',()=>quiz(answers.slice(0,-1)))
  }
  refresh()
- return {pin,tourPin,bind(b,path){if(b===tourPin)b.hidden=false;bind(b,path)},get open(){return panel.open},close(){panel.close()},attach(){
+ return {pin,bind,get open(){return panel.open},close(){panel.close()},attach(){
   const place=root.querySelector('#quiz .quizCopy')
   if(place)button(place,'Подобрать стиль','Подобрать стиль '+svg('open',16),()=>open(()=>quiz([])),'quizStart')
  }}

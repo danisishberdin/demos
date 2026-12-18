@@ -933,33 +933,5 @@ body>header,body>header.pinned{transition:padding .3s}
 :is(.player,.mini) input[type=range]{touch-action:none;width:148px}
 :is(.player,.mini) input[type=range]::-webkit-slider-thumb{width:16px;height:16px;margin-top:-7px}
 :is(.player,.mini) input[type=range]::-moz-range-thumb{width:16px;height:16px}
-/* A rotating phone keeps the photo behind both floating controls. */
-@media (pointer:coarse), (max-width:760px), (max-height:540px){
- body .theatre[open]{display:block;position:fixed;height:100vh;height:100dvh;width:100%;overscroll-behavior:none}
- .theatre .screen{position:absolute;inset:0;width:100%;height:100%;max-height:none;touch-action:pinch-zoom}
- .theatre .screen img{object-fit:cover;object-position:center}
- .theatre :is(.topTour,.bottomTour){
-  position:absolute;z-index:3;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));
-  padding:0;pointer-events:none
- }
- .theatre .topTour{top:max(8px,env(safe-area-inset-top))}
- .theatre .bottomTour{bottom:max(8px,env(safe-area-inset-bottom));grid-template-columns:1fr auto 1fr}
- .theatre :is(.jump,.leave,.steps,.mini,.bottomTour small){background:var(--accent);border-radius:24px}
- .theatre:not(.idle) :is(.jump,.leave,.steps,.mini){pointer-events:auto}
- .theatre .jump{padding-inline:15px;max-width:65%}
- .theatre .jump select{background:transparent}
- .theatre .bottomTour small{justify-self:start;padding:6px 12px}
- .theatre .bottomTour::before{top:auto;bottom:-6px}
-}
 
-@media (pointer:coarse), (max-width:760px), (max-height:540px){
- .theatre :is(.jump,.leave,.steps,.mini,.bottomTour small,.topTour .savePhoto){background:transparent;color:white;text-shadow:0 1px 4px #000;filter:drop-shadow(0 1px 3px #0009)}
- .theatre:not(.idle) .topTour .savePhoto{pointer-events:auto}
- .theatre.idle :is(.topTour,.bottomTour) *{pointer-events:none}
- .theatre .jump{padding:0;max-width:calc(100% - 112px)}
- .theatre .jump select{color:white;appearance:none;font:500 15px var(--ui);text-shadow:0 1px 4px #0009}
- .theatre .bottomTour small{padding:0;font-size:11px}
- .theatre .bottomTour::before{height:1px;background:#fffc}
- .theatre .steps svg,.theatre .leave svg,.theatre .mini svg{width:21px;height:21px}
- .theatre .screen{cursor:pointer;-webkit-tap-highlight-color:transparent}
-}
+@media(max-width:600px){.cover .actions a{display:inline-flex;font-size:14px}}
