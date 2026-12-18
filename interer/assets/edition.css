@@ -1,0 +1,24 @@
+#projects>h2{color:#fff5e6;margin:0 0 .7em;font-size:clamp(30px,5.1vw,80px);text-wrap:balance}
+#journal>#projects{border-top:0;padding-top:clamp(36px,5vw,88px)}
+#journal>#estimate{background:#eee7db;display:grid;grid-template-columns:45% 1fr;padding:0;color:#1b382e}
+#estimate>img{width:100%;height:100%;min-height:0;object-fit:cover}
+#estimate>div{align-self:center;padding:clamp(36px,6vw,112px) var(--g)}
+#estimate h2{font-size:clamp(34px,4.2vw,74px);margin:.35em 0;line-height:1.04;text-wrap:balance}
+#estimate p{max-width:48ch;line-height:1.65;margin:1.4em 0}
+.estimateLinks{display:flex;align-items:center;gap:12px 26px;flex-wrap:wrap}
+.estimateLinks a,#estimate button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;font-size:15px}
+#estimate form button,.estimateLinks button{background:#203c31;color:#fff8ec;padding:0 22px}
+#estimate form button:hover,.estimateLinks button:hover{background:#385645}
+#estimate dialog{position:fixed;inset:0;margin:auto;background:#faf6ed;color:#19392f;width:min(92vw,460px);height:fit-content;max-height:90dvh;padding:48px clamp(22px,4vw,44px) 32px;border:0;overflow:auto}
+#estimate dialog::backdrop{background:#15271f60}
+#estimate dialog>button{position:absolute;top:3px;right:4px;width:46px;font-size:26px}
+#estimate h3{font-size:32px}
+#estimate label{display:block;margin-top:18px}
+#estimate input{display:block;width:100%;background:transparent;color:inherit;font:inherit;font-size:16px;padding:10px 0;border:none;border-bottom:1px solid #948875}
+#estimate dialog p{font-size:14px}
+@media(max-width:780px){
+ #journal>#estimate{grid-template-columns:100%}
+ #estimate>img{height:clamp(180px,55vw,350px)}
+ #estimate>div{padding-inline:max(20px,var(--g))}
+}
+#journal>#estimate{margin-block:0}

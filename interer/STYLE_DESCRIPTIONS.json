@@ -1,0 +1,734 @@
+{
+  "version": 1,
+  "updated": "2026-12-18",
+  "rule": "цитаты только проверяемые; иначе quote=null и авторский текст студии",
+  "count": 34,
+  "styles": {
+    "contemporary": {
+      "name": "Современный",
+      "description": "Спокойная геометрия, тёплое дерево и камень, много рассеянного света. Цвета нейтральные, акценты точечные. Подходит тем, кто хочет жить в актуальном интерьере без моды на один сезон.",
+      "principle": "Сначала сценарии жизни и свет, потом мебель. Форма подчинена удобству, а не декору.",
+      "quote": {
+        "text": "Дом — это машина для жилья.",
+        "author": "Ле Корбюзье",
+        "source": "«К архитектуре», 1923"
+      },
+      "fallback_story": "Мы собираем современный интерьер вокруг света и пропорции: минимум лишних предметов, максимум тактильных материалов.",
+      "has_photos_now": true,
+      "photos_clean": 5,
+      "status": "ready",
+      "index_styles": [
+        "современный",
+        "современный лофт"
+      ],
+      "photos": [
+        "media/tours/contemporary-1.jpg",
+        "media/tours/contemporary-2.jpg",
+        "media/tours/contemporary-3.jpg",
+        "media/tours/contemporary-4.jpg",
+        "media/tours/contemporary-5.jpg"
+      ],
+      "thumbnail": "media/tours/contemporary-1.jpg"
+    },
+    "loft": {
+      "name": "Лофт",
+      "description": "Открытая планировка, кирпич и бетон, металл и грубое дерево. Большие окна, высокий потолок, коммуникации не прячут, а подчёркивают. Для тех, кому нужен воздух и характер.",
+      "principle": "Сохраняем индустриальную фактуру, но добавляем тепло, чтобы пространство не стало холодным.",
+      "quote": null,
+      "fallback_story": "Лофт держится на контрасте: жёсткие фактуры плюс мягкий свет и текстиль.",
+      "has_photos_now": true,
+      "photos_clean": 5,
+      "status": "ready",
+      "index_styles": [
+        "лофт",
+        "современный лофт"
+      ],
+      "photos": [
+        "media/tours/loft-1.jpg",
+        "media/tours/loft-2.jpg",
+        "media/tours/loft-3.jpg",
+        "media/tours/loft-4.jpg",
+        "media/tours/loft-5.jpg"
+      ],
+      "thumbnail": "media/tours/loft-1.jpg"
+    },
+    "minimalism": {
+      "name": "Минимализм",
+      "description": "Чистые плоскости, скрытые системы хранения, ровный свет. Палитра из двух-трёх цветов, материалы без пестроты. Для тех, кто устал от визуального шума.",
+      "principle": "Убираем всё, что не работает на сценарий. Каждый предмет должен иметь причину.",
+      "quote": {
+        "text": "Меньше — значит больше.",
+        "author": "Людвиг Мис ван дер Роэ",
+        "source": "широко документированное высказывание, без конкретной публикации"
+      },
+      "fallback_story": "Минимализм — это не пустота, а точность: меньше предметов, больше воздуха и света.",
+      "has_photos_now": true,
+      "photos_clean": 5,
+      "status": "ready",
+      "index_styles": [
+        "минимализм"
+      ],
+      "photos": [
+        "media/tours/minimalism-1.jpg",
+        "media/tours/minimalism-2.jpg",
+        "media/tours/minimalism-3.jpg",
+        "media/tours/minimalism-4.jpg",
+        "media/tours/minimalism-5.jpg"
+      ],
+      "thumbnail": "media/tours/minimalism-1.jpg"
+    },
+    "classic": {
+      "name": "Классика",
+      "description": "Симметрия, лепнина по делу, натуральное дерево и ткань, спокойные тёплые тона. Мебель с историей, но без музейности. Для тех, кто любит основательность.",
+      "principle": "Пропорции важнее декора. Декор появляется только там, где держит композицию.",
+      "quote": null,
+      "fallback_story": "Классика у нас про пропорцию и материал, а не про количество лепнины.",
+      "has_photos_now": true,
+      "photos_clean": 5,
+      "status": "ready",
+      "index_styles": [
+        "классика",
+        "классический"
+      ],
+      "photos": [
+        "media/tours/classic-1.jpg",
+        "media/tours/classic-2.jpg",
+        "media/tours/classic-3.jpg",
+        "media/tours/classic-4.jpg",
+        "media/tours/classic-5.jpg"
+      ],
+      "thumbnail": "media/tours/classic-1.jpg"
+    },
+    "artnouveau": {
+      "name": "Модерн",
+      "description": "Плавные линии, растительные мотивы, витражи и кованый металл. Мягкие переходы вместо прямых углов. Для тех, кто хочет интерьер с характером эпохи.",
+      "principle": "Линия ведёт форму: сначала рисунок, потом предметы.",
+      "quote": null,
+      "fallback_story": "Модерн любит текучие линии и ручную работу — здесь важна каждая деталь.",
+      "has_photos_now": true,
+      "photos_clean": 5,
+      "status": "ready",
+      "index_styles": [
+        "модерн"
+      ],
+      "photos": [
+        "media/tours/artnouveau-1.jpg",
+        "media/tours/artnouveau-2.jpg",
+        "media/tours/artnouveau-3.jpg",
+        "media/tours/artnouveau-4.jpg",
+        "media/tours/artnouveau-5.jpg"
+      ],
+      "thumbnail": "media/tours/artnouveau-1.jpg"
+    },
+    "neoclassic": {
+      "name": "Неоклассика",
+      "description": "Ясная сетка, тонкий профиль на стенах, светлые оттенки и латунь. Классические пропорции без тяжёлого декора. Для тех, кто хочет строго, но не сухо.",
+      "principle": "Держим симметрию и ритм, а декор сводим к линии и профилю.",
+      "quote": null,
+      "fallback_story": "Неоклассика — это дисциплина линий: спокойно, дорого, без избытка.",
+      "has_photos_now": true,
+      "photos_clean": 5,
+      "status": "ready",
+      "index_styles": [
+        "неоклассика"
+      ],
+      "photos": [
+        "media/tours/neoclassic-1.jpg",
+        "media/tours/neoclassic-2.jpg",
+        "media/tours/neoclassic-3.jpg",
+        "media/tours/neoclassic-4.jpg",
+        "media/tours/neoclassic-5.jpg"
+      ],
+      "thumbnail": "media/tours/neoclassic-1.jpg"
+    },
+    "artdeco": {
+      "name": "Ар-деко",
+      "description": "Геометрия, глянец, латунь, тёмное дерево и камень. Контрастные сочетания, декоративные светильники. Для тех, кто любит театральность.",
+      "principle": "Строим ритм из повторяющихся форм и дорогих материалов.",
+      "quote": null,
+      "fallback_story": "Ар-деко — про характер и блеск: смелые формы, но строгая геометрия.",
+      "has_photos_now": true,
+      "photos_clean": 5,
+      "status": "ready",
+      "index_styles": [
+        "ар-деко"
+      ],
+      "photos": [
+        "media/tours/artdeco-1.jpg",
+        "media/tours/artdeco-2.jpg",
+        "media/tours/artdeco-3.jpg",
+        "media/tours/artdeco-4.jpg",
+        "media/tours/artdeco-5.jpg"
+      ],
+      "thumbnail": "media/tours/artdeco-1.jpg"
+    },
+    "eco": {
+      "name": "Эко",
+      "description": "Натуральные материалы, неокрашенное дерево, лён и камень, много зелени. Спокойная природная палитра. Для тех, кто хочет жить ближе к природе.",
+      "principle": "Материалы с честной фактурой и минимум химии.",
+      "quote": null,
+      "fallback_story": "Эко — это про тактильность: дерево, лён, воздух и свет.",
+      "has_photos_now": true,
+      "photos_clean": 5,
+      "status": "ready",
+      "index_styles": [
+        "эко"
+      ],
+      "photos": [
+        "media/tours/eco-1.jpg",
+        "media/tours/eco-2.jpg",
+        "media/tours/eco-3.jpg",
+        "media/tours/eco-4.jpg",
+        "media/tours/eco-5.jpg"
+      ],
+      "thumbnail": "media/tours/eco-1.jpg"
+    },
+    "hitech": {
+      "name": "Хай-тек",
+      "description": "Стекло, металл, встроенная техника, скрытые двери и ровные линии. Свет как часть конструкции. Для тех, кто любит технологии.",
+      "principle": "Каждый элемент — часть системы. Ничего лишнего, всё работает.",
+      "quote": null,
+      "fallback_story": "Хай-тек у нас про инженерию: свет, техника и хранение спрятаны в конструкцию.",
+      "has_photos_now": true,
+      "photos_clean": 5,
+      "status": "ready",
+      "index_styles": [
+        "хай-тек"
+      ],
+      "photos": [
+        "media/tours/hitech-1.jpg",
+        "media/tours/hitech-2.jpg",
+        "media/tours/hitech-3.jpg",
+        "media/tours/hitech-4.jpg",
+        "media/tours/hitech-5.jpg"
+      ],
+      "thumbnail": "media/tours/hitech-1.jpg"
+    },
+    "industrial": {
+      "name": "Индустриальный",
+      "description": "Бетон, металл, открытые балки и трубы, грубая древесина. Мебель простая и тяжёлая. Для тех, кто любит честные материалы.",
+      "principle": "Показываем конструкцию, а не прячем её.",
+      "quote": null,
+      "fallback_story": "Индустриальный стиль — это честность материала: видно, из чего сделан дом.",
+      "has_photos_now": true,
+      "photos_clean": 5,
+      "status": "ready",
+      "index_styles": [
+        "индустриальный"
+      ],
+      "photos": [
+        "media/tours/industrial-1.jpg",
+        "media/tours/industrial-2.jpg",
+        "media/tours/industrial-3.jpg",
+        "media/tours/industrial-4.jpg",
+        "media/tours/industrial-5.jpg"
+      ],
+      "thumbnail": "media/tours/industrial-1.jpg"
+    },
+    "provence": {
+      "name": "Прованс",
+      "description": "Светлые оттенки, состаренное дерево, лёгкий текстиль, керамика и цветы. Мягкий свет, ощущение деревенского дома. Для тех, кто хочет тепла.",
+      "principle": "Простота и лёгкая небрежность вместо глянца.",
+      "quote": null,
+      "fallback_story": "Прованс — это свет и лёгкость: тёплые оттенки, натуральные ткани, живые детали.",
+      "has_photos_now": true,
+      "photos_clean": 5,
+      "status": "ready",
+      "index_styles": [
+        "прованс"
+      ],
+      "photos": [
+        "media/tours/provence-1.jpg",
+        "media/tours/provence-2.jpg",
+        "media/tours/provence-3.jpg",
+        "media/tours/provence-4.jpg",
+        "media/tours/provence-5.jpg"
+      ],
+      "thumbnail": "media/tours/provence-1.jpg"
+    },
+    "midcentury": {
+      "name": "Мид-сенчури",
+      "description": "Тонкие ножки, тёплое дерево, выразительные формы кресел, горчичные и оливковые акценты. Пропорции 1950–60-х. Для тех, кто любит ретро без старого.",
+      "principle": "Баланс формы и функции, характерная мебель как акцент.",
+      "quote": null,
+      "fallback_story": "Мид-сенчури — про силуэт: тонкая ножка, тёплое дерево, узнаваемые формы.",
+      "has_photos_now": true,
+      "photos_clean": 5,
+      "status": "ready",
+      "index_styles": [
+        "мид-сенчури"
+      ],
+      "photos": [
+        "media/tours/midcentury-1.jpg",
+        "media/tours/midcentury-2.jpg",
+        "media/tours/midcentury-3.jpg",
+        "media/tours/midcentury-4.jpg",
+        "media/tours/midcentury-5.jpg"
+      ],
+      "thumbnail": "media/tours/midcentury-1.jpg"
+    },
+    "scandi": {
+      "name": "Скандинавский",
+      "description": "Светлое дерево, белые поверхности, мягкий текстиль, минимум декора. Максимум света даже в пасмурный день. Для тех, кто ценит простоту и уют.",
+      "principle": "Свет и функциональность: каждая вещь нужна каждый день.",
+      "quote": null,
+      "fallback_story": "Скандинавский стиль держится на свете: светлые поверхности, дерево и ничего лишнего.",
+      "has_photos_now": true,
+      "photos_clean": 5,
+      "status": "ready",
+      "index_styles": [
+        "скандинавский"
+      ],
+      "photos": [
+        "media/tours/scandi-1.jpg",
+        "media/tours/scandi-2.jpg",
+        "media/tours/scandi-3.jpg",
+        "media/tours/scandi-4.jpg",
+        "media/tours/scandi-5.jpg"
+      ],
+      "thumbnail": "media/tours/scandi-1.jpg"
+    },
+    "japandi": {
+      "name": "Джапанди",
+      "description": "Смесь японской сдержанности и скандинавской мягкости: дерево, лён, керамика, низкая мебель. Приглушённая палитра, тишина в композиции. Для тех, кто хочет спокойствия.",
+      "principle": "Меньше предметов, но каждый — значимый. Пустота работает как материал.",
+      "quote": null,
+      "fallback_story": "Джапанди — это тишина: низкая мебель, натуральные материалы, ничего лишнего.",
+      "has_photos_now": true,
+      "photos_clean": 5,
+      "status": "ready",
+      "index_styles": [
+        "джапанди"
+      ],
+      "photos": [
+        "media/tours/japandi-1.jpg",
+        "media/tours/japandi-2.jpg",
+        "media/tours/japandi-3.jpg",
+        "media/tours/japandi-4.jpg",
+        "media/tours/japandi-5.jpg"
+      ],
+      "thumbnail": "media/tours/japandi-1.jpg"
+    },
+    "wabisabi": {
+      "name": "Ваби-саби",
+      "description": "Несовершенство как ценность: состаренные поверхности, ручная керамика, неровные фактуры. Приглушённые землистые оттенки. Для тех, кто устал от идеального глянца.",
+      "principle": "Красота в следах времени, а не в новизне.",
+      "quote": null,
+      "fallback_story": "Ваби-саби — про характер материала: следы времени делают интерьер живым.",
+      "has_photos_now": true,
+      "photos_clean": 5,
+      "status": "ready",
+      "index_styles": [
+        "ваби-саби"
+      ],
+      "photos": [
+        "media/tours/wabisabi-1.jpg",
+        "media/tours/wabisabi-2.jpg",
+        "media/tours/wabisabi-3.jpg",
+        "media/tours/wabisabi-4.jpg",
+        "media/tours/wabisabi-5.jpg"
+      ],
+      "thumbnail": "media/tours/wabisabi-1.jpg"
+    },
+    "boho": {
+      "name": "Бохо",
+      "description": "Смешение фактур и культур: текстиль, плетение, керамика, растения. Тёплая палитра, много слоёв. Для тех, кто любит живое и нестрогое.",
+      "principle": "Слои и сочетания, но с одним объединяющим цветом.",
+      "quote": null,
+      "fallback_story": "Бохо — это слои: текстиль, дерево, зелень и вещи с историей.",
+      "has_photos_now": true,
+      "photos_clean": 5,
+      "status": "ready",
+      "index_styles": [
+        "бохо"
+      ],
+      "photos": [
+        "media/tours/boho-1.jpg",
+        "media/tours/boho-2.jpg",
+        "media/tours/boho-3.jpg",
+        "media/tours/boho-4.jpg",
+        "media/tours/boho-5.jpg"
+      ],
+      "thumbnail": "media/tours/boho-1.jpg"
+    },
+    "bohochic": {
+      "name": "Бохо-шик",
+      "description": "Бохо, собранное аккуратно: дорогие ткани, латунь, глубокие цвета, продуманные акценты. Для тех, кто хочет свободу, но без хаоса.",
+      "principle": "Свобода фактур внутри строгой палитры.",
+      "quote": null,
+      "fallback_story": "Бохо-шик — это когда свобода выглядит дорого: ткань, металл и продуманный цвет.",
+      "has_photos_now": true,
+      "photos_clean": 5,
+      "status": "ready",
+      "index_styles": [
+        "бохо-шик"
+      ],
+      "photos": [
+        "media/tours/bohochic-1.jpg",
+        "media/tours/bohochic-2.jpg",
+        "media/tours/bohochic-3.jpg",
+        "media/tours/bohochic-4.jpg",
+        "media/tours/bohochic-5.jpg"
+      ],
+      "thumbnail": "media/tours/bohochic-1.jpg"
+    },
+    "chalet": {
+      "name": "Шале",
+      "description": "Массивное дерево, камень, тёплый свет, шерсть и кожа. Ощущение горного дома. Для тех, кто хочет тепла и основательности.",
+      "principle": "Материалы крупные и честные, свет тёплый и низкий.",
+      "quote": null,
+      "fallback_story": "Шале — это тепло камня и дерева: тяжёлые материалы и мягкий свет.",
+      "has_photos_now": true,
+      "photos_clean": 5,
+      "status": "ready",
+      "index_styles": [
+        "шале"
+      ],
+      "photos": [
+        "media/tours/chalet-1.jpg",
+        "media/tours/chalet-2.jpg",
+        "media/tours/chalet-3.jpg",
+        "media/tours/chalet-4.jpg",
+        "media/tours/chalet-5.jpg"
+      ],
+      "thumbnail": "media/tours/chalet-1.jpg"
+    },
+    "mediterranean": {
+      "name": "Средиземноморский",
+      "description": "Побеленные стены, терракота, дерево, лён и много солнца. Простые формы, открытые проёмы. Для тех, кто хочет юга.",
+      "principle": "Свет и воздух важнее декора; цвет — природный.",
+      "quote": null,
+      "fallback_story": "Средиземноморский стиль — это свет: белые стены, тёплая керамика, лёгкие ткани.",
+      "has_photos_now": true,
+      "photos_clean": 5,
+      "status": "ready",
+      "index_styles": [
+        "средиземноморский"
+      ],
+      "photos": [
+        "media/tours/mediterranean-1.jpg",
+        "media/tours/mediterranean-2.jpg",
+        "media/tours/mediterranean-3.jpg",
+        "media/tours/mediterranean-4.jpg",
+        "media/tours/mediterranean-5.jpg"
+      ],
+      "thumbnail": "media/tours/mediterranean-1.jpg"
+    },
+    "country": {
+      "name": "Кантри",
+      "description": "Дерево, лён, простая мебель, клетка и лёгкая состаренность. Домашний, уютный, немного наивный. Для тех, кто хочет тепла и простоты.",
+      "principle": "Простота и ремонтопригодность: всё должно жить долго.",
+      "quote": null,
+      "fallback_story": "Кантри — про дом, в котором удобно жить: простое дерево, лён и тепло.",
+      "has_photos_now": true,
+      "photos_clean": 5,
+      "status": "ready",
+      "index_styles": [
+        "кантри"
+      ],
+      "photos": [
+        "media/tours/country-1.jpg",
+        "media/tours/country-2.jpg",
+        "media/tours/country-3.jpg",
+        "media/tours/country-4.jpg",
+        "media/tours/country-5.jpg"
+      ],
+      "thumbnail": "media/tours/country-1.jpg"
+    },
+    "victorian": {
+      "name": "Викторианский",
+      "description": "Плотные цвета, обои с рисунком, резное дерево, камин и витражи. Много деталей и симметрия. Для тех, кто любит историю.",
+      "principle": "Декор как рассказ: детали складываются в эпоху.",
+      "quote": null,
+      "fallback_story": "Викторианский стиль — это плотность деталей: дерево, ткань, рисунок.",
+      "has_photos_now": true,
+      "photos_clean": 5,
+      "status": "ready",
+      "index_styles": [
+        "викторианский"
+      ],
+      "photos": [
+        "media/tours/victorian-1.jpg",
+        "media/tours/victorian-2.jpg",
+        "media/tours/victorian-3.jpg",
+        "media/tours/victorian-4.jpg",
+        "media/tours/victorian-5.jpg"
+      ],
+      "thumbnail": "media/tours/victorian-1.jpg"
+    },
+    "empire": {
+      "name": "Ампир",
+      "description": "Торжественная симметрия, колонны, золочёные акценты, тяжёлые ткани. Тёмное дерево и камень. Для тех, кто хочет парадности.",
+      "principle": "Порядок и иерархия: ось, симметрия, крупный масштаб.",
+      "quote": null,
+      "fallback_story": "Ампир — про масштаб и порядок: ось, симметрия и тяжёлые материалы.",
+      "has_photos_now": true,
+      "photos_clean": 5,
+      "status": "ready",
+      "index_styles": [
+        "ампир"
+      ],
+      "photos": [
+        "media/tours/empire-1.jpg",
+        "media/tours/empire-2.jpg",
+        "media/tours/empire-3.jpg",
+        "media/tours/empire-4.jpg",
+        "media/tours/empire-5.jpg"
+      ],
+      "thumbnail": "media/tours/empire-1.jpg"
+    },
+    "baroque": {
+      "name": "Барокко",
+      "description": "Драматичный свет, кривые линии, богатый текстиль, позолота и лепнина. Контраст света и тени. Для тех, кто любит эффект.",
+      "principle": "Движение и свет важнее плоскости.",
+      "quote": null,
+      "fallback_story": "Барокко — это свет и движение: кривые линии, глубокие тени, богатая ткань.",
+      "has_photos_now": true,
+      "photos_clean": 5,
+      "status": "ready",
+      "index_styles": [
+        "барокко"
+      ],
+      "photos": [
+        "media/tours/baroque-1.jpg",
+        "media/tours/baroque-2.jpg",
+        "media/tours/baroque-3.jpg",
+        "media/tours/baroque-4.jpg",
+        "media/tours/baroque-5.jpg"
+      ],
+      "thumbnail": "media/tours/baroque-1.jpg"
+    },
+    "rococo": {
+      "name": "Рококо",
+      "description": "Лёгкость, пастель, тонкая резьба, асимметрия и обилие света. Меньше масштаба, больше изящества. Для тех, кто любит утончённость.",
+      "principle": "Изящество деталей важнее монументальности.",
+      "quote": null,
+      "fallback_story": "Рококо — про лёгкость: пастель, тонкая линия и много света.",
+      "has_photos_now": true,
+      "photos_clean": 5,
+      "status": "ready",
+      "index_styles": [
+        "рококо"
+      ],
+      "photos": [
+        "media/tours/rococo-1.jpg",
+        "media/tours/rococo-2.jpg",
+        "media/tours/rococo-3.jpg",
+        "media/tours/rococo-4.jpg",
+        "media/tours/rococo-5.jpg"
+      ],
+      "thumbnail": "media/tours/rococo-1.jpg"
+    },
+    "colonial": {
+      "name": "Колониальный",
+      "description": "Тёмное дерево, ротанг, хлопок, вентиляторы и открытые веранды. Смесь европейского и местного. Для тех, кто хочет атмосферу путешествий.",
+      "principle": "Климат диктует форму: тень, воздух, натуральные материалы.",
+      "quote": null,
+      "fallback_story": "Колониальный стиль — это воздух и тень: дерево, ротанг, лёгкие ткани.",
+      "has_photos_now": true,
+      "photos_clean": 5,
+      "status": "ready",
+      "index_styles": [
+        "колониальный"
+      ],
+      "photos": [
+        "media/tours/colonial-1.jpg",
+        "media/tours/colonial-2.jpg",
+        "media/tours/colonial-3.jpg",
+        "media/tours/colonial-4.jpg",
+        "media/tours/colonial-5.jpg"
+      ],
+      "thumbnail": "media/tours/colonial-1.jpg"
+    },
+    "moroccan": {
+      "name": "Марокканский",
+      "description": "Тёплая терракота, мозаика, резное дерево, арки и текстиль. Глубокие цвета и узоры. Для тех, кто любит восточный характер.",
+      "principle": "Узор и ремесло как основа декора.",
+      "quote": null,
+      "fallback_story": "Марокканский стиль — это ремесло: мозаика, резьба, тёплые цвета.",
+      "has_photos_now": true,
+      "photos_clean": 5,
+      "status": "ready",
+      "index_styles": [
+        "марокканский"
+      ],
+      "photos": [
+        "media/tours/moroccan-1.jpg",
+        "media/tours/moroccan-2.jpg",
+        "media/tours/moroccan-3.jpg",
+        "media/tours/moroccan-4.jpg",
+        "media/tours/moroccan-5.jpg"
+      ],
+      "thumbnail": "media/tours/moroccan-1.jpg"
+    },
+    "ethnic": {
+      "name": "Этнический",
+      "description": "Ремесленные предметы, натуральные ткани, орнаменты и тёплая палитра. Смешение культур без буквальной копии. Для тех, кто хочет индивидуальности.",
+      "principle": "Подлинные вещи вместо декоративных имитаций.",
+      "quote": null,
+      "fallback_story": "Этнический стиль — про ручную работу и вещи с историей.",
+      "has_photos_now": true,
+      "photos_clean": 5,
+      "status": "ready",
+      "index_styles": [
+        "этнический"
+      ],
+      "photos": [
+        "media/tours/ethnic-1.jpg",
+        "media/tours/ethnic-2.jpg",
+        "media/tours/ethnic-3.jpg",
+        "media/tours/ethnic-4.jpg",
+        "media/tours/ethnic-5.jpg"
+      ],
+      "thumbnail": "media/tours/ethnic-1.jpg"
+    },
+    "fusion": {
+      "name": "Фьюжн",
+      "description": "Соединение несовместимого: классика с лофтом, винтаж с современным. Единая палитра удерживает композицию. Для тех, кто не хочет выбирать один стиль.",
+      "principle": "Один объединяющий принцип — цвет, материал или свет.",
+      "quote": null,
+      "fallback_story": "Фьюжн — это когда разные вещи живут вместе благодаря палитре и свету.",
+      "has_photos_now": true,
+      "photos_clean": 5,
+      "status": "ready",
+      "index_styles": [
+        "фьюжн"
+      ],
+      "photos": [
+        "media/tours/fusion-1.jpg",
+        "media/tours/fusion-2.jpg",
+        "media/tours/fusion-3.jpg",
+        "media/tours/fusion-4.jpg",
+        "media/tours/fusion-5.jpg"
+      ],
+      "thumbnail": "media/tours/fusion-1.jpg"
+    },
+    "retro": {
+      "name": "Ретро",
+      "description": "Формы 1960–70-х: скругления, пластик, яркие акценты, ковры с рисунком. Настроение эпохи без музейности. Для тех, кто любит характер.",
+      "principle": "Силуэт и цвет важнее материала.",
+      "quote": null,
+      "fallback_story": "Ретро — это силуэт: скругления, цвет и настроение эпохи.",
+      "has_photos_now": true,
+      "photos_clean": 5,
+      "status": "ready",
+      "index_styles": [
+        "ретро"
+      ],
+      "photos": [
+        "media/tours/retro-1.jpg",
+        "media/tours/retro-2.jpg",
+        "media/tours/retro-3.jpg",
+        "media/tours/retro-4.jpg",
+        "media/tours/retro-5.jpg"
+      ],
+      "thumbnail": "media/tours/retro-1.jpg"
+    },
+    "vintage": {
+      "name": "Винтаж",
+      "description": "Вещи с историей: состаренное дерево, латунь, ткань с рисунком, восстановленная мебель. Тёплая палитра. Для тех, кто любит не новое.",
+      "principle": "Подлинность важнее идеального состояния.",
+      "quote": null,
+      "fallback_story": "Винтаж — про вещи с биографией: их не прячут, а ставят в центр.",
+      "has_photos_now": true,
+      "photos_clean": 5,
+      "status": "ready",
+      "index_styles": [
+        "винтаж"
+      ],
+      "photos": [
+        "media/tours/vintage-1.jpg",
+        "media/tours/vintage-2.jpg",
+        "media/tours/vintage-3.jpg",
+        "media/tours/vintage-4.jpg",
+        "media/tours/vintage-5.jpg"
+      ],
+      "thumbnail": "media/tours/vintage-1.jpg"
+    },
+    "biophilic": {
+      "name": "Биофильный",
+      "description": "Растения как часть конструкции, естественный свет, дерево и камень, вид на зелень. Много воздуха. Для тех, кто хочет жить в саду.",
+      "principle": "Природа внутри — не декор, а структура пространства.",
+      "quote": null,
+      "fallback_story": "Биофильный интерьер — это свет, зелень и натуральные материалы в основе.",
+      "has_photos_now": true,
+      "photos_clean": 5,
+      "status": "ready",
+      "index_styles": [
+        "биофильный"
+      ],
+      "photos": [
+        "media/tours/biophilic-1.jpg",
+        "media/tours/biophilic-2.jpg",
+        "media/tours/biophilic-3.jpg",
+        "media/tours/biophilic-4.jpg",
+        "media/tours/biophilic-5.jpg"
+      ],
+      "thumbnail": "media/tours/biophilic-1.jpg"
+    },
+    "constructivism": {
+      "name": "Конструктивизм",
+      "description": "Геометрия, открытая конструкция, аскетичная палитра, функциональные формы. Ничего декоративного. Для тех, кто любит графичность.",
+      "principle": "Функция определяет форму, конструкция открыта.",
+      "quote": null,
+      "fallback_story": "Конструктивизм — это графика: чистые формы, открытая конструкция, минимум цвета.",
+      "has_photos_now": true,
+      "photos_clean": 5,
+      "status": "ready",
+      "index_styles": [
+        "конструктивизм"
+      ],
+      "photos": [
+        "media/tours/constructivism-1.jpg",
+        "media/tours/constructivism-2.jpg",
+        "media/tours/constructivism-3.jpg",
+        "media/tours/constructivism-4.jpg",
+        "media/tours/constructivism-5.jpg"
+      ],
+      "thumbnail": "media/tours/constructivism-1.jpg"
+    },
+    "steampunk": {
+      "name": "Стимпанк",
+      "description": "Металл, латунь, кожа, открытые механизмы и тёплые лампы. Театрально, но с уважением к ремеслу. Для тех, кто хочет характер.",
+      "principle": "Ремесло и механика как эстетика.",
+      "quote": null,
+      "fallback_story": "Стимпанк — это металл и ремесло: латунь, кожа, тёплый свет.",
+      "has_photos_now": true,
+      "photos_clean": 5,
+      "status": "ready",
+      "index_styles": [
+        "стимпанк"
+      ],
+      "photos": [
+        "media/tours/steampunk-1.jpg",
+        "media/tours/steampunk-2.jpg",
+        "media/tours/steampunk-3.jpg",
+        "media/tours/steampunk-4.jpg",
+        "media/tours/steampunk-5.jpg"
+      ],
+      "thumbnail": "media/tours/steampunk-1.jpg"
+    },
+    "tropical": {
+      "name": "Тропический",
+      "description": "Бамбук, ротанг, крупные растения, светлые ткани и глубокие зелёные акценты. Ощущение влажного тепла. Для тех, кто хочет юга и воздуха.",
+      "principle": "Материалы и зелень задают климат помещения.",
+      "quote": null,
+      "fallback_story": "Тропический стиль — это зелень и лёгкие материалы: бамбук, ротанг, воздух.",
+      "has_photos_now": true,
+      "photos_clean": 5,
+      "status": "ready",
+      "index_styles": [
+        "тропический"
+      ],
+      "photos": [
+        "media/tours/tropical-1.jpg",
+        "media/tours/tropical-2.jpg",
+        "media/tours/tropical-3.jpg",
+        "media/tours/tropical-4.jpg",
+        "media/tours/tropical-5.jpg"
+      ],
+      "thumbnail": "media/tours/tropical-1.jpg"
+    }
+  },
+  "quote_rule_note": "Модерн = Art Nouveau (1890–1910), не модернизм. Цитаты модернистов к нему не применяются."
+}

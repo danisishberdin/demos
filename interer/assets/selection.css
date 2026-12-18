@@ -1,0 +1,44 @@
+.libraryButton{position:relative;margin-left:auto}
+header .libraryButton+.player{margin-left:4px}
+.libraryButton span{position:absolute;top:2px;right:0;font:500 10px var(--ui)}
+.savePhoto[hidden]{display:none}
+.savePhoto[aria-pressed=true] svg{fill:currentColor}
+.frame>.savePhoto,.pickWrap>.savePhoto{position:absolute;right:14px;top:14px;z-index:5;background:#f6f2ec;color:#19392f}
+.savePhoto[aria-pressed=true]:not(.topTour button){background:#19392f;color:#f6f2ec}
+.topTour .savePhoto{margin-left:auto}
+.quizStart{font:500 14px var(--ui);gap:10px;border-bottom:1px solid var(--copper);margin-top:8px}
+body:has(.selection[open]){overflow:hidden}
+.selection{padding:0;border:0;width:min(980px,94vw);max-width:100%;max-height:92dvh;background:#f6f2ec;color:#19392f;--accent:#19392f;--ink:#191711;--paper:#f6f2ec;overscroll-behavior:contain}
+.selection::backdrop{background:#12221ed9}
+.selectionBar{display:flex;align-items:center;justify-content:space-between;padding:6px 4%;position:sticky;top:0;background:#f6f2ec;z-index:6;border-bottom:1px solid #19392f30}
+.selectionBody{padding:24px 4% 32px}
+.selection h2{font:500 clamp(31px,4vw,48px)/1.07 var(--serif);margin-bottom:20px;outline:none}
+.selection p{max-width:60ch;margin-bottom:16px}
+.picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px;margin-block:18px}
+.pickWrap{position:relative}
+.pick{display:block;width:100%;height:auto;text-align:left}
+.pick img{width:100%;aspect-ratio:1.9;object-fit:cover;display:block;margin-bottom:9px}
+.choices img{height:clamp(128px,24dvh,250px)}
+.pick span{font:500 23px/1.1 var(--serif)}
+.pickWrap small{margin-top:6px;letter-spacing:.07em}
+.matches{grid-template-columns:repeat(3,minmax(0,1fr))}
+.matches img{aspect-ratio:1}
+.pickActions{display:flex;gap:8px 26px;flex-wrap:wrap}
+.pickActions button{border-bottom:1px solid var(--copper);font-size:14px}
+.selection textarea{width:100%;min-height:160px;margin-top:12px}
+@media(max-width:620px){
+ .selection{width:100vw;max-height:100dvh;height:100dvh;margin:0}
+ .selectionBody{padding:22px 16px}
+ .picks:not(.choices){grid-template-columns:1fr}
+ .picks{gap:20px 10px}
+ .choices img{height:clamp(124px,24dvh,218px);aspect-ratio:auto}
+ .choices .pick span{font:500 14px/1.3 var(--ui)}
+ .matches img{aspect-ratio:1.55}
+ .frame>.savePhoto,.pickWrap>.savePhoto{right:7px;top:7px}
+ .quizStart{font-size:12px}
+ header .libraryButton+.player{margin-left:0}
+ header #menu{margin-left:0}
+}
+@media(max-width:360px){header .brand{font-size:25px;gap:5px}}
+
+.pickWrap .matchNotes{font:400 14px/1.5 var(--ui);letter-spacing:0;text-transform:none;color:#544336}

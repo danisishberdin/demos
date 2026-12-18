@@ -1,0 +1,6277 @@
+{
+  "generated": "2026-12-18",
+  "source": "vision по контактным листам",
+  "count": 617,
+  "items": {
+    "n1-01.jpg": {
+      "type": "кабинет",
+      "style": "классика",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/n1-01.jpg",
+      "selected": false
+    },
+    "n1-02.jpg": {
+      "type": "деталь",
+      "style": "неоклассика",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/n1-02.jpg",
+      "selected": true
+    },
+    "n1-03.jpg": {
+      "type": "деталь",
+      "style": "классика",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/n1-03.jpg",
+      "selected": true
+    },
+    "n1-04.jpg": {
+      "type": "гостиная",
+      "style": "классика",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/n1-04.jpg",
+      "selected": false
+    },
+    "n2-01.jpg": {
+      "type": "кухня",
+      "style": "модерн",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/n2-01.jpg",
+      "selected": false
+    },
+    "n2-02.jpg": {
+      "type": "гостиная",
+      "style": "минимализм",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/n2-02.jpg",
+      "selected": true
+    },
+    "n2-03.jpg": {
+      "type": "гостиная",
+      "style": "модерн",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/n2-03.jpg",
+      "selected": true
+    },
+    "n2-04.jpg": {
+      "type": "гостиная",
+      "style": "минимализм",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/n2-04.jpg",
+      "selected": true
+    },
+    "n2-05.jpg": {
+      "type": "санузел",
+      "style": "ар-деко",
+      "tone": "яркий",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/n2-05.jpg",
+      "selected": false
+    },
+    "n2-06.jpg": {
+      "type": "кухня",
+      "style": "модерн",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/n2-06.jpg",
+      "selected": true
+    },
+    "p1-01.jpg": {
+      "type": "гостиная",
+      "style": "классика",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/p1-01.jpg",
+      "selected": false
+    },
+    "p1-02.jpg": {
+      "type": "гостиная",
+      "style": "неоклассика",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/p1-02.jpg",
+      "selected": false
+    },
+    "p1-03.jpg": {
+      "type": "гостиная",
+      "style": "классика",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/p1-03.jpg",
+      "selected": false
+    },
+    "p2-01.jpg": {
+      "type": "гостиная",
+      "style": "минимализм",
+      "tone": "яркий",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/p2-01.jpg",
+      "selected": true
+    },
+    "p2-02.jpg": {
+      "type": "спальня",
+      "style": "минимализм",
+      "tone": "яркий",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/p2-02.jpg",
+      "selected": true
+    },
+    "p2-03.jpg": {
+      "type": "спальня",
+      "style": "модерн",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/p2-03.jpg",
+      "selected": false
+    },
+    "p2-04.jpg": {
+      "type": "переговорная",
+      "style": "современный",
+      "tone": "тёмный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "path": "img/p2-04.jpg",
+      "selected": false
+    },
+    "p2-05.jpg": {
+      "type": "кабинет",
+      "style": "современный",
+      "tone": "тёмный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "path": "img/p2-05.jpg",
+      "selected": false
+    },
+    "p2-06.jpg": {
+      "type": "зона отдыха",
+      "style": "современный",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/p2-06.jpg",
+      "selected": true
+    },
+    "p3-01.jpg": {
+      "type": "кладовая",
+      "style": "минимализм",
+      "tone": "яркий",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/p3-01.jpg",
+      "selected": false
+    },
+    "p3-02.jpg": {
+      "type": "зона отдыха",
+      "style": "лофт",
+      "tone": "яркий",
+      "marks": "надпись или знак",
+      "clean": false,
+      "bg_ok": false,
+      "path": "img/p3-02.jpg",
+      "selected": false
+    },
+    "p3-03.jpg": {
+      "type": "рабочее место",
+      "style": "лофт",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/p3-03.jpg",
+      "selected": false
+    },
+    "p3-04.jpg": {
+      "type": "переговорная",
+      "style": "лофт",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/p3-04.jpg",
+      "selected": false
+    },
+    "p3-05.jpg": {
+      "type": "опенспейс",
+      "style": "лофт",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/p3-05.jpg",
+      "selected": false
+    },
+    "p3-06.jpg": {
+      "type": "опенспейс",
+      "style": "лофт",
+      "tone": "средний",
+      "marks": "надпись или знак",
+      "clean": false,
+      "bg_ok": false,
+      "path": "img/p3-06.jpg",
+      "selected": false
+    },
+    "p3-07.jpg": {
+      "type": "коридор",
+      "style": "лофт",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/p3-07.jpg",
+      "selected": false
+    },
+    "p3-08.jpg": {
+      "type": "переговорная",
+      "style": "лофт",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/p3-08.jpg",
+      "selected": false
+    },
+    "p3-09.jpg": {
+      "type": "коридор",
+      "style": "лофт",
+      "tone": "средний",
+      "marks": "надпись или знак",
+      "clean": false,
+      "bg_ok": false,
+      "path": "img/p3-09.jpg",
+      "selected": false
+    },
+    "p4-01.jpg": {
+      "type": "кабинет",
+      "style": "современный",
+      "tone": "яркий",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/p4-01.jpg",
+      "selected": false
+    },
+    "p4-02.jpg": {
+      "type": "кабинет руководителя",
+      "style": "современный",
+      "tone": "средний",
+      "marks": "надпись или знак",
+      "clean": false,
+      "bg_ok": false,
+      "path": "img/p4-02.jpg",
+      "selected": false
+    },
+    "p4-03.jpg": {
+      "type": "кабинет",
+      "style": "современный",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/p4-03.jpg",
+      "selected": false
+    },
+    "p4-04.jpg": {
+      "type": "кабинет",
+      "style": "современный",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/p4-04.jpg",
+      "selected": true
+    },
+    "p4-05.jpg": {
+      "type": "кабинет",
+      "style": "современный лофт",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/p4-05.jpg",
+      "selected": false
+    },
+    "p4-06.jpg": {
+      "type": "кабинет",
+      "style": "минимализм",
+      "tone": "яркий",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/p4-06.jpg",
+      "selected": true
+    },
+    "p4-07.jpg": {
+      "type": "кабинет",
+      "style": "современный лофт",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/p4-07.jpg",
+      "selected": true
+    },
+    "p4-08.jpg": {
+      "type": "кабинет",
+      "style": "современный лофт",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/p4-08.jpg",
+      "selected": true
+    },
+    "p4-09.jpg": {
+      "type": "кабинет",
+      "style": "современный лофт",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/p4-09.jpg",
+      "selected": false
+    },
+    "q1-01.jpg": {
+      "type": "кладовая",
+      "style": "технический",
+      "tone": "яркий",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/q1-01.jpg",
+      "selected": false
+    },
+    "q1-02.jpg": {
+      "type": "зона отдыха",
+      "style": "лофт",
+      "tone": "средний",
+      "marks": "надпись или знак",
+      "clean": false,
+      "bg_ok": false,
+      "path": "img/q1-02.jpg",
+      "selected": false
+    },
+    "q1-03.jpg": {
+      "type": "офис",
+      "style": "лофт",
+      "tone": "яркий",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/q1-03.jpg",
+      "selected": false
+    },
+    "q1-04.jpg": {
+      "type": "переговорная",
+      "style": "лофт",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/q1-04.jpg",
+      "selected": false
+    },
+    "q1-05.jpg": {
+      "type": "опенспейс",
+      "style": "лофт",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/q1-05.jpg",
+      "selected": false
+    },
+    "q1-06.jpg": {
+      "type": "опенспейс",
+      "style": "лофт",
+      "tone": "яркий",
+      "marks": "надпись или знак",
+      "clean": false,
+      "bg_ok": false,
+      "path": "img/q1-06.jpg",
+      "selected": false
+    },
+    "q1-07.jpg": {
+      "type": "коридор",
+      "style": "лофт",
+      "tone": "яркий",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/q1-07.jpg",
+      "selected": false
+    },
+    "q1-08.jpg": {
+      "type": "столовая",
+      "style": "лофт",
+      "tone": "яркий",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/q1-08.jpg",
+      "selected": false
+    },
+    "q1-09.jpg": {
+      "type": "коридор",
+      "style": "лофт",
+      "tone": "яркий",
+      "marks": "надпись или знак",
+      "clean": false,
+      "bg_ok": false,
+      "path": "img/q1-09.jpg",
+      "selected": false
+    },
+    "q2-01.jpg": {
+      "type": "ресепшн",
+      "style": "современный",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/q2-01.jpg",
+      "selected": false
+    },
+    "q2-02.jpg": {
+      "type": "кабинет руководителя",
+      "style": "современная классика",
+      "tone": "тёмный",
+      "marks": "надпись или знак",
+      "clean": false,
+      "bg_ok": false,
+      "path": "img/q2-02.jpg",
+      "selected": false
+    },
+    "q2-03.jpg": {
+      "type": "кабинет",
+      "style": "минимализм",
+      "tone": "яркий",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/q2-03.jpg",
+      "selected": false
+    },
+    "q2-04.jpg": {
+      "type": "кабинет",
+      "style": "современный (дерево)",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/q2-04.jpg",
+      "selected": false
+    },
+    "q2-05.jpg": {
+      "type": "кабинет",
+      "style": "современный (индустриальный)",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/q2-05.jpg",
+      "selected": false
+    },
+    "q2-06.jpg": {
+      "type": "кабинет",
+      "style": "современный (дерево)",
+      "tone": "яркий",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/q2-06.jpg",
+      "selected": false
+    },
+    "q2-07.jpg": {
+      "type": "кабинет",
+      "style": "современный (тёплые акценты)",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/q2-07.jpg",
+      "selected": false
+    },
+    "q2-08.jpg": {
+      "type": "кабинет",
+      "style": "современный (арт-объекты)",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/q2-08.jpg",
+      "selected": false
+    },
+    "q2-09.jpg": {
+      "type": "кабинет",
+      "style": "современный (терракота)",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/q2-09.jpg",
+      "selected": false
+    },
+    "q3-01.jpg": {
+      "type": "спальня",
+      "style": "современный (камень)",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/q3-01.jpg",
+      "selected": false
+    },
+    "q3-02.jpg": {
+      "type": "спальня",
+      "style": "современный (камень)",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/q3-02.jpg",
+      "selected": false
+    },
+    "q3-03.jpg": {
+      "type": "домашний кабинет",
+      "style": "современный (тёмное дерево)",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/q3-03.jpg",
+      "selected": false
+    },
+    "q3-04.jpg": {
+      "type": "столовая",
+      "style": "современный (арт-панель)",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/q3-04.jpg",
+      "selected": false
+    },
+    "q3-05.jpg": {
+      "type": "кабинет",
+      "style": "современный (классические элементы)",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/q3-05.jpg",
+      "selected": false
+    },
+    "q3-06.jpg": {
+      "type": "гостиная",
+      "style": "современный (геометрия)",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/q3-06.jpg",
+      "selected": false
+    },
+    "q3-07.jpg": {
+      "type": "кабинет",
+      "style": "минимализм (фактурная штукатурка)",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/q3-07.jpg",
+      "selected": false
+    },
+    "q3-08.jpg": {
+      "type": "коридор",
+      "style": "современный (фактурная штукатурка)",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/q3-08.jpg",
+      "selected": false
+    },
+    "q3-09.jpg": {
+      "type": "столовая",
+      "style": "современный (фактурные стены)",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/q3-09.jpg",
+      "selected": false
+    },
+    "q3-10.jpg": {
+      "type": "спальня",
+      "style": "минимализм",
+      "tone": "яркий",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/q3-10.jpg",
+      "selected": true
+    },
+    "q3-11.jpg": {
+      "type": "гостиная",
+      "style": "современный",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/q3-11.jpg",
+      "selected": false
+    },
+    "q3-12.jpg": {
+      "type": "спальня",
+      "style": "современный",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/q3-12.jpg",
+      "selected": false
+    },
+    "q3-13.jpg": {
+      "type": "спальня",
+      "style": "минимализм",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/q3-13.jpg",
+      "selected": false
+    },
+    "q3-14.jpg": {
+      "type": "ванная",
+      "style": "минимализм",
+      "tone": "яркий",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/q3-14.jpg",
+      "selected": true
+    },
+    "q3-15.jpg": {
+      "type": "гостиная",
+      "style": "ар-деко",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/q3-15.jpg",
+      "selected": false
+    },
+    "q4-01.jpg": {
+      "type": "кухня-столовая",
+      "style": "классический",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/q4-01.jpg",
+      "selected": false
+    },
+    "q4-02.jpg": {
+      "type": "столовая",
+      "style": "классический",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/q4-02.jpg",
+      "selected": false
+    },
+    "q4-03.jpg": {
+      "type": "ванная",
+      "style": "классический",
+      "tone": "тёмный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "path": "img/q4-03.jpg",
+      "selected": false
+    },
+    "q4-04.jpg": {
+      "type": "гостиная",
+      "style": "классический",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/q4-04.jpg",
+      "selected": false
+    },
+    "q5-01.jpg": {
+      "type": "кухня",
+      "style": "минимализм",
+      "tone": "яркий",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/q5-01.jpg",
+      "selected": false
+    },
+    "q5-02.jpg": {
+      "type": "гостиная",
+      "style": "минимализм",
+      "tone": "яркий",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/q5-02.jpg",
+      "selected": false
+    },
+    "q5-03.jpg": {
+      "type": "кухня-столовая",
+      "style": "минимализм",
+      "tone": "яркий",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/q5-03.jpg",
+      "selected": false
+    },
+    "q5-04.jpg": {
+      "type": "кухня-гостиная",
+      "style": "минимализм",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/q5-04.jpg",
+      "selected": false
+    },
+    "q5-05.jpg": {
+      "type": "ванная",
+      "style": "современный",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/q5-05.jpg",
+      "selected": false
+    },
+    "q5-06.jpg": {
+      "type": "кухня",
+      "style": "современный",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "path": "img/q5-06.jpg",
+      "selected": false
+    },
+    "u-provence-1.jpg": {
+      "type": "гостиная",
+      "style": "прованс",
+      "tone": "яркий",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "stock",
+      "path": "media/img/u-provence-1.jpg",
+      "selected": false
+    },
+    "u-provence-2.jpg": {
+      "type": "спальня",
+      "style": "прованс",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "stock",
+      "path": "media/img/u-provence-2.jpg",
+      "selected": false
+    },
+    "u-provence-3.jpg": {
+      "type": "кухня",
+      "style": "прованс",
+      "tone": "яркий",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "stock",
+      "path": "media/img/u-provence-3.jpg",
+      "selected": false
+    },
+    "u-restaurant-1.jpg": {
+      "type": "ресторан",
+      "style": "современный",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "stock",
+      "path": "media/img/u-restaurant-1.jpg",
+      "selected": false
+    },
+    "u-restaurant-2.jpg": {
+      "type": "ресторан",
+      "style": "лофт",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "stock",
+      "path": "media/img/u-restaurant-2.jpg",
+      "selected": false
+    },
+    "u-restaurant-3.jpg": {
+      "type": "ресторан",
+      "style": "современный",
+      "tone": "тёмный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "stock",
+      "path": "media/img/u-restaurant-3.jpg",
+      "selected": true
+    },
+    "u-eco-1.jpg": {
+      "type": "гостиная",
+      "style": "эко",
+      "tone": "яркий",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "stock",
+      "path": "media/img/u-eco-1.jpg",
+      "selected": false
+    },
+    "u-hitech-1.jpg": {
+      "type": "гостиная",
+      "style": "хай-тек",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "stock",
+      "path": "media/img/u-hitech-1.jpg",
+      "selected": false
+    },
+    "u-hitech-2.jpg": {
+      "type": "кухня",
+      "style": "хай-тек",
+      "tone": "яркий",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "stock",
+      "path": "media/img/u-hitech-2.jpg",
+      "selected": false
+    },
+    "u-hitech-3.jpg": {
+      "type": "кабинет",
+      "style": "хай-тек",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "stock",
+      "path": "media/img/u-hitech-3.jpg",
+      "selected": false
+    },
+    "u-industrial-1.jpg": {
+      "type": "гостиная",
+      "style": "индустриальный",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "stock",
+      "path": "media/img/u-industrial-1.jpg",
+      "selected": false
+    },
+    "u-industrial-2.jpg": {
+      "type": "кабинет",
+      "style": "индустриальный",
+      "tone": "тёмный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "stock",
+      "path": "media/img/u-industrial-2.jpg",
+      "selected": false
+    },
+    "u-industrial-3.jpg": {
+      "type": "столовая",
+      "style": "индустриальный",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "stock",
+      "path": "media/img/u-industrial-3.jpg",
+      "selected": false
+    },
+    "u-midcentury-1.jpg": {
+      "type": "гостиная",
+      "style": "мид-сенчури",
+      "tone": "яркий",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "stock",
+      "path": "media/img/u-midcentury-1.jpg",
+      "selected": false
+    },
+    "u-midcentury-2.jpg": {
+      "type": "спальня",
+      "style": "мид-сенчури",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "stock",
+      "path": "media/img/u-midcentury-2.jpg",
+      "selected": false
+    },
+    "u-midcentury-3.jpg": {
+      "type": "кабинет",
+      "style": "мид-сенчури",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "stock",
+      "path": "media/img/u-midcentury-3.jpg",
+      "selected": true
+    },
+    "unsplash-1.jpg": {
+      "type": "гостиная",
+      "style": "современный",
+      "tone": "яркий",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "stock",
+      "path": "media/img/unsplash-1.jpg",
+      "selected": true
+    },
+    "unsplash-2.jpg": {
+      "type": "гостиная",
+      "style": "современный",
+      "tone": "яркий",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "stock",
+      "path": "media/img/unsplash-2.jpg",
+      "selected": true
+    },
+    "unsplash-3.jpg": {
+      "type": "гостиная",
+      "style": "современный",
+      "tone": "яркий",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "stock",
+      "path": "media/img/unsplash-3.jpg",
+      "selected": true
+    },
+    "style-neoclassic-01.jpg": {
+      "type": "гостиная",
+      "style": "неоклассика",
+      "tone": "яркий",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 156.2,
+      "path": "media/img/style-neoclassic-01.jpg",
+      "selected": false
+    },
+    "style-neoclassic-02.jpg": {
+      "type": "гостиная",
+      "style": "неоклассика",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 124.3,
+      "path": "media/img/style-neoclassic-02.jpg",
+      "selected": false
+    },
+    "style-neoclassic-03.jpg": {
+      "type": "гостиная",
+      "style": "неоклассика",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 106.3,
+      "path": "media/img/style-neoclassic-03.jpg",
+      "selected": false
+    },
+    "style-artdeco-01.jpg": {
+      "type": "гостиная",
+      "style": "ар-деко",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 102.2,
+      "path": "media/img/style-artdeco-01.jpg",
+      "selected": false
+    },
+    "style-artdeco-02.jpg": {
+      "type": "гостиная",
+      "style": "ар-деко",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 108.2,
+      "path": "media/img/style-artdeco-02.jpg",
+      "selected": false
+    },
+    "style-artdeco-03.jpg": {
+      "type": "гостиная",
+      "style": "ар-деко",
+      "tone": "тёмный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 73.1,
+      "path": "media/img/style-artdeco-03.jpg",
+      "selected": false
+    },
+    "style-scandi-01.jpg": {
+      "type": "гостиная",
+      "style": "скандинавский",
+      "tone": "тёмный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 77.8,
+      "path": "media/img/style-scandi-01.jpg",
+      "selected": false
+    },
+    "style-scandi-02.jpg": {
+      "type": "гостиная",
+      "style": "скандинавский",
+      "tone": "тёмный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 47.4,
+      "path": "media/img/style-scandi-02.jpg",
+      "selected": false
+    },
+    "style-scandi-03.jpg": {
+      "type": "гостиная",
+      "style": "скандинавский",
+      "tone": "тёмный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 60.7,
+      "path": "media/img/style-scandi-03.jpg",
+      "selected": false
+    },
+    "style-scandi-04.jpg": {
+      "type": "гостиная",
+      "style": "скандинавский",
+      "tone": "тёмный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 28.7,
+      "path": "media/img/style-scandi-04.jpg",
+      "selected": false
+    },
+    "style-japandi-01.jpg": {
+      "type": "гостиная",
+      "style": "джапанди",
+      "tone": "тёмный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 53.0,
+      "path": "media/img/style-japandi-01.jpg",
+      "selected": false
+    },
+    "style-japandi-02.jpg": {
+      "type": "гостиная",
+      "style": "джапанди",
+      "tone": "тёмный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 62.3,
+      "path": "media/img/style-japandi-02.jpg",
+      "selected": true
+    },
+    "style-japandi-03.jpg": {
+      "type": "гостиная",
+      "style": "джапанди",
+      "tone": "тёмный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 59.8,
+      "path": "media/img/style-japandi-03.jpg",
+      "selected": false
+    },
+    "style-japandi-04.jpg": {
+      "type": "гостиная",
+      "style": "джапанди",
+      "tone": "яркий",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 143.9,
+      "path": "media/img/style-japandi-04.jpg",
+      "selected": false
+    },
+    "style-boho-01.jpg": {
+      "type": "гостиная",
+      "style": "бохо",
+      "tone": "яркий",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 156.2,
+      "path": "media/img/style-boho-01.jpg",
+      "selected": false
+    },
+    "style-boho-02.jpg": {
+      "type": "гостиная",
+      "style": "бохо",
+      "tone": "тёмный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 47.2,
+      "path": "media/img/style-boho-02.jpg",
+      "selected": false
+    },
+    "style-boho-03.jpg": {
+      "type": "гостиная",
+      "style": "бохо",
+      "tone": "тёмный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 79.5,
+      "path": "media/img/style-boho-03.jpg",
+      "selected": false
+    },
+    "style-boho-04.jpg": {
+      "type": "гостиная",
+      "style": "бохо",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 109.3,
+      "path": "media/img/style-boho-04.jpg",
+      "selected": false
+    },
+    "style-mediterranean-01.jpg": {
+      "type": "гостиная",
+      "style": "средиземноморский",
+      "tone": "тёмный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 87.3,
+      "path": "media/img/style-mediterranean-01.jpg",
+      "selected": false
+    },
+    "style-mediterranean-02.jpg": {
+      "type": "гостиная",
+      "style": "средиземноморский",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 105.5,
+      "path": "media/img/style-mediterranean-02.jpg",
+      "selected": false
+    },
+    "style-mediterranean-03.jpg": {
+      "type": "гостиная",
+      "style": "средиземноморский",
+      "tone": "тёмный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 95.0,
+      "path": "media/img/style-mediterranean-03.jpg",
+      "selected": false
+    },
+    "style-mediterranean-04.jpg": {
+      "type": "гостиная",
+      "style": "средиземноморский",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 97.2,
+      "path": "media/img/style-mediterranean-04.jpg",
+      "selected": true
+    },
+    "style-chalet-01.jpg": {
+      "type": "гостиная",
+      "style": "шале",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 99.5,
+      "path": "media/img/style-chalet-01.jpg",
+      "selected": false
+    },
+    "style-chalet-02.jpg": {
+      "type": "гостиная",
+      "style": "шале",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 119.2,
+      "path": "media/img/style-chalet-02.jpg",
+      "selected": false
+    },
+    "style-chalet-03.jpg": {
+      "type": "гостиная",
+      "style": "шале",
+      "tone": "тёмный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 86.0,
+      "path": "media/img/style-chalet-03.jpg",
+      "selected": false
+    },
+    "style-chalet-04.jpg": {
+      "type": "гостиная",
+      "style": "шале",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 123.2,
+      "path": "media/img/style-chalet-04.jpg",
+      "selected": false
+    },
+    "style-eco-01.jpg": {
+      "type": "гостиная",
+      "style": "эко",
+      "tone": "тёмный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 66.4,
+      "path": "media/img/style-eco-01.jpg",
+      "selected": false
+    },
+    "style-eco-02.jpg": {
+      "type": "гостиная",
+      "style": "эко",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 116.3,
+      "path": "media/img/style-eco-02.jpg",
+      "selected": false
+    },
+    "style-eco-03.jpg": {
+      "type": "гостиная",
+      "style": "эко",
+      "tone": "тёмный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 84.7,
+      "path": "media/img/style-eco-03.jpg",
+      "selected": false
+    },
+    "style-eco-04.jpg": {
+      "type": "гостиная",
+      "style": "эко",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 120.8,
+      "path": "media/img/style-eco-04.jpg",
+      "selected": false
+    },
+    "style-country-01.jpg": {
+      "type": "гостиная",
+      "style": "кантри",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 111.9,
+      "path": "media/img/style-country-01.jpg",
+      "selected": false
+    },
+    "style-country-02.jpg": {
+      "type": "гостиная",
+      "style": "кантри",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 108.5,
+      "path": "media/img/style-country-02.jpg",
+      "selected": false
+    },
+    "style-country-03.jpg": {
+      "type": "гостиная",
+      "style": "кантри",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 116.1,
+      "path": "media/img/style-country-03.jpg",
+      "selected": false
+    },
+    "style-country-04.jpg": {
+      "type": "гостиная",
+      "style": "кантри",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 115.6,
+      "path": "media/img/style-country-04.jpg",
+      "selected": false
+    },
+    "style-colonial-01.jpg": {
+      "type": "гостиная",
+      "style": "колониальный",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 100.1,
+      "path": "media/img/style-colonial-01.jpg",
+      "selected": false
+    },
+    "style-colonial-02.jpg": {
+      "type": "гостиная",
+      "style": "колониальный",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 113.9,
+      "path": "media/img/style-colonial-02.jpg",
+      "selected": false
+    },
+    "style-colonial-03.jpg": {
+      "type": "гостиная",
+      "style": "колониальный",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 105.7,
+      "path": "media/img/style-colonial-03.jpg",
+      "selected": false
+    },
+    "style-colonial-04.jpg": {
+      "type": "гостиная",
+      "style": "колониальный",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 103.7,
+      "path": "media/img/style-colonial-04.jpg",
+      "selected": false
+    },
+    "style-moroccan-01.jpg": {
+      "type": "гостиная",
+      "style": "марокканский",
+      "tone": "тёмный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 41.2,
+      "path": "media/img/style-moroccan-01.jpg",
+      "selected": false
+    },
+    "style-moroccan-02.jpg": {
+      "type": "гостиная",
+      "style": "марокканский",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 111.6,
+      "path": "media/img/style-moroccan-02.jpg",
+      "selected": false
+    },
+    "style-moroccan-03.jpg": {
+      "type": "гостиная",
+      "style": "марокканский",
+      "tone": "тёмный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 73.5,
+      "path": "media/img/style-moroccan-03.jpg",
+      "selected": false
+    },
+    "style-moroccan-04.jpg": {
+      "type": "гостиная",
+      "style": "марокканский",
+      "tone": "тёмный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 52.1,
+      "path": "media/img/style-moroccan-04.jpg",
+      "selected": false
+    },
+    "style-tropical-01.jpg": {
+      "type": "гостиная",
+      "style": "тропический",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 120.4,
+      "path": "media/img/style-tropical-01.jpg",
+      "selected": false
+    },
+    "style-tropical-02.jpg": {
+      "type": "гостиная",
+      "style": "тропический",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 112.1,
+      "path": "media/img/style-tropical-02.jpg",
+      "selected": false
+    },
+    "style-tropical-03.jpg": {
+      "type": "гостиная",
+      "style": "тропический",
+      "tone": "яркий",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 164.7,
+      "path": "media/img/style-tropical-03.jpg",
+      "selected": false
+    },
+    "style-tropical-04.jpg": {
+      "type": "гостиная",
+      "style": "тропический",
+      "tone": "яркий",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 171.3,
+      "path": "media/img/style-tropical-04.jpg",
+      "selected": false
+    },
+    "style-retro-01.jpg": {
+      "type": "гостиная",
+      "style": "ретро",
+      "tone": "яркий",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 146.5,
+      "path": "media/img/style-retro-01.jpg",
+      "selected": false
+    },
+    "style-retro-02.jpg": {
+      "type": "гостиная",
+      "style": "ретро",
+      "tone": "яркий",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 142.8,
+      "path": "media/img/style-retro-02.jpg",
+      "selected": false
+    },
+    "style-retro-03.jpg": {
+      "type": "гостиная",
+      "style": "ретро",
+      "tone": "яркий",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 161.8,
+      "path": "media/img/style-retro-03.jpg",
+      "selected": false
+    },
+    "style-retro-04.jpg": {
+      "type": "гостиная",
+      "style": "ретро",
+      "tone": "тёмный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 56.2,
+      "path": "media/img/style-retro-04.jpg",
+      "selected": false
+    },
+    "style-vintage-01.jpg": {
+      "type": "гостиная",
+      "style": "винтаж",
+      "tone": "яркий",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 191.5,
+      "path": "media/img/style-vintage-01.jpg",
+      "selected": false
+    },
+    "style-vintage-02.jpg": {
+      "type": "гостиная",
+      "style": "винтаж",
+      "tone": "яркий",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 205.9,
+      "path": "media/img/style-vintage-02.jpg",
+      "selected": false
+    },
+    "style-vintage-03.jpg": {
+      "type": "гостиная",
+      "style": "винтаж",
+      "tone": "яркий",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 247.6,
+      "path": "media/img/style-vintage-03.jpg",
+      "selected": false
+    },
+    "style-vintage-04.jpg": {
+      "type": "гостиная",
+      "style": "винтаж",
+      "tone": "яркий",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 244.7,
+      "path": "media/img/style-vintage-04.jpg",
+      "selected": false
+    },
+    "style-fusion-01.jpg": {
+      "type": "гостиная",
+      "style": "фьюжн",
+      "tone": "тёмный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 92.4,
+      "path": "media/img/style-fusion-01.jpg",
+      "selected": false
+    },
+    "style-fusion-02.jpg": {
+      "type": "гостиная",
+      "style": "фьюжн",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 104.8,
+      "path": "media/img/style-fusion-02.jpg",
+      "selected": false
+    },
+    "style-fusion-03.jpg": {
+      "type": "гостиная",
+      "style": "фьюжн",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 138.3,
+      "path": "media/img/style-fusion-03.jpg",
+      "selected": false
+    },
+    "style-fusion-04.jpg": {
+      "type": "гостиная",
+      "style": "фьюжн",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 128.7,
+      "path": "media/img/style-fusion-04.jpg",
+      "selected": false
+    },
+    "style-bohochic-01.jpg": {
+      "type": "гостиная",
+      "style": "бохо-шик",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 136.6,
+      "path": "media/img/style-bohochic-01.jpg",
+      "selected": false
+    },
+    "style-bohochic-02.jpg": {
+      "type": "гостиная",
+      "style": "бохо-шик",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 121.1,
+      "path": "media/img/style-bohochic-02.jpg",
+      "selected": false
+    },
+    "style-bohochic-03.jpg": {
+      "type": "гостиная",
+      "style": "бохо-шик",
+      "tone": "тёмный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 91.4,
+      "path": "media/img/style-bohochic-03.jpg",
+      "selected": false
+    },
+    "style-bohochic-04.jpg": {
+      "type": "гостиная",
+      "style": "бохо-шик",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 129.7,
+      "path": "media/img/style-bohochic-04.jpg",
+      "selected": false
+    },
+    "style-wabisabi-01.jpg": {
+      "type": "гостиная",
+      "style": "ваби-саби",
+      "tone": "тёмный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 51.9,
+      "path": "media/img/style-wabisabi-01.jpg",
+      "selected": false
+    },
+    "style-wabisabi-02.jpg": {
+      "type": "гостиная",
+      "style": "ваби-саби",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 104.5,
+      "path": "media/img/style-wabisabi-02.jpg",
+      "selected": false
+    },
+    "style-wabisabi-03.jpg": {
+      "type": "гостиная",
+      "style": "ваби-саби",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 107.3,
+      "path": "media/img/style-wabisabi-03.jpg",
+      "selected": false
+    },
+    "style-wabisabi-04.jpg": {
+      "type": "гостиная",
+      "style": "ваби-саби",
+      "tone": "тёмный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 66.6,
+      "path": "media/img/style-wabisabi-04.jpg",
+      "selected": false
+    },
+    "style-victorian-01.jpg": {
+      "type": "гостиная",
+      "style": "викторианский",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 121.3,
+      "path": "media/img/style-victorian-01.jpg",
+      "selected": false
+    },
+    "style-victorian-02.jpg": {
+      "type": "гостиная",
+      "style": "викторианский",
+      "tone": "тёмный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 74.2,
+      "path": "media/img/style-victorian-02.jpg",
+      "selected": false
+    },
+    "style-victorian-03.jpg": {
+      "type": "гостиная",
+      "style": "викторианский",
+      "tone": "яркий",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 140.0,
+      "path": "media/img/style-victorian-03.jpg",
+      "selected": false
+    },
+    "style-victorian-04.jpg": {
+      "type": "гостиная",
+      "style": "викторианский",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 126.5,
+      "path": "media/img/style-victorian-04.jpg",
+      "selected": false
+    },
+    "style-empire-01.jpg": {
+      "type": "гостиная",
+      "style": "ампир",
+      "tone": "яркий",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 148.5,
+      "path": "media/img/style-empire-01.jpg",
+      "selected": false
+    },
+    "style-empire-02.jpg": {
+      "type": "гостиная",
+      "style": "ампир",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 135.1,
+      "path": "media/img/style-empire-02.jpg",
+      "selected": false
+    },
+    "style-empire-03.jpg": {
+      "type": "гостиная",
+      "style": "ампир",
+      "tone": "тёмный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 70.5,
+      "path": "media/img/style-empire-03.jpg",
+      "selected": false
+    },
+    "style-empire-04.jpg": {
+      "type": "гостиная",
+      "style": "ампир",
+      "tone": "тёмный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 90.0,
+      "path": "media/img/style-empire-04.jpg",
+      "selected": false
+    },
+    "style-baroque-01.jpg": {
+      "type": "гостиная",
+      "style": "барокко",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 106.5,
+      "path": "media/img/style-baroque-01.jpg",
+      "selected": false
+    },
+    "style-baroque-02.jpg": {
+      "type": "гостиная",
+      "style": "барокко",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 113.8,
+      "path": "media/img/style-baroque-02.jpg",
+      "selected": false
+    },
+    "style-baroque-03.jpg": {
+      "type": "гостиная",
+      "style": "барокко",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 104.6,
+      "path": "media/img/style-baroque-03.jpg",
+      "selected": false
+    },
+    "style-baroque-04.jpg": {
+      "type": "гостиная",
+      "style": "барокко",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 102.5,
+      "path": "media/img/style-baroque-04.jpg",
+      "selected": false
+    },
+    "style-rococo-01.jpg": {
+      "type": "гостиная",
+      "style": "рококо",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 131.6,
+      "path": "media/img/style-rococo-01.jpg",
+      "selected": false
+    },
+    "style-rococo-02.jpg": {
+      "type": "гостиная",
+      "style": "рококо",
+      "tone": "яркий",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 145.3,
+      "path": "media/img/style-rococo-02.jpg",
+      "selected": false
+    },
+    "style-rococo-03.jpg": {
+      "type": "гостиная",
+      "style": "рококо",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 126.3,
+      "path": "media/img/style-rococo-03.jpg",
+      "selected": false
+    },
+    "style-rococo-04.jpg": {
+      "type": "гостиная",
+      "style": "рококо",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 124.3,
+      "path": "media/img/style-rococo-04.jpg",
+      "selected": false
+    },
+    "style-ethnic-01.jpg": {
+      "type": "гостиная",
+      "style": "этнический",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 132.5,
+      "path": "media/img/style-ethnic-01.jpg",
+      "selected": false
+    },
+    "style-ethnic-02.jpg": {
+      "type": "гостиная",
+      "style": "этнический",
+      "tone": "тёмный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 21.9,
+      "path": "media/img/style-ethnic-02.jpg",
+      "selected": false
+    },
+    "style-ethnic-03.jpg": {
+      "type": "гостиная",
+      "style": "этнический",
+      "tone": "тёмный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 37.9,
+      "path": "media/img/style-ethnic-03.jpg",
+      "selected": false
+    },
+    "style-ethnic-04.jpg": {
+      "type": "гостиная",
+      "style": "этнический",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 138.7,
+      "path": "media/img/style-ethnic-04.jpg",
+      "selected": false
+    },
+    "style-biophilic-01.jpg": {
+      "type": "гостиная",
+      "style": "биофильный",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 118.7,
+      "path": "media/img/style-biophilic-01.jpg",
+      "selected": false
+    },
+    "style-biophilic-02.jpg": {
+      "type": "гостиная",
+      "style": "биофильный",
+      "tone": "яркий",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 158.6,
+      "path": "media/img/style-biophilic-02.jpg",
+      "selected": false
+    },
+    "style-biophilic-03.jpg": {
+      "type": "гостиная",
+      "style": "биофильный",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 125.5,
+      "path": "media/img/style-biophilic-03.jpg",
+      "selected": false
+    },
+    "style-biophilic-04.jpg": {
+      "type": "гостиная",
+      "style": "биофильный",
+      "tone": "яркий",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 212.2,
+      "path": "media/img/style-biophilic-04.jpg",
+      "selected": false
+    },
+    "style-constructivism-01.jpg": {
+      "type": "гостиная",
+      "style": "конструктивизм",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 97.7,
+      "path": "media/img/style-constructivism-01.jpg",
+      "selected": false
+    },
+    "style-constructivism-02.jpg": {
+      "type": "гостиная",
+      "style": "конструктивизм",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 130.8,
+      "path": "media/img/style-constructivism-02.jpg",
+      "selected": false
+    },
+    "style-constructivism-03.jpg": {
+      "type": "гостиная",
+      "style": "конструктивизм",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 127.3,
+      "path": "media/img/style-constructivism-03.jpg",
+      "selected": false
+    },
+    "style-constructivism-04.jpg": {
+      "type": "гостиная",
+      "style": "конструктивизм",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 117.6,
+      "path": "media/img/style-constructivism-04.jpg",
+      "selected": false
+    },
+    "style-steampunk-01.jpg": {
+      "type": "гостиная",
+      "style": "стимпанк",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 127.0,
+      "path": "media/img/style-steampunk-01.jpg",
+      "selected": false
+    },
+    "style-steampunk-02.jpg": {
+      "type": "гостиная",
+      "style": "стимпанк",
+      "tone": "тёмный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 71.4,
+      "path": "media/img/style-steampunk-02.jpg",
+      "selected": false
+    },
+    "style-steampunk-03.jpg": {
+      "type": "гостиная",
+      "style": "стимпанк",
+      "tone": "средний",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 112.7,
+      "path": "media/img/style-steampunk-03.jpg",
+      "selected": true
+    },
+    "style-steampunk-04.jpg": {
+      "type": "гостиная",
+      "style": "стимпанк",
+      "tone": "тёмный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": true,
+      "source": "openverse",
+      "luminance": 86.7,
+      "path": "media/img/style-steampunk-04.jpg",
+      "selected": false
+    },
+    "atelier-9.jpg": {
+      "type": "интерьер",
+      "style": "Лофт",
+      "source": "AI visualization / OpenAI",
+      "clean": true,
+      "bg_ok": false,
+      "marks": "нет",
+      "tone": "яркий",
+      "path": "media/img/atelier-9.jpg",
+      "selected": false
+    },
+    "atelier-0.jpg": {
+      "type": "интерьер",
+      "style": "Модерн",
+      "source": "AI visualization / OpenAI",
+      "clean": true,
+      "bg_ok": false,
+      "marks": "нет",
+      "tone": "яркий",
+      "path": "media/img/atelier-0.jpg",
+      "selected": false,
+      "hidden": true,
+      "rejected": true,
+      "reason": "Слабая ИИ-визуализация. Нет проверенной серии интерьеров."
+    },
+    "atelier-10.jpg": {
+      "type": "интерьер",
+      "style": "Неоклассика",
+      "source": "AI visualization / OpenAI",
+      "clean": true,
+      "bg_ok": false,
+      "marks": "нет",
+      "tone": "яркий",
+      "path": "media/img/atelier-10.jpg",
+      "selected": false
+    },
+    "atelier-19.jpg": {
+      "type": "интерьер",
+      "style": "Ар-деко",
+      "source": "AI visualization / OpenAI",
+      "clean": true,
+      "bg_ok": false,
+      "marks": "нет",
+      "tone": "яркий",
+      "path": "media/img/atelier-19.jpg",
+      "selected": false,
+      "replace_planned": true,
+      "reason": "Неестественная позолота и симметрия"
+    },
+    "atelier-15.jpg": {
+      "type": "интерьер",
+      "style": "Эко",
+      "source": "AI visualization / OpenAI",
+      "clean": true,
+      "bg_ok": false,
+      "marks": "нет",
+      "tone": "яркий",
+      "path": "media/img/atelier-15.jpg",
+      "selected": false
+    },
+    "atelier-11.jpg": {
+      "type": "интерьер",
+      "style": "Хай-тек",
+      "source": "AI visualization / OpenAI",
+      "clean": true,
+      "bg_ok": false,
+      "marks": "нет",
+      "tone": "яркий",
+      "path": "media/img/atelier-11.jpg",
+      "selected": false,
+      "replace_planned": true,
+      "reason": "Пластиковый блеск и отражения"
+    },
+    "atelier-1.jpg": {
+      "type": "интерьер",
+      "style": "Прованс",
+      "source": "AI visualization / OpenAI",
+      "clean": true,
+      "bg_ok": false,
+      "marks": "нет",
+      "tone": "яркий",
+      "path": "media/img/atelier-1.jpg",
+      "selected": false
+    },
+    "atelier-16.jpg": {
+      "type": "интерьер",
+      "style": "Мид-сенчури",
+      "source": "AI visualization / OpenAI",
+      "clean": true,
+      "bg_ok": false,
+      "marks": "нет",
+      "tone": "яркий",
+      "path": "media/img/atelier-16.jpg",
+      "selected": false
+    },
+    "atelier-17.jpg": {
+      "type": "интерьер",
+      "style": "Скандинавский",
+      "source": "AI visualization / OpenAI",
+      "clean": true,
+      "bg_ok": false,
+      "marks": "нет",
+      "tone": "яркий",
+      "path": "media/img/atelier-17.jpg",
+      "selected": false
+    },
+    "atelier-26.jpg": {
+      "type": "интерьер",
+      "style": "Джапанди",
+      "source": "AI visualization / OpenAI",
+      "clean": true,
+      "bg_ok": false,
+      "marks": "нет",
+      "tone": "яркий",
+      "path": "media/img/atelier-26.jpg",
+      "selected": false
+    },
+    "atelier-12.jpg": {
+      "type": "интерьер",
+      "style": "Бохо",
+      "source": "AI visualization / OpenAI",
+      "clean": true,
+      "bg_ok": false,
+      "marks": "нет",
+      "tone": "яркий",
+      "path": "media/img/atelier-12.jpg",
+      "selected": false
+    },
+    "atelier-4.jpg": {
+      "type": "интерьер",
+      "style": "Бохо-шик",
+      "source": "AI visualization / OpenAI",
+      "clean": true,
+      "bg_ok": false,
+      "marks": "нет",
+      "tone": "яркий",
+      "path": "media/img/atelier-4.jpg",
+      "selected": false
+    },
+    "atelier-2.jpg": {
+      "type": "интерьер",
+      "style": "Шале",
+      "source": "AI visualization / OpenAI",
+      "clean": true,
+      "bg_ok": false,
+      "marks": "нет",
+      "tone": "яркий",
+      "path": "media/img/atelier-2.jpg",
+      "selected": false
+    },
+    "atelier-5.jpg": {
+      "type": "интерьер",
+      "style": "Средиземноморский",
+      "source": "AI visualization / OpenAI",
+      "clean": true,
+      "bg_ok": false,
+      "marks": "нет",
+      "tone": "яркий",
+      "path": "media/img/atelier-5.jpg",
+      "selected": false
+    },
+    "atelier-18.jpg": {
+      "type": "интерьер",
+      "style": "Кантри",
+      "source": "AI visualization / OpenAI",
+      "clean": true,
+      "bg_ok": false,
+      "marks": "нет",
+      "tone": "яркий",
+      "path": "media/img/atelier-18.jpg",
+      "selected": false
+    },
+    "atelier-14.jpg": {
+      "type": "интерьер",
+      "style": "Викторианский",
+      "source": "AI visualization / OpenAI",
+      "clean": true,
+      "bg_ok": false,
+      "marks": "нет",
+      "tone": "яркий",
+      "path": "media/img/atelier-14.jpg",
+      "selected": false
+    },
+    "atelier-7.jpg": {
+      "type": "интерьер",
+      "style": "Ампир",
+      "source": "AI visualization / OpenAI",
+      "clean": true,
+      "bg_ok": false,
+      "marks": "нет",
+      "tone": "яркий",
+      "path": "media/img/atelier-7.jpg",
+      "selected": false,
+      "hidden": true,
+      "rejected": true,
+      "reason": "Слабая ИИ-визуализация. Нет проверенной серии интерьеров."
+    },
+    "atelier-22.jpg": {
+      "type": "интерьер",
+      "style": "Рококо",
+      "source": "AI visualization / OpenAI",
+      "clean": true,
+      "bg_ok": false,
+      "marks": "нет",
+      "tone": "яркий",
+      "path": "media/img/atelier-22.jpg",
+      "selected": false
+    },
+    "atelier-8.jpg": {
+      "type": "интерьер",
+      "style": "Колониальный",
+      "source": "AI visualization / OpenAI",
+      "clean": true,
+      "bg_ok": false,
+      "marks": "нет",
+      "tone": "яркий",
+      "path": "media/img/atelier-8.jpg",
+      "selected": false
+    },
+    "atelier-3.jpg": {
+      "type": "интерьер",
+      "style": "Марокканский",
+      "source": "AI visualization / OpenAI",
+      "clean": true,
+      "bg_ok": false,
+      "marks": "нет",
+      "tone": "яркий",
+      "path": "media/img/atelier-3.jpg",
+      "selected": false
+    },
+    "atelier-20.jpg": {
+      "type": "интерьер",
+      "style": "Этнический",
+      "source": "AI visualization / OpenAI",
+      "clean": true,
+      "bg_ok": false,
+      "marks": "нет",
+      "tone": "яркий",
+      "path": "media/img/atelier-20.jpg",
+      "selected": false,
+      "hidden": true,
+      "rejected": true,
+      "reason": "Слабая ИИ-визуализация. Нет проверенной серии интерьеров."
+    },
+    "atelier-21.jpg": {
+      "type": "интерьер",
+      "style": "Фьюжн",
+      "source": "AI visualization / OpenAI",
+      "clean": true,
+      "bg_ok": false,
+      "marks": "нет",
+      "tone": "яркий",
+      "path": "media/img/atelier-21.jpg",
+      "selected": false
+    },
+    "atelier-24.jpg": {
+      "type": "интерьер",
+      "style": "Ретро",
+      "source": "AI visualization / OpenAI",
+      "clean": true,
+      "bg_ok": false,
+      "marks": "нет",
+      "tone": "яркий",
+      "path": "media/img/atelier-24.jpg",
+      "selected": false
+    },
+    "atelier-25.jpg": {
+      "type": "интерьер",
+      "style": "Винтаж",
+      "source": "AI visualization / OpenAI",
+      "clean": true,
+      "bg_ok": false,
+      "marks": "нет",
+      "tone": "яркий",
+      "path": "media/img/atelier-25.jpg",
+      "selected": false
+    },
+    "atelier-6.jpg": {
+      "type": "интерьер",
+      "style": "Конструктивизм",
+      "source": "AI visualization / OpenAI",
+      "clean": true,
+      "bg_ok": false,
+      "marks": "нет",
+      "tone": "яркий",
+      "path": "media/img/atelier-6.jpg",
+      "selected": false,
+      "hidden": true,
+      "rejected": true,
+      "reason": "Слабая ИИ-визуализация. Нет проверенной серии интерьеров."
+    },
+    "atelier-23.jpg": {
+      "type": "интерьер",
+      "style": "Стимпанк",
+      "source": "AI visualization / OpenAI",
+      "clean": true,
+      "bg_ok": false,
+      "marks": "нет",
+      "tone": "яркий",
+      "path": "media/img/atelier-23.jpg",
+      "selected": false,
+      "replace_planned": true,
+      "reason": "Декоративная механика выглядит искусственно"
+    },
+    "atelier-13.jpg": {
+      "type": "интерьер",
+      "style": "Тропический",
+      "source": "AI visualization / OpenAI",
+      "clean": true,
+      "bg_ok": false,
+      "marks": "нет",
+      "tone": "яркий",
+      "path": "media/img/atelier-13.jpg",
+      "selected": false
+    },
+    "style-provence-audit1-01.jpg": {
+      "type": "кухня",
+      "style": "Прованс",
+      "tone": "яркий",
+      "clean": true,
+      "bg_ok": false,
+      "source": "AI visualization / OpenAI",
+      "marks": "нет",
+      "path": "media/img/style-provence-audit1-01.jpg",
+      "selected": false
+    },
+    "style-provence-audit1-02.jpg": {
+      "type": "столовая",
+      "style": "Прованс",
+      "tone": "яркий",
+      "clean": true,
+      "bg_ok": false,
+      "source": "AI visualization / OpenAI",
+      "marks": "нет",
+      "path": "media/img/style-provence-audit1-02.jpg",
+      "selected": false
+    },
+    "style-provence-audit1-03.jpg": {
+      "type": "спальня",
+      "style": "Прованс",
+      "tone": "яркий",
+      "clean": true,
+      "bg_ok": false,
+      "source": "AI visualization / OpenAI",
+      "marks": "нет",
+      "path": "media/img/style-provence-audit1-03.jpg",
+      "selected": false
+    },
+    "style-chalet-audit1-01.jpg": {
+      "type": "кухня",
+      "style": "Шале",
+      "tone": "яркий",
+      "clean": true,
+      "bg_ok": false,
+      "source": "AI visualization / OpenAI",
+      "marks": "нет",
+      "path": "media/img/style-chalet-audit1-01.jpg",
+      "selected": true
+    },
+    "style-chalet-audit1-02.jpg": {
+      "type": "столовая",
+      "style": "Шале",
+      "tone": "яркий",
+      "clean": true,
+      "bg_ok": false,
+      "source": "AI visualization / OpenAI",
+      "marks": "нет",
+      "path": "media/img/style-chalet-audit1-02.jpg",
+      "selected": true
+    },
+    "style-chalet-audit1-03.jpg": {
+      "type": "спальня",
+      "style": "Шале",
+      "tone": "яркий",
+      "clean": true,
+      "bg_ok": false,
+      "source": "AI visualization / OpenAI",
+      "marks": "нет",
+      "path": "media/img/style-chalet-audit1-03.jpg",
+      "selected": true
+    },
+    "style-bohochic-audit1-01.jpg": {
+      "type": "кухня",
+      "style": "Бохо-шик",
+      "tone": "яркий",
+      "clean": true,
+      "bg_ok": false,
+      "source": "AI visualization / OpenAI",
+      "marks": "нет",
+      "path": "media/img/style-bohochic-audit1-01.jpg",
+      "selected": false
+    },
+    "style-bohochic-audit1-02.jpg": {
+      "type": "столовая",
+      "style": "Бохо-шик",
+      "tone": "яркий",
+      "clean": true,
+      "bg_ok": false,
+      "source": "AI visualization / OpenAI",
+      "marks": "нет",
+      "path": "media/img/style-bohochic-audit1-02.jpg",
+      "selected": false
+    },
+    "style-bohochic-audit1-03.jpg": {
+      "type": "спальня",
+      "style": "Бохо-шик",
+      "tone": "яркий",
+      "clean": true,
+      "bg_ok": false,
+      "source": "AI visualization / OpenAI",
+      "marks": "нет",
+      "path": "media/img/style-bohochic-audit1-03.jpg",
+      "selected": false
+    },
+    "style-mediterranean-audit1-01.jpg": {
+      "type": "кухня",
+      "style": "Средиземноморский",
+      "tone": "яркий",
+      "clean": true,
+      "bg_ok": false,
+      "source": "AI visualization / OpenAI",
+      "marks": "нет",
+      "path": "media/img/style-mediterranean-audit1-01.jpg",
+      "selected": false
+    },
+    "style-mediterranean-audit1-02.jpg": {
+      "type": "столовая",
+      "style": "Средиземноморский",
+      "tone": "яркий",
+      "clean": true,
+      "bg_ok": false,
+      "source": "AI visualization / OpenAI",
+      "marks": "нет",
+      "path": "media/img/style-mediterranean-audit1-02.jpg",
+      "selected": false
+    },
+    "style-mediterranean-audit1-03.jpg": {
+      "type": "спальня",
+      "style": "Средиземноморский",
+      "tone": "яркий",
+      "clean": true,
+      "bg_ok": false,
+      "source": "AI visualization / OpenAI",
+      "marks": "нет",
+      "path": "media/img/style-mediterranean-audit1-03.jpg",
+      "selected": false
+    },
+    "contemporary-1.jpg": {
+      "path": "media/tours/contemporary-1.jpg",
+      "type": "интерьер",
+      "style": "Современный",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "contemporary-2.jpg": {
+      "path": "media/tours/contemporary-2.jpg",
+      "type": "интерьер",
+      "style": "Современный",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "contemporary-3.jpg": {
+      "path": "media/tours/contemporary-3.jpg",
+      "type": "интерьер",
+      "style": "Современный",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "contemporary-4.jpg": {
+      "path": "media/tours/contemporary-4.jpg",
+      "type": "интерьер",
+      "style": "Современный",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "contemporary-5.jpg": {
+      "path": "media/tours/contemporary-5.jpg",
+      "type": "интерьер",
+      "style": "Современный",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "loft-1.jpg": {
+      "path": "media/tours/loft-1.jpg",
+      "type": "интерьер",
+      "style": "Лофт",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "loft-2.jpg": {
+      "path": "media/tours/loft-2.jpg",
+      "type": "интерьер",
+      "style": "Лофт",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "loft-3.jpg": {
+      "path": "media/tours/loft-3.jpg",
+      "type": "интерьер",
+      "style": "Лофт",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "loft-4.jpg": {
+      "path": "media/tours/loft-4.jpg",
+      "type": "интерьер",
+      "style": "Лофт",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "loft-5.jpg": {
+      "path": "media/tours/loft-5.jpg",
+      "type": "интерьер",
+      "style": "Лофт",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "minimalism-1.jpg": {
+      "path": "media/tours/minimalism-1.jpg",
+      "type": "интерьер",
+      "style": "Минимализм",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "minimalism-2.jpg": {
+      "path": "media/tours/minimalism-2.jpg",
+      "type": "интерьер",
+      "style": "Минимализм",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "minimalism-3.jpg": {
+      "path": "media/tours/minimalism-3.jpg",
+      "type": "интерьер",
+      "style": "Минимализм",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "minimalism-4.jpg": {
+      "path": "media/tours/minimalism-4.jpg",
+      "type": "интерьер",
+      "style": "Минимализм",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "minimalism-5.jpg": {
+      "path": "media/tours/minimalism-5.jpg",
+      "type": "интерьер",
+      "style": "Минимализм",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "classic-1.jpg": {
+      "path": "media/tours/classic-1.jpg",
+      "type": "интерьер",
+      "style": "Классика",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "classic-2.jpg": {
+      "path": "media/tours/classic-2.jpg",
+      "type": "интерьер",
+      "style": "Классика",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "classic-3.jpg": {
+      "path": "media/tours/classic-3.jpg",
+      "type": "интерьер",
+      "style": "Классика",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "classic-4.jpg": {
+      "path": "media/tours/classic-4.jpg",
+      "type": "интерьер",
+      "style": "Классика",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "classic-5.jpg": {
+      "path": "media/tours/classic-5.jpg",
+      "type": "интерьер",
+      "style": "Классика",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "artnouveau-1.jpg": {
+      "path": "media/tours/artnouveau-1.jpg",
+      "type": "интерьер",
+      "style": "Модерн",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "artnouveau-2.jpg": {
+      "path": "media/tours/artnouveau-2.jpg",
+      "type": "интерьер",
+      "style": "Модерн",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "artnouveau-3.jpg": {
+      "path": "media/tours/artnouveau-3.jpg",
+      "type": "интерьер",
+      "style": "Модерн",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "artnouveau-4.jpg": {
+      "path": "media/tours/artnouveau-4.jpg",
+      "type": "интерьер",
+      "style": "Модерн",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "artnouveau-5.jpg": {
+      "path": "media/tours/artnouveau-5.jpg",
+      "type": "интерьер",
+      "style": "Модерн",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "neoclassic-1.jpg": {
+      "path": "media/tours/neoclassic-1.jpg",
+      "type": "интерьер",
+      "style": "Неоклассика",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "neoclassic-2.jpg": {
+      "path": "media/tours/neoclassic-2.jpg",
+      "type": "интерьер",
+      "style": "Неоклассика",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "neoclassic-3.jpg": {
+      "path": "media/tours/neoclassic-3.jpg",
+      "type": "интерьер",
+      "style": "Неоклассика",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "neoclassic-4.jpg": {
+      "path": "media/tours/neoclassic-4.jpg",
+      "type": "интерьер",
+      "style": "Неоклассика",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "neoclassic-5.jpg": {
+      "path": "media/tours/neoclassic-5.jpg",
+      "type": "интерьер",
+      "style": "Неоклассика",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "artdeco-1.jpg": {
+      "path": "media/tours/artdeco-1.jpg",
+      "type": "интерьер",
+      "style": "Ар-деко",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "artdeco-2.jpg": {
+      "path": "media/tours/artdeco-2.jpg",
+      "type": "интерьер",
+      "style": "Ар-деко",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "artdeco-3.jpg": {
+      "path": "media/tours/artdeco-3.jpg",
+      "type": "интерьер",
+      "style": "Ар-деко",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "artdeco-4.jpg": {
+      "path": "media/tours/artdeco-4.jpg",
+      "type": "интерьер",
+      "style": "Ар-деко",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "artdeco-5.jpg": {
+      "path": "media/tours/artdeco-5.jpg",
+      "type": "интерьер",
+      "style": "Ар-деко",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "eco-1.jpg": {
+      "path": "media/tours/eco-1.jpg",
+      "type": "интерьер",
+      "style": "Эко",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "eco-2.jpg": {
+      "path": "media/tours/eco-2.jpg",
+      "type": "интерьер",
+      "style": "Эко",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "eco-3.jpg": {
+      "path": "media/tours/eco-3.jpg",
+      "type": "интерьер",
+      "style": "Эко",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "eco-4.jpg": {
+      "path": "media/tours/eco-4.jpg",
+      "type": "интерьер",
+      "style": "Эко",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "eco-5.jpg": {
+      "path": "media/tours/eco-5.jpg",
+      "type": "интерьер",
+      "style": "Эко",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "hitech-1.jpg": {
+      "path": "media/tours/hitech-1.jpg",
+      "type": "интерьер",
+      "style": "Хай-тек",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "hitech-2.jpg": {
+      "path": "media/tours/hitech-2.jpg",
+      "type": "интерьер",
+      "style": "Хай-тек",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "hitech-3.jpg": {
+      "path": "media/tours/hitech-3.jpg",
+      "type": "интерьер",
+      "style": "Хай-тек",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "hitech-4.jpg": {
+      "path": "media/tours/hitech-4.jpg",
+      "type": "интерьер",
+      "style": "Хай-тек",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "hitech-5.jpg": {
+      "path": "media/tours/hitech-5.jpg",
+      "type": "интерьер",
+      "style": "Хай-тек",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "industrial-1.jpg": {
+      "path": "media/tours/industrial-1.jpg",
+      "type": "интерьер",
+      "style": "Индустриальный",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "industrial-2.jpg": {
+      "path": "media/tours/industrial-2.jpg",
+      "type": "интерьер",
+      "style": "Индустриальный",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "industrial-3.jpg": {
+      "path": "media/tours/industrial-3.jpg",
+      "type": "интерьер",
+      "style": "Индустриальный",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "industrial-4.jpg": {
+      "path": "media/tours/industrial-4.jpg",
+      "type": "интерьер",
+      "style": "Индустриальный",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "industrial-5.jpg": {
+      "path": "media/tours/industrial-5.jpg",
+      "type": "интерьер",
+      "style": "Индустриальный",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "provence-1.jpg": {
+      "path": "media/tours/provence-1.jpg",
+      "type": "интерьер",
+      "style": "Прованс",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "provence-2.jpg": {
+      "path": "media/tours/provence-2.jpg",
+      "type": "интерьер",
+      "style": "Прованс",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "provence-3.jpg": {
+      "path": "media/tours/provence-3.jpg",
+      "type": "интерьер",
+      "style": "Прованс",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "provence-4.jpg": {
+      "path": "media/tours/provence-4.jpg",
+      "type": "интерьер",
+      "style": "Прованс",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "provence-5.jpg": {
+      "path": "media/tours/provence-5.jpg",
+      "type": "интерьер",
+      "style": "Прованс",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "midcentury-1.jpg": {
+      "path": "media/tours/midcentury-1.jpg",
+      "type": "интерьер",
+      "style": "Мид-сенчури",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "midcentury-2.jpg": {
+      "path": "media/tours/midcentury-2.jpg",
+      "type": "интерьер",
+      "style": "Мид-сенчури",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "midcentury-3.jpg": {
+      "path": "media/tours/midcentury-3.jpg",
+      "type": "интерьер",
+      "style": "Мид-сенчури",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "midcentury-4.jpg": {
+      "path": "media/tours/midcentury-4.jpg",
+      "type": "интерьер",
+      "style": "Мид-сенчури",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "midcentury-5.jpg": {
+      "path": "media/tours/midcentury-5.jpg",
+      "type": "интерьер",
+      "style": "Мид-сенчури",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "scandi-1.jpg": {
+      "path": "media/tours/scandi-1.jpg",
+      "type": "интерьер",
+      "style": "Скандинавский",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "scandi-2.jpg": {
+      "path": "media/tours/scandi-2.jpg",
+      "type": "интерьер",
+      "style": "Скандинавский",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "scandi-3.jpg": {
+      "path": "media/tours/scandi-3.jpg",
+      "type": "интерьер",
+      "style": "Скандинавский",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "scandi-4.jpg": {
+      "path": "media/tours/scandi-4.jpg",
+      "type": "интерьер",
+      "style": "Скандинавский",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "scandi-5.jpg": {
+      "path": "media/tours/scandi-5.jpg",
+      "type": "интерьер",
+      "style": "Скандинавский",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "japandi-1.jpg": {
+      "path": "media/tours/japandi-1.jpg",
+      "type": "интерьер",
+      "style": "Джапанди",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "japandi-2.jpg": {
+      "path": "media/tours/japandi-2.jpg",
+      "type": "интерьер",
+      "style": "Джапанди",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "japandi-3.jpg": {
+      "path": "media/tours/japandi-3.jpg",
+      "type": "интерьер",
+      "style": "Джапанди",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "japandi-4.jpg": {
+      "path": "media/tours/japandi-4.jpg",
+      "type": "интерьер",
+      "style": "Джапанди",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "japandi-5.jpg": {
+      "path": "media/tours/japandi-5.jpg",
+      "type": "интерьер",
+      "style": "Джапанди",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "wabisabi-1.jpg": {
+      "path": "media/tours/wabisabi-1.jpg",
+      "type": "интерьер",
+      "style": "Ваби-саби",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "wabisabi-2.jpg": {
+      "path": "media/tours/wabisabi-2.jpg",
+      "type": "интерьер",
+      "style": "Ваби-саби",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "wabisabi-3.jpg": {
+      "path": "media/tours/wabisabi-3.jpg",
+      "type": "интерьер",
+      "style": "Ваби-саби",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "wabisabi-4.jpg": {
+      "path": "media/tours/wabisabi-4.jpg",
+      "type": "интерьер",
+      "style": "Ваби-саби",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "wabisabi-5.jpg": {
+      "path": "media/tours/wabisabi-5.jpg",
+      "type": "интерьер",
+      "style": "Ваби-саби",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "boho-1.jpg": {
+      "path": "media/tours/boho-1.jpg",
+      "type": "интерьер",
+      "style": "Бохо",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "boho-2.jpg": {
+      "path": "media/tours/boho-2.jpg",
+      "type": "интерьер",
+      "style": "Бохо",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "boho-3.jpg": {
+      "path": "media/tours/boho-3.jpg",
+      "type": "интерьер",
+      "style": "Бохо",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "boho-4.jpg": {
+      "path": "media/tours/boho-4.jpg",
+      "type": "интерьер",
+      "style": "Бохо",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "boho-5.jpg": {
+      "path": "media/tours/boho-5.jpg",
+      "type": "интерьер",
+      "style": "Бохо",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "bohochic-1.jpg": {
+      "path": "media/tours/bohochic-1.jpg",
+      "type": "интерьер",
+      "style": "Бохо-шик",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "bohochic-2.jpg": {
+      "path": "media/tours/bohochic-2.jpg",
+      "type": "интерьер",
+      "style": "Бохо-шик",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "bohochic-3.jpg": {
+      "path": "media/tours/bohochic-3.jpg",
+      "type": "интерьер",
+      "style": "Бохо-шик",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "bohochic-4.jpg": {
+      "path": "media/tours/bohochic-4.jpg",
+      "type": "интерьер",
+      "style": "Бохо-шик",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "bohochic-5.jpg": {
+      "path": "media/tours/bohochic-5.jpg",
+      "type": "интерьер",
+      "style": "Бохо-шик",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "chalet-1.jpg": {
+      "path": "media/tours/chalet-1.jpg",
+      "type": "интерьер",
+      "style": "Шале",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "chalet-2.jpg": {
+      "path": "media/tours/chalet-2.jpg",
+      "type": "интерьер",
+      "style": "Шале",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "chalet-3.jpg": {
+      "path": "media/tours/chalet-3.jpg",
+      "type": "интерьер",
+      "style": "Шале",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "chalet-4.jpg": {
+      "path": "media/tours/chalet-4.jpg",
+      "type": "интерьер",
+      "style": "Шале",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "chalet-5.jpg": {
+      "path": "media/tours/chalet-5.jpg",
+      "type": "интерьер",
+      "style": "Шале",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "mediterranean-1.jpg": {
+      "path": "media/tours/mediterranean-1.jpg",
+      "type": "интерьер",
+      "style": "Средиземноморский",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "mediterranean-2.jpg": {
+      "path": "media/tours/mediterranean-2.jpg",
+      "type": "интерьер",
+      "style": "Средиземноморский",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "mediterranean-3.jpg": {
+      "path": "media/tours/mediterranean-3.jpg",
+      "type": "интерьер",
+      "style": "Средиземноморский",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "mediterranean-4.jpg": {
+      "path": "media/tours/mediterranean-4.jpg",
+      "type": "интерьер",
+      "style": "Средиземноморский",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "mediterranean-5.jpg": {
+      "path": "media/tours/mediterranean-5.jpg",
+      "type": "интерьер",
+      "style": "Средиземноморский",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "country-1.jpg": {
+      "path": "media/tours/country-1.jpg",
+      "type": "интерьер",
+      "style": "Кантри",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "country-2.jpg": {
+      "path": "media/tours/country-2.jpg",
+      "type": "интерьер",
+      "style": "Кантри",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "country-3.jpg": {
+      "path": "media/tours/country-3.jpg",
+      "type": "интерьер",
+      "style": "Кантри",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "country-4.jpg": {
+      "path": "media/tours/country-4.jpg",
+      "type": "интерьер",
+      "style": "Кантри",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "country-5.jpg": {
+      "path": "media/tours/country-5.jpg",
+      "type": "интерьер",
+      "style": "Кантри",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "victorian-1.jpg": {
+      "path": "media/tours/victorian-1.jpg",
+      "type": "интерьер",
+      "style": "Викторианский",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "victorian-2.jpg": {
+      "path": "media/tours/victorian-2.jpg",
+      "type": "интерьер",
+      "style": "Викторианский",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "victorian-3.jpg": {
+      "path": "media/tours/victorian-3.jpg",
+      "type": "интерьер",
+      "style": "Викторианский",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "victorian-4.jpg": {
+      "path": "media/tours/victorian-4.jpg",
+      "type": "интерьер",
+      "style": "Викторианский",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "victorian-5.jpg": {
+      "path": "media/tours/victorian-5.jpg",
+      "type": "интерьер",
+      "style": "Викторианский",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "empire-1.jpg": {
+      "path": "media/tours/empire-1.jpg",
+      "type": "интерьер",
+      "style": "Ампир",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "empire-2.jpg": {
+      "path": "media/tours/empire-2.jpg",
+      "type": "интерьер",
+      "style": "Ампир",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "empire-3.jpg": {
+      "path": "media/tours/empire-3.jpg",
+      "type": "интерьер",
+      "style": "Ампир",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "empire-4.jpg": {
+      "path": "media/tours/empire-4.jpg",
+      "type": "интерьер",
+      "style": "Ампир",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "empire-5.jpg": {
+      "path": "media/tours/empire-5.jpg",
+      "type": "интерьер",
+      "style": "Ампир",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "baroque-1.jpg": {
+      "path": "media/tours/baroque-1.jpg",
+      "type": "интерьер",
+      "style": "Барокко",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "baroque-2.jpg": {
+      "path": "media/tours/baroque-2.jpg",
+      "type": "интерьер",
+      "style": "Барокко",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "baroque-3.jpg": {
+      "path": "media/tours/baroque-3.jpg",
+      "type": "интерьер",
+      "style": "Барокко",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "baroque-4.jpg": {
+      "path": "media/tours/baroque-4.jpg",
+      "type": "интерьер",
+      "style": "Барокко",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "baroque-5.jpg": {
+      "path": "media/tours/baroque-5.jpg",
+      "type": "интерьер",
+      "style": "Барокко",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "rococo-1.jpg": {
+      "path": "media/tours/rococo-1.jpg",
+      "type": "интерьер",
+      "style": "Рококо",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "rococo-2.jpg": {
+      "path": "media/tours/rococo-2.jpg",
+      "type": "интерьер",
+      "style": "Рококо",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "rococo-3.jpg": {
+      "path": "media/tours/rococo-3.jpg",
+      "type": "интерьер",
+      "style": "Рококо",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "rococo-4.jpg": {
+      "path": "media/tours/rococo-4.jpg",
+      "type": "интерьер",
+      "style": "Рококо",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "rococo-5.jpg": {
+      "path": "media/tours/rococo-5.jpg",
+      "type": "интерьер",
+      "style": "Рококо",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "colonial-1.jpg": {
+      "path": "media/tours/colonial-1.jpg",
+      "type": "интерьер",
+      "style": "Колониальный",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "colonial-2.jpg": {
+      "path": "media/tours/colonial-2.jpg",
+      "type": "интерьер",
+      "style": "Колониальный",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "colonial-3.jpg": {
+      "path": "media/tours/colonial-3.jpg",
+      "type": "интерьер",
+      "style": "Колониальный",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "colonial-4.jpg": {
+      "path": "media/tours/colonial-4.jpg",
+      "type": "интерьер",
+      "style": "Колониальный",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "colonial-5.jpg": {
+      "path": "media/tours/colonial-5.jpg",
+      "type": "интерьер",
+      "style": "Колониальный",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "moroccan-1.jpg": {
+      "path": "media/tours/moroccan-1.jpg",
+      "type": "интерьер",
+      "style": "Марокканский",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "moroccan-2.jpg": {
+      "path": "media/tours/moroccan-2.jpg",
+      "type": "интерьер",
+      "style": "Марокканский",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "moroccan-3.jpg": {
+      "path": "media/tours/moroccan-3.jpg",
+      "type": "интерьер",
+      "style": "Марокканский",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "moroccan-4.jpg": {
+      "path": "media/tours/moroccan-4.jpg",
+      "type": "интерьер",
+      "style": "Марокканский",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "moroccan-5.jpg": {
+      "path": "media/tours/moroccan-5.jpg",
+      "type": "интерьер",
+      "style": "Марокканский",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "ethnic-1.jpg": {
+      "path": "media/tours/ethnic-1.jpg",
+      "type": "интерьер",
+      "style": "Этнический",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "ethnic-2.jpg": {
+      "path": "media/tours/ethnic-2.jpg",
+      "type": "интерьер",
+      "style": "Этнический",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "ethnic-3.jpg": {
+      "path": "media/tours/ethnic-3.jpg",
+      "type": "интерьер",
+      "style": "Этнический",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "ethnic-4.jpg": {
+      "path": "media/tours/ethnic-4.jpg",
+      "type": "интерьер",
+      "style": "Этнический",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "ethnic-5.jpg": {
+      "path": "media/tours/ethnic-5.jpg",
+      "type": "интерьер",
+      "style": "Этнический",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "fusion-1.jpg": {
+      "path": "media/tours/fusion-1.jpg",
+      "type": "интерьер",
+      "style": "Фьюжн",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "fusion-2.jpg": {
+      "path": "media/tours/fusion-2.jpg",
+      "type": "интерьер",
+      "style": "Фьюжн",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "fusion-3.jpg": {
+      "path": "media/tours/fusion-3.jpg",
+      "type": "интерьер",
+      "style": "Фьюжн",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "fusion-4.jpg": {
+      "path": "media/tours/fusion-4.jpg",
+      "type": "интерьер",
+      "style": "Фьюжн",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "fusion-5.jpg": {
+      "path": "media/tours/fusion-5.jpg",
+      "type": "интерьер",
+      "style": "Фьюжн",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "retro-1.jpg": {
+      "path": "media/tours/retro-1.jpg",
+      "type": "интерьер",
+      "style": "Ретро",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "retro-2.jpg": {
+      "path": "media/tours/retro-2.jpg",
+      "type": "интерьер",
+      "style": "Ретро",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "retro-3.jpg": {
+      "path": "media/tours/retro-3.jpg",
+      "type": "интерьер",
+      "style": "Ретро",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "retro-4.jpg": {
+      "path": "media/tours/retro-4.jpg",
+      "type": "интерьер",
+      "style": "Ретро",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "retro-5.jpg": {
+      "path": "media/tours/retro-5.jpg",
+      "type": "интерьер",
+      "style": "Ретро",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "vintage-1.jpg": {
+      "path": "media/tours/vintage-1.jpg",
+      "type": "интерьер",
+      "style": "Винтаж",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "vintage-2.jpg": {
+      "path": "media/tours/vintage-2.jpg",
+      "type": "интерьер",
+      "style": "Винтаж",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "vintage-3.jpg": {
+      "path": "media/tours/vintage-3.jpg",
+      "type": "интерьер",
+      "style": "Винтаж",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "vintage-4.jpg": {
+      "path": "media/tours/vintage-4.jpg",
+      "type": "интерьер",
+      "style": "Винтаж",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "vintage-5.jpg": {
+      "path": "media/tours/vintage-5.jpg",
+      "type": "интерьер",
+      "style": "Винтаж",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "biophilic-1.jpg": {
+      "path": "media/tours/biophilic-1.jpg",
+      "type": "интерьер",
+      "style": "Биофильный",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "biophilic-2.jpg": {
+      "path": "media/tours/biophilic-2.jpg",
+      "type": "интерьер",
+      "style": "Биофильный",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "biophilic-3.jpg": {
+      "path": "media/tours/biophilic-3.jpg",
+      "type": "интерьер",
+      "style": "Биофильный",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "biophilic-4.jpg": {
+      "path": "media/tours/biophilic-4.jpg",
+      "type": "интерьер",
+      "style": "Биофильный",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "biophilic-5.jpg": {
+      "path": "media/tours/biophilic-5.jpg",
+      "type": "интерьер",
+      "style": "Биофильный",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "constructivism-1.jpg": {
+      "path": "media/tours/constructivism-1.jpg",
+      "type": "интерьер",
+      "style": "Конструктивизм",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "constructivism-2.jpg": {
+      "path": "media/tours/constructivism-2.jpg",
+      "type": "интерьер",
+      "style": "Конструктивизм",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "constructivism-3.jpg": {
+      "path": "media/tours/constructivism-3.jpg",
+      "type": "интерьер",
+      "style": "Конструктивизм",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "constructivism-4.jpg": {
+      "path": "media/tours/constructivism-4.jpg",
+      "type": "интерьер",
+      "style": "Конструктивизм",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "constructivism-5.jpg": {
+      "path": "media/tours/constructivism-5.jpg",
+      "type": "интерьер",
+      "style": "Конструктивизм",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "steampunk-1.jpg": {
+      "path": "media/tours/steampunk-1.jpg",
+      "type": "интерьер",
+      "style": "Стимпанк",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "steampunk-2.jpg": {
+      "path": "media/tours/steampunk-2.jpg",
+      "type": "интерьер",
+      "style": "Стимпанк",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "steampunk-3.jpg": {
+      "path": "media/tours/steampunk-3.jpg",
+      "type": "интерьер",
+      "style": "Стимпанк",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "steampunk-4.jpg": {
+      "path": "media/tours/steampunk-4.jpg",
+      "type": "интерьер",
+      "style": "Стимпанк",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "steampunk-5.jpg": {
+      "path": "media/tours/steampunk-5.jpg",
+      "type": "интерьер",
+      "style": "Стимпанк",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "tropical-1.jpg": {
+      "path": "media/tours/tropical-1.jpg",
+      "type": "интерьер",
+      "style": "Тропический",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "tropical-2.jpg": {
+      "path": "media/tours/tropical-2.jpg",
+      "type": "интерьер",
+      "style": "Тропический",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "tropical-3.jpg": {
+      "path": "media/tours/tropical-3.jpg",
+      "type": "интерьер",
+      "style": "Тропический",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "tropical-4.jpg": {
+      "path": "media/tours/tropical-4.jpg",
+      "type": "интерьер",
+      "style": "Тропический",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "tropical-5.jpg": {
+      "path": "media/tours/tropical-5.jpg",
+      "type": "интерьер",
+      "style": "Тропический",
+      "source": "OpenAI / AI visualization",
+      "tone": "естественный",
+      "marks": "нет",
+      "clean": true,
+      "bg_ok": false,
+      "selected": true
+    },
+    "editorial/06.jpg": {
+      "path": "media/editorial/06.jpg",
+      "thumb": "media/editorial/thumb-06.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": null,
+      "collection": null
+    },
+    "editorial/10.jpg": {
+      "path": "media/editorial/10.jpg",
+      "thumb": "media/editorial/thumb-10.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": null,
+      "collection": null
+    },
+    "editorial/14.jpg": {
+      "path": "media/editorial/14.jpg",
+      "thumb": "media/editorial/thumb-14.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": null,
+      "collection": null
+    },
+    "editorial/18.jpg": {
+      "path": "media/editorial/18.jpg",
+      "thumb": "media/editorial/thumb-18.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": null,
+      "collection": null
+    },
+    "editorial/21.jpg": {
+      "path": "media/editorial/21.jpg",
+      "thumb": "media/editorial/thumb-21.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": null,
+      "collection": null
+    },
+    "editorial/00.jpg": {
+      "path": "media/editorial/00.jpg",
+      "thumb": "media/editorial/thumb-00.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": null,
+      "collection": null
+    },
+    "editorial/compare-minimalism.jpg": {
+      "path": "media/editorial/compare-minimalism.jpg",
+      "thumb": "media/editorial/thumb-compare-minimalism.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "minimalism",
+      "collection": null
+    },
+    "editorial/compare-loft.jpg": {
+      "path": "media/editorial/compare-loft.jpg",
+      "thumb": "media/editorial/thumb-compare-loft.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "loft",
+      "collection": null
+    },
+    "editorial/compare-japandi.jpg": {
+      "path": "media/editorial/compare-japandi.jpg",
+      "thumb": "media/editorial/thumb-compare-japandi.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "japandi",
+      "collection": null
+    },
+    "editorial/compare-artdeco.jpg": {
+      "path": "media/editorial/compare-artdeco.jpg",
+      "thumb": "media/editorial/thumb-compare-artdeco.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "artdeco",
+      "collection": null
+    },
+    "editorial/compare-neoclassic.jpg": {
+      "path": "media/editorial/compare-neoclassic.jpg",
+      "thumb": "media/editorial/thumb-compare-neoclassic.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "neoclassic",
+      "collection": null
+    },
+    "editorial/contemporary-1.jpg": {
+      "path": "media/editorial/contemporary-1.jpg",
+      "thumb": "media/editorial/thumb-contemporary-1.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "contemporary",
+      "collection": null
+    },
+    "editorial/contemporary-2.jpg": {
+      "path": "media/editorial/contemporary-2.jpg",
+      "thumb": "media/editorial/thumb-contemporary-2.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "contemporary",
+      "collection": null
+    },
+    "editorial/contemporary-3.jpg": {
+      "path": "media/editorial/contemporary-3.jpg",
+      "thumb": "media/editorial/thumb-contemporary-3.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "contemporary",
+      "collection": null
+    },
+    "editorial/contemporary-4.jpg": {
+      "path": "media/editorial/contemporary-4.jpg",
+      "thumb": "media/editorial/thumb-contemporary-4.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "contemporary",
+      "collection": null
+    },
+    "editorial/contemporary-5.jpg": {
+      "path": "media/editorial/contemporary-5.jpg",
+      "thumb": "media/editorial/thumb-contemporary-5.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "contemporary",
+      "collection": null
+    },
+    "editorial/loft-1.jpg": {
+      "path": "media/editorial/loft-1.jpg",
+      "thumb": "media/editorial/thumb-loft-1.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "loft",
+      "collection": null
+    },
+    "editorial/loft-2.jpg": {
+      "path": "media/editorial/loft-2.jpg",
+      "thumb": "media/editorial/thumb-loft-2.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "loft",
+      "collection": null
+    },
+    "editorial/loft-3.jpg": {
+      "path": "media/editorial/loft-3.jpg",
+      "thumb": "media/editorial/thumb-loft-3.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "loft",
+      "collection": null
+    },
+    "editorial/loft-4.jpg": {
+      "path": "media/editorial/loft-4.jpg",
+      "thumb": "media/editorial/thumb-loft-4.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "loft",
+      "collection": null
+    },
+    "editorial/loft-5.jpg": {
+      "path": "media/editorial/loft-5.jpg",
+      "thumb": "media/editorial/thumb-loft-5.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "loft",
+      "collection": null
+    },
+    "editorial/minimalism-1.jpg": {
+      "path": "media/editorial/minimalism-1.jpg",
+      "thumb": "media/editorial/thumb-minimalism-1.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "minimalism",
+      "collection": null
+    },
+    "editorial/minimalism-2.jpg": {
+      "path": "media/editorial/minimalism-2.jpg",
+      "thumb": "media/editorial/thumb-minimalism-2.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "minimalism",
+      "collection": null
+    },
+    "editorial/minimalism-3.jpg": {
+      "path": "media/editorial/minimalism-3.jpg",
+      "thumb": "media/editorial/thumb-minimalism-3.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "minimalism",
+      "collection": null
+    },
+    "editorial/minimalism-4.jpg": {
+      "path": "media/editorial/minimalism-4.jpg",
+      "thumb": "media/editorial/thumb-minimalism-4.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "minimalism",
+      "collection": null
+    },
+    "editorial/minimalism-5.jpg": {
+      "path": "media/editorial/minimalism-5.jpg",
+      "thumb": "media/editorial/thumb-minimalism-5.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "minimalism",
+      "collection": null
+    },
+    "editorial/classic-1.jpg": {
+      "path": "media/editorial/classic-1.jpg",
+      "thumb": "media/editorial/thumb-classic-1.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "classic",
+      "collection": null
+    },
+    "editorial/classic-2.jpg": {
+      "path": "media/editorial/classic-2.jpg",
+      "thumb": "media/editorial/thumb-classic-2.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "classic",
+      "collection": null
+    },
+    "editorial/classic-3.jpg": {
+      "path": "media/editorial/classic-3.jpg",
+      "thumb": "media/editorial/thumb-classic-3.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "classic",
+      "collection": null
+    },
+    "editorial/classic-4.jpg": {
+      "path": "media/editorial/classic-4.jpg",
+      "thumb": "media/editorial/thumb-classic-4.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "classic",
+      "collection": null
+    },
+    "editorial/classic-5.jpg": {
+      "path": "media/editorial/classic-5.jpg",
+      "thumb": "media/editorial/thumb-classic-5.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "classic",
+      "collection": null
+    },
+    "editorial/artnouveau-1.jpg": {
+      "path": "media/editorial/artnouveau-1.jpg",
+      "thumb": "media/editorial/thumb-artnouveau-1.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "artnouveau",
+      "collection": null
+    },
+    "editorial/artnouveau-2.jpg": {
+      "path": "media/editorial/artnouveau-2.jpg",
+      "thumb": "media/editorial/thumb-artnouveau-2.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "artnouveau",
+      "collection": null
+    },
+    "editorial/artnouveau-3.jpg": {
+      "path": "media/editorial/artnouveau-3.jpg",
+      "thumb": "media/editorial/thumb-artnouveau-3.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "artnouveau",
+      "collection": null
+    },
+    "editorial/artnouveau-4.jpg": {
+      "path": "media/editorial/artnouveau-4.jpg",
+      "thumb": "media/editorial/thumb-artnouveau-4.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "artnouveau",
+      "collection": null
+    },
+    "editorial/artnouveau-5.jpg": {
+      "path": "media/editorial/artnouveau-5.jpg",
+      "thumb": "media/editorial/thumb-artnouveau-5.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "artnouveau",
+      "collection": null
+    },
+    "editorial/neoclassic-1.jpg": {
+      "path": "media/editorial/neoclassic-1.jpg",
+      "thumb": "media/editorial/thumb-neoclassic-1.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "neoclassic",
+      "collection": null
+    },
+    "editorial/neoclassic-2.jpg": {
+      "path": "media/editorial/neoclassic-2.jpg",
+      "thumb": "media/editorial/thumb-neoclassic-2.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "neoclassic",
+      "collection": null
+    },
+    "editorial/neoclassic-3.jpg": {
+      "path": "media/editorial/neoclassic-3.jpg",
+      "thumb": "media/editorial/thumb-neoclassic-3.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "neoclassic",
+      "collection": null
+    },
+    "editorial/neoclassic-4.jpg": {
+      "path": "media/editorial/neoclassic-4.jpg",
+      "thumb": "media/editorial/thumb-neoclassic-4.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "neoclassic",
+      "collection": null
+    },
+    "editorial/neoclassic-5.jpg": {
+      "path": "media/editorial/neoclassic-5.jpg",
+      "thumb": "media/editorial/thumb-neoclassic-5.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "neoclassic",
+      "collection": null
+    },
+    "editorial/artdeco-1.jpg": {
+      "path": "media/editorial/artdeco-1.jpg",
+      "thumb": "media/editorial/thumb-artdeco-1.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "artdeco",
+      "collection": null
+    },
+    "editorial/artdeco-2.jpg": {
+      "path": "media/editorial/artdeco-2.jpg",
+      "thumb": "media/editorial/thumb-artdeco-2.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "artdeco",
+      "collection": null
+    },
+    "editorial/artdeco-3.jpg": {
+      "path": "media/editorial/artdeco-3.jpg",
+      "thumb": "media/editorial/thumb-artdeco-3.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "artdeco",
+      "collection": null
+    },
+    "editorial/artdeco-4.jpg": {
+      "path": "media/editorial/artdeco-4.jpg",
+      "thumb": "media/editorial/thumb-artdeco-4.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "artdeco",
+      "collection": null
+    },
+    "editorial/artdeco-5.jpg": {
+      "path": "media/editorial/artdeco-5.jpg",
+      "thumb": "media/editorial/thumb-artdeco-5.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "artdeco",
+      "collection": null
+    },
+    "editorial/eco-1.jpg": {
+      "path": "media/editorial/eco-1.jpg",
+      "thumb": "media/editorial/thumb-eco-1.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "eco",
+      "collection": null
+    },
+    "editorial/eco-2.jpg": {
+      "path": "media/editorial/eco-2.jpg",
+      "thumb": "media/editorial/thumb-eco-2.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "eco",
+      "collection": null
+    },
+    "editorial/eco-3.jpg": {
+      "path": "media/editorial/eco-3.jpg",
+      "thumb": "media/editorial/thumb-eco-3.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "eco",
+      "collection": null
+    },
+    "editorial/eco-4.jpg": {
+      "path": "media/editorial/eco-4.jpg",
+      "thumb": "media/editorial/thumb-eco-4.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "eco",
+      "collection": null
+    },
+    "editorial/eco-5.jpg": {
+      "path": "media/editorial/eco-5.jpg",
+      "thumb": "media/editorial/thumb-eco-5.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "eco",
+      "collection": null
+    },
+    "editorial/hitech-1.jpg": {
+      "path": "media/editorial/hitech-1.jpg",
+      "thumb": "media/editorial/thumb-hitech-1.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "hitech",
+      "collection": null
+    },
+    "editorial/hitech-2.jpg": {
+      "path": "media/editorial/hitech-2.jpg",
+      "thumb": "media/editorial/thumb-hitech-2.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "hitech",
+      "collection": null
+    },
+    "editorial/hitech-3.jpg": {
+      "path": "media/editorial/hitech-3.jpg",
+      "thumb": "media/editorial/thumb-hitech-3.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "hitech",
+      "collection": null
+    },
+    "editorial/hitech-4.jpg": {
+      "path": "media/editorial/hitech-4.jpg",
+      "thumb": "media/editorial/thumb-hitech-4.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "hitech",
+      "collection": null
+    },
+    "editorial/hitech-5.jpg": {
+      "path": "media/editorial/hitech-5.jpg",
+      "thumb": "media/editorial/thumb-hitech-5.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "hitech",
+      "collection": null
+    },
+    "editorial/industrial-1.jpg": {
+      "path": "media/editorial/industrial-1.jpg",
+      "thumb": "media/editorial/thumb-industrial-1.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "industrial",
+      "collection": null
+    },
+    "editorial/industrial-2.jpg": {
+      "path": "media/editorial/industrial-2.jpg",
+      "thumb": "media/editorial/thumb-industrial-2.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "industrial",
+      "collection": null
+    },
+    "editorial/industrial-3.jpg": {
+      "path": "media/editorial/industrial-3.jpg",
+      "thumb": "media/editorial/thumb-industrial-3.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "industrial",
+      "collection": null
+    },
+    "editorial/industrial-4.jpg": {
+      "path": "media/editorial/industrial-4.jpg",
+      "thumb": "media/editorial/thumb-industrial-4.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "industrial",
+      "collection": null
+    },
+    "editorial/industrial-5.jpg": {
+      "path": "media/editorial/industrial-5.jpg",
+      "thumb": "media/editorial/thumb-industrial-5.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "industrial",
+      "collection": null
+    },
+    "editorial/provence-1.jpg": {
+      "path": "media/editorial/provence-1.jpg",
+      "thumb": "media/editorial/thumb-provence-1.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "provence",
+      "collection": null
+    },
+    "editorial/provence-2.jpg": {
+      "path": "media/editorial/provence-2.jpg",
+      "thumb": "media/editorial/thumb-provence-2.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "provence",
+      "collection": null
+    },
+    "editorial/provence-3.jpg": {
+      "path": "media/editorial/provence-3.jpg",
+      "thumb": "media/editorial/thumb-provence-3.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "provence",
+      "collection": null
+    },
+    "editorial/provence-4.jpg": {
+      "path": "media/editorial/provence-4.jpg",
+      "thumb": "media/editorial/thumb-provence-4.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "provence",
+      "collection": null
+    },
+    "editorial/provence-5.jpg": {
+      "path": "media/editorial/provence-5.jpg",
+      "thumb": "media/editorial/thumb-provence-5.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "provence",
+      "collection": null
+    },
+    "editorial/midcentury-1.jpg": {
+      "path": "media/editorial/midcentury-1.jpg",
+      "thumb": "media/editorial/thumb-midcentury-1.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "midcentury",
+      "collection": null
+    },
+    "editorial/midcentury-2.jpg": {
+      "path": "media/editorial/midcentury-2.jpg",
+      "thumb": "media/editorial/thumb-midcentury-2.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "midcentury",
+      "collection": null
+    },
+    "editorial/midcentury-3.jpg": {
+      "path": "media/editorial/midcentury-3.jpg",
+      "thumb": "media/editorial/thumb-midcentury-3.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "midcentury",
+      "collection": null
+    },
+    "editorial/midcentury-4.jpg": {
+      "path": "media/editorial/midcentury-4.jpg",
+      "thumb": "media/editorial/thumb-midcentury-4.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "midcentury",
+      "collection": null
+    },
+    "editorial/midcentury-5.jpg": {
+      "path": "media/editorial/midcentury-5.jpg",
+      "thumb": "media/editorial/thumb-midcentury-5.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "midcentury",
+      "collection": null
+    },
+    "editorial/scandi-1.jpg": {
+      "path": "media/editorial/scandi-1.jpg",
+      "thumb": "media/editorial/thumb-scandi-1.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "scandi",
+      "collection": null
+    },
+    "editorial/scandi-2.jpg": {
+      "path": "media/editorial/scandi-2.jpg",
+      "thumb": "media/editorial/thumb-scandi-2.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "scandi",
+      "collection": null
+    },
+    "editorial/scandi-3.jpg": {
+      "path": "media/editorial/scandi-3.jpg",
+      "thumb": "media/editorial/thumb-scandi-3.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "scandi",
+      "collection": null
+    },
+    "editorial/scandi-4.jpg": {
+      "path": "media/editorial/scandi-4.jpg",
+      "thumb": "media/editorial/thumb-scandi-4.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "scandi",
+      "collection": null
+    },
+    "editorial/scandi-5.jpg": {
+      "path": "media/editorial/scandi-5.jpg",
+      "thumb": "media/editorial/thumb-scandi-5.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "scandi",
+      "collection": null
+    },
+    "editorial/japandi-1.jpg": {
+      "path": "media/editorial/japandi-1.jpg",
+      "thumb": "media/editorial/thumb-japandi-1.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "japandi",
+      "collection": null
+    },
+    "editorial/japandi-2.jpg": {
+      "path": "media/editorial/japandi-2.jpg",
+      "thumb": "media/editorial/thumb-japandi-2.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "japandi",
+      "collection": null
+    },
+    "editorial/japandi-3.jpg": {
+      "path": "media/editorial/japandi-3.jpg",
+      "thumb": "media/editorial/thumb-japandi-3.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "japandi",
+      "collection": null
+    },
+    "editorial/japandi-4.jpg": {
+      "path": "media/editorial/japandi-4.jpg",
+      "thumb": "media/editorial/thumb-japandi-4.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "japandi",
+      "collection": null
+    },
+    "editorial/japandi-5.jpg": {
+      "path": "media/editorial/japandi-5.jpg",
+      "thumb": "media/editorial/thumb-japandi-5.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "japandi",
+      "collection": null
+    },
+    "editorial/wabisabi-1.jpg": {
+      "path": "media/editorial/wabisabi-1.jpg",
+      "thumb": "media/editorial/thumb-wabisabi-1.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "wabisabi",
+      "collection": null
+    },
+    "editorial/wabisabi-2.jpg": {
+      "path": "media/editorial/wabisabi-2.jpg",
+      "thumb": "media/editorial/thumb-wabisabi-2.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "wabisabi",
+      "collection": null
+    },
+    "editorial/wabisabi-3.jpg": {
+      "path": "media/editorial/wabisabi-3.jpg",
+      "thumb": "media/editorial/thumb-wabisabi-3.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "wabisabi",
+      "collection": null
+    },
+    "editorial/wabisabi-4.jpg": {
+      "path": "media/editorial/wabisabi-4.jpg",
+      "thumb": "media/editorial/thumb-wabisabi-4.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "wabisabi",
+      "collection": null
+    },
+    "editorial/wabisabi-5.jpg": {
+      "path": "media/editorial/wabisabi-5.jpg",
+      "thumb": "media/editorial/thumb-wabisabi-5.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "wabisabi",
+      "collection": null
+    },
+    "editorial/boho-1.jpg": {
+      "path": "media/editorial/boho-1.jpg",
+      "thumb": "media/editorial/thumb-boho-1.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "boho",
+      "collection": null
+    },
+    "editorial/boho-2.jpg": {
+      "path": "media/editorial/boho-2.jpg",
+      "thumb": "media/editorial/thumb-boho-2.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "boho",
+      "collection": null
+    },
+    "editorial/boho-3.jpg": {
+      "path": "media/editorial/boho-3.jpg",
+      "thumb": "media/editorial/thumb-boho-3.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "boho",
+      "collection": null
+    },
+    "editorial/boho-4.jpg": {
+      "path": "media/editorial/boho-4.jpg",
+      "thumb": "media/editorial/thumb-boho-4.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "boho",
+      "collection": null
+    },
+    "editorial/boho-5.jpg": {
+      "path": "media/editorial/boho-5.jpg",
+      "thumb": "media/editorial/thumb-boho-5.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "boho",
+      "collection": null
+    },
+    "editorial/bohochic-1.jpg": {
+      "path": "media/editorial/bohochic-1.jpg",
+      "thumb": "media/editorial/thumb-bohochic-1.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "bohochic",
+      "collection": null
+    },
+    "editorial/bohochic-2.jpg": {
+      "path": "media/editorial/bohochic-2.jpg",
+      "thumb": "media/editorial/thumb-bohochic-2.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "bohochic",
+      "collection": null
+    },
+    "editorial/bohochic-3.jpg": {
+      "path": "media/editorial/bohochic-3.jpg",
+      "thumb": "media/editorial/thumb-bohochic-3.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "bohochic",
+      "collection": null
+    },
+    "editorial/bohochic-4.jpg": {
+      "path": "media/editorial/bohochic-4.jpg",
+      "thumb": "media/editorial/thumb-bohochic-4.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "bohochic",
+      "collection": null
+    },
+    "editorial/bohochic-5.jpg": {
+      "path": "media/editorial/bohochic-5.jpg",
+      "thumb": "media/editorial/thumb-bohochic-5.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "bohochic",
+      "collection": null
+    },
+    "editorial/chalet-1.jpg": {
+      "path": "media/editorial/chalet-1.jpg",
+      "thumb": "media/editorial/thumb-chalet-1.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "chalet",
+      "collection": null
+    },
+    "editorial/chalet-2.jpg": {
+      "path": "media/editorial/chalet-2.jpg",
+      "thumb": "media/editorial/thumb-chalet-2.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "chalet",
+      "collection": null
+    },
+    "editorial/chalet-3.jpg": {
+      "path": "media/editorial/chalet-3.jpg",
+      "thumb": "media/editorial/thumb-chalet-3.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "chalet",
+      "collection": null
+    },
+    "editorial/chalet-4.jpg": {
+      "path": "media/editorial/chalet-4.jpg",
+      "thumb": "media/editorial/thumb-chalet-4.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "chalet",
+      "collection": null
+    },
+    "editorial/chalet-5.jpg": {
+      "path": "media/editorial/chalet-5.jpg",
+      "thumb": "media/editorial/thumb-chalet-5.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "chalet",
+      "collection": null
+    },
+    "editorial/mediterranean-1.jpg": {
+      "path": "media/editorial/mediterranean-1.jpg",
+      "thumb": "media/editorial/thumb-mediterranean-1.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "mediterranean",
+      "collection": null
+    },
+    "editorial/mediterranean-2.jpg": {
+      "path": "media/editorial/mediterranean-2.jpg",
+      "thumb": "media/editorial/thumb-mediterranean-2.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "mediterranean",
+      "collection": null
+    },
+    "editorial/mediterranean-3.jpg": {
+      "path": "media/editorial/mediterranean-3.jpg",
+      "thumb": "media/editorial/thumb-mediterranean-3.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "mediterranean",
+      "collection": null
+    },
+    "editorial/mediterranean-4.jpg": {
+      "path": "media/editorial/mediterranean-4.jpg",
+      "thumb": "media/editorial/thumb-mediterranean-4.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "mediterranean",
+      "collection": null
+    },
+    "editorial/mediterranean-5.jpg": {
+      "path": "media/editorial/mediterranean-5.jpg",
+      "thumb": "media/editorial/thumb-mediterranean-5.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "mediterranean",
+      "collection": null
+    },
+    "editorial/country-1.jpg": {
+      "path": "media/editorial/country-1.jpg",
+      "thumb": "media/editorial/thumb-country-1.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "country",
+      "collection": null
+    },
+    "editorial/country-2.jpg": {
+      "path": "media/editorial/country-2.jpg",
+      "thumb": "media/editorial/thumb-country-2.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "country",
+      "collection": null
+    },
+    "editorial/country-3.jpg": {
+      "path": "media/editorial/country-3.jpg",
+      "thumb": "media/editorial/thumb-country-3.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "country",
+      "collection": null
+    },
+    "editorial/country-4.jpg": {
+      "path": "media/editorial/country-4.jpg",
+      "thumb": "media/editorial/thumb-country-4.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "country",
+      "collection": null
+    },
+    "editorial/country-5.jpg": {
+      "path": "media/editorial/country-5.jpg",
+      "thumb": "media/editorial/thumb-country-5.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "country",
+      "collection": null
+    },
+    "editorial/victorian-1.jpg": {
+      "path": "media/editorial/victorian-1.jpg",
+      "thumb": "media/editorial/thumb-victorian-1.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "victorian",
+      "collection": null
+    },
+    "editorial/victorian-2.jpg": {
+      "path": "media/editorial/victorian-2.jpg",
+      "thumb": "media/editorial/thumb-victorian-2.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "victorian",
+      "collection": null
+    },
+    "editorial/victorian-3.jpg": {
+      "path": "media/editorial/victorian-3.jpg",
+      "thumb": "media/editorial/thumb-victorian-3.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "victorian",
+      "collection": null
+    },
+    "editorial/victorian-4.jpg": {
+      "path": "media/editorial/victorian-4.jpg",
+      "thumb": "media/editorial/thumb-victorian-4.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "victorian",
+      "collection": null
+    },
+    "editorial/victorian-5.jpg": {
+      "path": "media/editorial/victorian-5.jpg",
+      "thumb": "media/editorial/thumb-victorian-5.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "victorian",
+      "collection": null
+    },
+    "editorial/empire-1.jpg": {
+      "path": "media/editorial/empire-1.jpg",
+      "thumb": "media/editorial/thumb-empire-1.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "empire",
+      "collection": null
+    },
+    "editorial/empire-2.jpg": {
+      "path": "media/editorial/empire-2.jpg",
+      "thumb": "media/editorial/thumb-empire-2.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "empire",
+      "collection": null
+    },
+    "editorial/empire-3.jpg": {
+      "path": "media/editorial/empire-3.jpg",
+      "thumb": "media/editorial/thumb-empire-3.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "empire",
+      "collection": null
+    },
+    "editorial/empire-4.jpg": {
+      "path": "media/editorial/empire-4.jpg",
+      "thumb": "media/editorial/thumb-empire-4.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "empire",
+      "collection": null
+    },
+    "editorial/empire-5.jpg": {
+      "path": "media/editorial/empire-5.jpg",
+      "thumb": "media/editorial/thumb-empire-5.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "empire",
+      "collection": null
+    },
+    "editorial/baroque-1.jpg": {
+      "path": "media/editorial/baroque-1.jpg",
+      "thumb": "media/editorial/thumb-baroque-1.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "baroque",
+      "collection": null
+    },
+    "editorial/baroque-2.jpg": {
+      "path": "media/editorial/baroque-2.jpg",
+      "thumb": "media/editorial/thumb-baroque-2.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "baroque",
+      "collection": null
+    },
+    "editorial/baroque-3.jpg": {
+      "path": "media/editorial/baroque-3.jpg",
+      "thumb": "media/editorial/thumb-baroque-3.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "baroque",
+      "collection": null
+    },
+    "editorial/baroque-4.jpg": {
+      "path": "media/editorial/baroque-4.jpg",
+      "thumb": "media/editorial/thumb-baroque-4.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "baroque",
+      "collection": null
+    },
+    "editorial/baroque-5.jpg": {
+      "path": "media/editorial/baroque-5.jpg",
+      "thumb": "media/editorial/thumb-baroque-5.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "baroque",
+      "collection": null
+    },
+    "editorial/rococo-1.jpg": {
+      "path": "media/editorial/rococo-1.jpg",
+      "thumb": "media/editorial/thumb-rococo-1.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "rococo",
+      "collection": null
+    },
+    "editorial/rococo-2.jpg": {
+      "path": "media/editorial/rococo-2.jpg",
+      "thumb": "media/editorial/thumb-rococo-2.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "rococo",
+      "collection": null
+    },
+    "editorial/rococo-3.jpg": {
+      "path": "media/editorial/rococo-3.jpg",
+      "thumb": "media/editorial/thumb-rococo-3.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "rococo",
+      "collection": null
+    },
+    "editorial/rococo-4.jpg": {
+      "path": "media/editorial/rococo-4.jpg",
+      "thumb": "media/editorial/thumb-rococo-4.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "rococo",
+      "collection": null
+    },
+    "editorial/rococo-5.jpg": {
+      "path": "media/editorial/rococo-5.jpg",
+      "thumb": "media/editorial/thumb-rococo-5.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "rococo",
+      "collection": null
+    },
+    "editorial/colonial-1.jpg": {
+      "path": "media/editorial/colonial-1.jpg",
+      "thumb": "media/editorial/thumb-colonial-1.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "colonial",
+      "collection": null
+    },
+    "editorial/colonial-2.jpg": {
+      "path": "media/editorial/colonial-2.jpg",
+      "thumb": "media/editorial/thumb-colonial-2.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "colonial",
+      "collection": null
+    },
+    "editorial/colonial-3.jpg": {
+      "path": "media/editorial/colonial-3.jpg",
+      "thumb": "media/editorial/thumb-colonial-3.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "colonial",
+      "collection": null
+    },
+    "editorial/colonial-4.jpg": {
+      "path": "media/editorial/colonial-4.jpg",
+      "thumb": "media/editorial/thumb-colonial-4.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "colonial",
+      "collection": null
+    },
+    "editorial/colonial-5.jpg": {
+      "path": "media/editorial/colonial-5.jpg",
+      "thumb": "media/editorial/thumb-colonial-5.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "colonial",
+      "collection": null
+    },
+    "editorial/moroccan-1.jpg": {
+      "path": "media/editorial/moroccan-1.jpg",
+      "thumb": "media/editorial/thumb-moroccan-1.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "moroccan",
+      "collection": null
+    },
+    "editorial/moroccan-2.jpg": {
+      "path": "media/editorial/moroccan-2.jpg",
+      "thumb": "media/editorial/thumb-moroccan-2.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "moroccan",
+      "collection": null
+    },
+    "editorial/moroccan-3.jpg": {
+      "path": "media/editorial/moroccan-3.jpg",
+      "thumb": "media/editorial/thumb-moroccan-3.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "moroccan",
+      "collection": null
+    },
+    "editorial/moroccan-4.jpg": {
+      "path": "media/editorial/moroccan-4.jpg",
+      "thumb": "media/editorial/thumb-moroccan-4.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "moroccan",
+      "collection": null
+    },
+    "editorial/moroccan-5.jpg": {
+      "path": "media/editorial/moroccan-5.jpg",
+      "thumb": "media/editorial/thumb-moroccan-5.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "moroccan",
+      "collection": null
+    },
+    "editorial/ethnic-1.jpg": {
+      "path": "media/editorial/ethnic-1.jpg",
+      "thumb": "media/editorial/thumb-ethnic-1.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "ethnic",
+      "collection": null
+    },
+    "editorial/ethnic-2.jpg": {
+      "path": "media/editorial/ethnic-2.jpg",
+      "thumb": "media/editorial/thumb-ethnic-2.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "ethnic",
+      "collection": null
+    },
+    "editorial/ethnic-3.jpg": {
+      "path": "media/editorial/ethnic-3.jpg",
+      "thumb": "media/editorial/thumb-ethnic-3.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "ethnic",
+      "collection": null
+    },
+    "editorial/ethnic-4.jpg": {
+      "path": "media/editorial/ethnic-4.jpg",
+      "thumb": "media/editorial/thumb-ethnic-4.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "ethnic",
+      "collection": null
+    },
+    "editorial/ethnic-5.jpg": {
+      "path": "media/editorial/ethnic-5.jpg",
+      "thumb": "media/editorial/thumb-ethnic-5.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "ethnic",
+      "collection": null
+    },
+    "editorial/fusion-1.jpg": {
+      "path": "media/editorial/fusion-1.jpg",
+      "thumb": "media/editorial/thumb-fusion-1.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "fusion",
+      "collection": null
+    },
+    "editorial/fusion-2.jpg": {
+      "path": "media/editorial/fusion-2.jpg",
+      "thumb": "media/editorial/thumb-fusion-2.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "fusion",
+      "collection": null
+    },
+    "editorial/fusion-3.jpg": {
+      "path": "media/editorial/fusion-3.jpg",
+      "thumb": "media/editorial/thumb-fusion-3.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "fusion",
+      "collection": null
+    },
+    "editorial/fusion-4.jpg": {
+      "path": "media/editorial/fusion-4.jpg",
+      "thumb": "media/editorial/thumb-fusion-4.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "fusion",
+      "collection": null
+    },
+    "editorial/fusion-5.jpg": {
+      "path": "media/editorial/fusion-5.jpg",
+      "thumb": "media/editorial/thumb-fusion-5.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "fusion",
+      "collection": null
+    },
+    "editorial/retro-1.jpg": {
+      "path": "media/editorial/retro-1.jpg",
+      "thumb": "media/editorial/thumb-retro-1.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "retro",
+      "collection": null
+    },
+    "editorial/retro-2.jpg": {
+      "path": "media/editorial/retro-2.jpg",
+      "thumb": "media/editorial/thumb-retro-2.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "retro",
+      "collection": null
+    },
+    "editorial/retro-3.jpg": {
+      "path": "media/editorial/retro-3.jpg",
+      "thumb": "media/editorial/thumb-retro-3.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "retro",
+      "collection": null
+    },
+    "editorial/retro-4.jpg": {
+      "path": "media/editorial/retro-4.jpg",
+      "thumb": "media/editorial/thumb-retro-4.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "retro",
+      "collection": null
+    },
+    "editorial/retro-5.jpg": {
+      "path": "media/editorial/retro-5.jpg",
+      "thumb": "media/editorial/thumb-retro-5.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "retro",
+      "collection": null
+    },
+    "editorial/vintage-1.jpg": {
+      "path": "media/editorial/vintage-1.jpg",
+      "thumb": "media/editorial/thumb-vintage-1.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "vintage",
+      "collection": null
+    },
+    "editorial/vintage-2.jpg": {
+      "path": "media/editorial/vintage-2.jpg",
+      "thumb": "media/editorial/thumb-vintage-2.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "vintage",
+      "collection": null
+    },
+    "editorial/vintage-3.jpg": {
+      "path": "media/editorial/vintage-3.jpg",
+      "thumb": "media/editorial/thumb-vintage-3.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "vintage",
+      "collection": null
+    },
+    "editorial/vintage-4.jpg": {
+      "path": "media/editorial/vintage-4.jpg",
+      "thumb": "media/editorial/thumb-vintage-4.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "vintage",
+      "collection": null
+    },
+    "editorial/vintage-5.jpg": {
+      "path": "media/editorial/vintage-5.jpg",
+      "thumb": "media/editorial/thumb-vintage-5.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "vintage",
+      "collection": null
+    },
+    "editorial/biophilic-1.jpg": {
+      "path": "media/editorial/biophilic-1.jpg",
+      "thumb": "media/editorial/thumb-biophilic-1.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "biophilic",
+      "collection": null
+    },
+    "editorial/biophilic-2.jpg": {
+      "path": "media/editorial/biophilic-2.jpg",
+      "thumb": "media/editorial/thumb-biophilic-2.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "biophilic",
+      "collection": null
+    },
+    "editorial/biophilic-3.jpg": {
+      "path": "media/editorial/biophilic-3.jpg",
+      "thumb": "media/editorial/thumb-biophilic-3.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "biophilic",
+      "collection": null
+    },
+    "editorial/biophilic-4.jpg": {
+      "path": "media/editorial/biophilic-4.jpg",
+      "thumb": "media/editorial/thumb-biophilic-4.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "biophilic",
+      "collection": null
+    },
+    "editorial/biophilic-5.jpg": {
+      "path": "media/editorial/biophilic-5.jpg",
+      "thumb": "media/editorial/thumb-biophilic-5.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "biophilic",
+      "collection": null
+    },
+    "editorial/constructivism-1.jpg": {
+      "path": "media/editorial/constructivism-1.jpg",
+      "thumb": "media/editorial/thumb-constructivism-1.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "constructivism",
+      "collection": null
+    },
+    "editorial/constructivism-2.jpg": {
+      "path": "media/editorial/constructivism-2.jpg",
+      "thumb": "media/editorial/thumb-constructivism-2.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "constructivism",
+      "collection": null
+    },
+    "editorial/constructivism-3.jpg": {
+      "path": "media/editorial/constructivism-3.jpg",
+      "thumb": "media/editorial/thumb-constructivism-3.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "constructivism",
+      "collection": null
+    },
+    "editorial/constructivism-4.jpg": {
+      "path": "media/editorial/constructivism-4.jpg",
+      "thumb": "media/editorial/thumb-constructivism-4.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "constructivism",
+      "collection": null
+    },
+    "editorial/constructivism-5.jpg": {
+      "path": "media/editorial/constructivism-5.jpg",
+      "thumb": "media/editorial/thumb-constructivism-5.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "constructivism",
+      "collection": null
+    },
+    "editorial/steampunk-1.jpg": {
+      "path": "media/editorial/steampunk-1.jpg",
+      "thumb": "media/editorial/thumb-steampunk-1.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "steampunk",
+      "collection": null
+    },
+    "editorial/steampunk-2.jpg": {
+      "path": "media/editorial/steampunk-2.jpg",
+      "thumb": "media/editorial/thumb-steampunk-2.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "steampunk",
+      "collection": null
+    },
+    "editorial/steampunk-3.jpg": {
+      "path": "media/editorial/steampunk-3.jpg",
+      "thumb": "media/editorial/thumb-steampunk-3.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "steampunk",
+      "collection": null
+    },
+    "editorial/steampunk-4.jpg": {
+      "path": "media/editorial/steampunk-4.jpg",
+      "thumb": "media/editorial/thumb-steampunk-4.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "steampunk",
+      "collection": null
+    },
+    "editorial/steampunk-5.jpg": {
+      "path": "media/editorial/steampunk-5.jpg",
+      "thumb": "media/editorial/thumb-steampunk-5.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "steampunk",
+      "collection": null
+    },
+    "editorial/tropical-1.jpg": {
+      "path": "media/editorial/tropical-1.jpg",
+      "thumb": "media/editorial/thumb-tropical-1.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "tropical",
+      "collection": null
+    },
+    "editorial/tropical-2.jpg": {
+      "path": "media/editorial/tropical-2.jpg",
+      "thumb": "media/editorial/thumb-tropical-2.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "tropical",
+      "collection": null
+    },
+    "editorial/tropical-3.jpg": {
+      "path": "media/editorial/tropical-3.jpg",
+      "thumb": "media/editorial/thumb-tropical-3.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "tropical",
+      "collection": null
+    },
+    "editorial/tropical-4.jpg": {
+      "path": "media/editorial/tropical-4.jpg",
+      "thumb": "media/editorial/thumb-tropical-4.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "tropical",
+      "collection": null
+    },
+    "editorial/tropical-5.jpg": {
+      "path": "media/editorial/tropical-5.jpg",
+      "thumb": "media/editorial/thumb-tropical-5.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": "tropical",
+      "collection": null
+    },
+    "editorial/apartments-1.jpg": {
+      "path": "media/editorial/apartments-1.jpg",
+      "thumb": "media/editorial/thumb-apartments-1.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": null,
+      "collection": "apartments"
+    },
+    "editorial/apartments-2.jpg": {
+      "path": "media/editorial/apartments-2.jpg",
+      "thumb": "media/editorial/thumb-apartments-2.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": null,
+      "collection": "apartments"
+    },
+    "editorial/apartments-3.jpg": {
+      "path": "media/editorial/apartments-3.jpg",
+      "thumb": "media/editorial/thumb-apartments-3.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": null,
+      "collection": "apartments"
+    },
+    "editorial/apartments-4.jpg": {
+      "path": "media/editorial/apartments-4.jpg",
+      "thumb": "media/editorial/thumb-apartments-4.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": null,
+      "collection": "apartments"
+    },
+    "editorial/apartments-5.jpg": {
+      "path": "media/editorial/apartments-5.jpg",
+      "thumb": "media/editorial/thumb-apartments-5.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": null,
+      "collection": "apartments"
+    },
+    "editorial/houses-1.jpg": {
+      "path": "media/editorial/houses-1.jpg",
+      "thumb": "media/editorial/thumb-houses-1.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": null,
+      "collection": "houses"
+    },
+    "editorial/houses-2.jpg": {
+      "path": "media/editorial/houses-2.jpg",
+      "thumb": "media/editorial/thumb-houses-2.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": null,
+      "collection": "houses"
+    },
+    "editorial/houses-3.jpg": {
+      "path": "media/editorial/houses-3.jpg",
+      "thumb": "media/editorial/thumb-houses-3.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": null,
+      "collection": "houses"
+    },
+    "editorial/houses-4.jpg": {
+      "path": "media/editorial/houses-4.jpg",
+      "thumb": "media/editorial/thumb-houses-4.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": null,
+      "collection": "houses"
+    },
+    "editorial/houses-5.jpg": {
+      "path": "media/editorial/houses-5.jpg",
+      "thumb": "media/editorial/thumb-houses-5.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": null,
+      "collection": "houses"
+    },
+    "editorial/offices-1.jpg": {
+      "path": "media/editorial/offices-1.jpg",
+      "thumb": "media/editorial/thumb-offices-1.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": null,
+      "collection": "offices"
+    },
+    "editorial/offices-2.jpg": {
+      "path": "media/editorial/offices-2.jpg",
+      "thumb": "media/editorial/thumb-offices-2.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": null,
+      "collection": "offices"
+    },
+    "editorial/offices-3.jpg": {
+      "path": "media/editorial/offices-3.jpg",
+      "thumb": "media/editorial/thumb-offices-3.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": null,
+      "collection": "offices"
+    },
+    "editorial/offices-4.jpg": {
+      "path": "media/editorial/offices-4.jpg",
+      "thumb": "media/editorial/thumb-offices-4.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": null,
+      "collection": "offices"
+    },
+    "editorial/offices-5.jpg": {
+      "path": "media/editorial/offices-5.jpg",
+      "thumb": "media/editorial/thumb-offices-5.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": null,
+      "collection": "offices"
+    },
+    "editorial/hotels-1.jpg": {
+      "path": "media/editorial/hotels-1.jpg",
+      "thumb": "media/editorial/thumb-hotels-1.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": null,
+      "collection": "hotels"
+    },
+    "editorial/hotels-2.jpg": {
+      "path": "media/editorial/hotels-2.jpg",
+      "thumb": "media/editorial/thumb-hotels-2.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": null,
+      "collection": "hotels"
+    },
+    "editorial/hotels-3.jpg": {
+      "path": "media/editorial/hotels-3.jpg",
+      "thumb": "media/editorial/thumb-hotels-3.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": null,
+      "collection": "hotels"
+    },
+    "editorial/hotels-4.jpg": {
+      "path": "media/editorial/hotels-4.jpg",
+      "thumb": "media/editorial/thumb-hotels-4.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": null,
+      "collection": "hotels"
+    },
+    "editorial/hotels-5.jpg": {
+      "path": "media/editorial/hotels-5.jpg",
+      "thumb": "media/editorial/thumb-hotels-5.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": null,
+      "collection": "hotels"
+    },
+    "editorial/restaurants-1.jpg": {
+      "path": "media/editorial/restaurants-1.jpg",
+      "thumb": "media/editorial/thumb-restaurants-1.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": null,
+      "collection": "restaurants"
+    },
+    "editorial/restaurants-2.jpg": {
+      "path": "media/editorial/restaurants-2.jpg",
+      "thumb": "media/editorial/thumb-restaurants-2.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": null,
+      "collection": "restaurants"
+    },
+    "editorial/restaurants-3.jpg": {
+      "path": "media/editorial/restaurants-3.jpg",
+      "thumb": "media/editorial/thumb-restaurants-3.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": null,
+      "collection": "restaurants"
+    },
+    "editorial/restaurants-4.jpg": {
+      "path": "media/editorial/restaurants-4.jpg",
+      "thumb": "media/editorial/thumb-restaurants-4.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": null,
+      "collection": "restaurants"
+    },
+    "editorial/restaurants-5.jpg": {
+      "path": "media/editorial/restaurants-5.jpg",
+      "thumb": "media/editorial/thumb-restaurants-5.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": null,
+      "collection": "restaurants"
+    },
+    "editorial/details-1.jpg": {
+      "path": "media/editorial/details-1.jpg",
+      "thumb": "media/editorial/thumb-details-1.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": null,
+      "collection": "details"
+    },
+    "editorial/details-2.jpg": {
+      "path": "media/editorial/details-2.jpg",
+      "thumb": "media/editorial/thumb-details-2.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": null,
+      "collection": "details"
+    },
+    "editorial/details-3.jpg": {
+      "path": "media/editorial/details-3.jpg",
+      "thumb": "media/editorial/thumb-details-3.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": null,
+      "collection": "details"
+    },
+    "editorial/details-4.jpg": {
+      "path": "media/editorial/details-4.jpg",
+      "thumb": "media/editorial/thumb-details-4.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": null,
+      "collection": "details"
+    },
+    "editorial/details-5.jpg": {
+      "path": "media/editorial/details-5.jpg",
+      "thumb": "media/editorial/thumb-details-5.jpg",
+      "source": "OpenAI ImageGen",
+      "type": "AI",
+      "style": null,
+      "collection": "details"
+    }
+  },
+  "stock_note": "16 стоковых кадров: Wikimedia Commons (CC) и Unsplash; источники в CREDITS.md",
+  "stage": "34 серии по пять визуализаций",
+  "collections": {
+    "apartments": {
+      "name": "Квартиры",
+      "caption": "Квартиры",
+      "photos": [
+        "img/n2-06.jpg",
+        "img/n2-03.jpg",
+        "img/n2-02.jpg",
+        "img/n2-04.jpg"
+      ],
+      "about": "Антресоль освобождает место для гостиной. Свет из окна доходит до кухни.",
+      "story": "Высокие шкафы собираем вдоль одной стены, чтобы оставить свободным путь к окну.",
+      "thumb": "media/thumbs/collection-apartments.jpg"
+    },
+    "houses": {
+      "name": "Частные дома",
+      "caption": "Дом мечты",
+      "photos": [
+        "media/img/style-chalet-audit1-03.jpg",
+        "media/img/style-chalet-audit1-01.jpg",
+        "media/img/style-chalet-audit1-02.jpg"
+      ],
+      "about": "Большие окна открывают вид на сад. Дерево связывает интерьер с пейзажем.",
+      "story": "Разверните кресло к окну и посмотрите, как меняется комната в течение дня.",
+      "thumb": "media/img/style-chalet-audit1-03.jpg"
+    },
+    "offices": {
+      "name": "Офисы и кабинеты",
+      "caption": "Кабинеты",
+      "photos": [
+        "img/p4-04.jpg",
+        "img/p4-06.jpg",
+        "img/p4-08.jpg",
+        "img/p4-07.jpg"
+      ],
+      "about": "Рабочий стол получает боковой свет. Для разговоров есть отдельный уголок.",
+      "story": "Проверьте, что видно за спиной на видеозвонке. Иногда достаточно повернуть стол.",
+      "thumb": "media/thumbs/collection-offices.jpg"
+    },
+    "hotels": {
+      "name": "Гостиницы",
+      "caption": "Гостиницы",
+      "photos": [
+        "media/img/unsplash-3.jpg",
+        "img/p2-02.jpg",
+        "img/p2-06.jpg"
+      ],
+      "about": "Спокойные спальни с мягким светом у изголовья. Плотные шторы помогают отдохнуть днём.",
+      "story": "Удобство номера начинается с мелочей. До выключателя можно дотянуться с подушки.",
+      "thumb": "media/thumbs/collection-hotels.jpg"
+    },
+    "restaurants": {
+      "name": "Рестораны",
+      "caption": "Рестораны",
+      "photos": [
+        "media/img/style-mediterranean-04.jpg",
+        "media/img/u-restaurant-3.jpg",
+        "media/img/style-japandi-02.jpg",
+        "media/img/style-steampunk-03.jpg"
+      ],
+      "about": "Свет выделяет каждый стол. Высокие окна оставляют зал открытым городу.",
+      "story": "Проверяем свет с места гостя. Лицо собеседника должно быть видно без резких теней.",
+      "thumb": "media/thumbs/collection-restaurants.jpg"
+    },
+    "details": {
+      "name": "Разное и детали",
+      "caption": "Детали",
+      "photos": [
+        "img/n1-03.jpg",
+        "img/n1-02.jpg",
+        "img/q3-14.jpg",
+        "media/img/u-midcentury-3.jpg"
+      ],
+      "about": "Рельеф дерева и керамики лучше виден в боковом свете. Латунь добавляет тёплые блики.",
+      "story": "Повторите одну форму в разных масштабах, например в зеркале и ручках комода.",
+      "thumb": "media/thumbs/collection-details.jpg"
+    }
+  }
+}

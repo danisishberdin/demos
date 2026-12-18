@@ -1,0 +1,815 @@
+{
+  "version": 1,
+  "updated": "2026-12-18",
+  "fonts_pool": {
+    "contemporary": {
+      "display": "Literata",
+      "text": "Onest",
+      "source": "https://fonts.googleapis.com/css2?family=Literata&display=swap",
+      "license": "OFL 1.1"
+    },
+    "loft": {
+      "display": "Unbounded",
+      "text": "Onest",
+      "source": "https://fonts.googleapis.com/css2?family=Unbounded&display=swap",
+      "license": "OFL 1.1"
+    },
+    "minimalism": {
+      "display": "Commissioner",
+      "text": "Onest",
+      "source": "https://fonts.googleapis.com/css2?family=Commissioner&display=swap",
+      "license": "OFL 1.1"
+    },
+    "classic": {
+      "display": "Cormorant SC",
+      "text": "Onest",
+      "source": "https://fonts.googleapis.com/css2?family=Cormorant+SC&display=swap",
+      "license": "OFL 1.1"
+    },
+    "artnouveau": {
+      "display": "El Messiri",
+      "text": "Onest",
+      "source": "https://fonts.googleapis.com/css2?family=El+Messiri&display=swap",
+      "license": "OFL 1.1"
+    },
+    "neoclassic": {
+      "display": "Prata",
+      "text": "Onest",
+      "source": "https://fonts.googleapis.com/css2?family=Prata&display=swap",
+      "license": "OFL 1.1"
+    },
+    "artdeco": {
+      "display": "Poiret One",
+      "text": "Onest",
+      "source": "https://fonts.googleapis.com/css2?family=Poiret+One&display=swap",
+      "license": "OFL 1.1"
+    },
+    "eco": {
+      "display": "Lora",
+      "text": "Onest",
+      "source": "https://fonts.googleapis.com/css2?family=Lora&display=swap",
+      "license": "OFL 1.1"
+    },
+    "hitech": {
+      "display": "Exo 2",
+      "text": "Onest",
+      "source": "https://fonts.googleapis.com/css2?family=Exo+2&display=swap",
+      "license": "OFL 1.1"
+    },
+    "industrial": {
+      "display": "Oswald",
+      "text": "Onest",
+      "source": "https://fonts.googleapis.com/css2?family=Oswald&display=swap",
+      "license": "OFL 1.1"
+    },
+    "provence": {
+      "display": "Marck Script",
+      "text": "Onest",
+      "source": "https://fonts.googleapis.com/css2?family=Marck+Script&display=swap",
+      "license": "OFL 1.1"
+    },
+    "midcentury": {
+      "display": "Comfortaa",
+      "text": "Onest",
+      "source": "https://fonts.googleapis.com/css2?family=Comfortaa&display=swap",
+      "license": "OFL 1.1"
+    },
+    "scandi": {
+      "display": "Manrope",
+      "text": "Onest",
+      "source": "https://fonts.googleapis.com/css2?family=Manrope&display=swap",
+      "license": "OFL 1.1"
+    },
+    "japandi": {
+      "display": "Jost",
+      "text": "Onest",
+      "source": "https://fonts.googleapis.com/css2?family=Jost&display=swap",
+      "license": "OFL 1.1"
+    },
+    "wabisabi": {
+      "display": "PT Serif",
+      "text": "Onest",
+      "source": "https://fonts.googleapis.com/css2?family=PT+Serif&display=swap",
+      "license": "OFL 1.1"
+    },
+    "boho": {
+      "display": "Caveat",
+      "text": "Onest",
+      "source": "https://fonts.googleapis.com/css2?family=Caveat&display=swap",
+      "license": "OFL 1.1"
+    },
+    "bohochic": {
+      "display": "Bad Script",
+      "text": "Onest",
+      "source": "https://fonts.googleapis.com/css2?family=Bad+Script&display=swap",
+      "license": "OFL 1.1"
+    },
+    "chalet": {
+      "display": "Bitter",
+      "text": "Onest",
+      "source": "https://fonts.googleapis.com/css2?family=Bitter&display=swap",
+      "license": "OFL 1.1"
+    },
+    "mediterranean": {
+      "display": "Alegreya",
+      "text": "Onest",
+      "source": "https://fonts.googleapis.com/css2?family=Alegreya&display=swap",
+      "license": "OFL 1.1"
+    },
+    "country": {
+      "display": "Kurale",
+      "text": "Onest",
+      "source": "https://fonts.googleapis.com/css2?family=Kurale&display=swap",
+      "license": "OFL 1.1"
+    },
+    "victorian": {
+      "display": "Old Standard TT",
+      "text": "Onest",
+      "source": "https://fonts.googleapis.com/css2?family=Old+Standard+TT&display=swap",
+      "license": "OFL 1.1"
+    },
+    "empire": {
+      "display": "Oranienbaum",
+      "text": "Onest",
+      "source": "https://fonts.googleapis.com/css2?family=Oranienbaum&display=swap",
+      "license": "OFL 1.1"
+    },
+    "baroque": {
+      "display": "Cormorant Infant",
+      "text": "Onest",
+      "source": "https://fonts.googleapis.com/css2?family=Cormorant+Infant&display=swap",
+      "license": "OFL 1.1"
+    },
+    "rococo": {
+      "display": "Cormorant",
+      "text": "Onest",
+      "source": "https://fonts.googleapis.com/css2?family=Cormorant&display=swap",
+      "license": "OFL 1.1"
+    },
+    "colonial": {
+      "display": "PT Serif Caption",
+      "text": "Onest",
+      "source": "https://fonts.googleapis.com/css2?family=PT+Serif+Caption&display=swap",
+      "license": "OFL 1.1"
+    },
+    "moroccan": {
+      "display": "Yeseva One",
+      "text": "Onest",
+      "source": "https://fonts.googleapis.com/css2?family=Yeseva+One&display=swap",
+      "license": "OFL 1.1"
+    },
+    "ethnic": {
+      "display": "Philosopher",
+      "text": "Onest",
+      "source": "https://fonts.googleapis.com/css2?family=Philosopher&display=swap",
+      "license": "OFL 1.1"
+    },
+    "fusion": {
+      "display": "Russo One",
+      "text": "Onest",
+      "source": "https://fonts.googleapis.com/css2?family=Russo+One&display=swap",
+      "license": "OFL 1.1"
+    },
+    "retro": {
+      "display": "Ruslan Display",
+      "text": "Onest",
+      "source": "https://fonts.googleapis.com/css2?family=Ruslan+Display&display=swap",
+      "license": "OFL 1.1"
+    },
+    "vintage": {
+      "display": "Playfair Display",
+      "text": "Onest",
+      "source": "https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap",
+      "license": "OFL 1.1"
+    },
+    "biophilic": {
+      "display": "Golos Text",
+      "text": "Onest",
+      "source": "https://fonts.googleapis.com/css2?family=Golos+Text&display=swap",
+      "license": "OFL 1.1"
+    },
+    "constructivism": {
+      "display": "Rubik Mono One",
+      "text": "Onest",
+      "source": "https://fonts.googleapis.com/css2?family=Rubik+Mono+One&display=swap",
+      "license": "OFL 1.1"
+    },
+    "steampunk": {
+      "display": "Kelly Slab",
+      "text": "Onest",
+      "source": "https://fonts.googleapis.com/css2?family=Kelly+Slab&display=swap",
+      "license": "OFL 1.1"
+    },
+    "tropical": {
+      "display": "Neucha",
+      "text": "Onest",
+      "source": "https://fonts.googleapis.com/css2?family=Neucha&display=swap",
+      "license": "OFL 1.1"
+    }
+  },
+  "moods": {
+    "light": {
+      "file": "media/audio/mood-light.ogg",
+      "title": "Ноктюрн, соч. 15 № 2",
+      "author": "Фридерик Шопен — Vadim Chaimovich",
+      "license": "CC0 1.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne_Op._15_no._2_in_F_sharp_major.ogg",
+      "duration": 36,
+      "bytes": 217490
+    },
+    "warm": {
+      "file": "media/audio/mood-warm.ogg",
+      "title": "Ноктюрн, соч. 15 № 1",
+      "author": "Фридерик Шопен — Luke Faulkner",
+      "license": "CC0 1.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne_Op._15_no._1_in_F_major.ogg",
+      "duration": 36,
+      "bytes": 218477
+    },
+    "minimal": {
+      "file": "media/audio/mood-minimal.ogg",
+      "title": "Ноктюрн, соч. 72 № 1",
+      "author": "Фридерик Шопен — Luke Faulkner",
+      "license": "CC0 1.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne_Op._posth._72_no._1.ogg",
+      "duration": 36,
+      "bytes": 220897
+    },
+    "luxurious": {
+      "file": "media/audio/mood-luxurious.ogg",
+      "title": "Ноктюрн, соч. 55 № 2",
+      "author": "Фридерик Шопен — Xuan He",
+      "license": "CC0 1.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne-op-55-no-2.ogg",
+      "duration": 36,
+      "bytes": 220760
+    },
+    "eco": {
+      "file": "media/audio/mood-eco.ogg",
+      "title": "Ноктюрн, соч. 15 № 3",
+      "author": "Фридерик Шопен — Olga Gurevich",
+      "license": "CC0 1.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Chopin_Nocturne_in_G_minor%2C_Op_15_no_3_Olga_Gurevich.ogg",
+      "duration": 36,
+      "bytes": 220478
+    },
+    "retro": {
+      "file": "media/audio/mood-retro.ogg",
+      "title": "Ноктюрн, соч. 55 № 1",
+      "author": "Фридерик Шопен — Luke Faulkner",
+      "license": "CC0 1.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne-op-55-no-1.ogg",
+      "duration": 36,
+      "bytes": 219609
+    },
+    "ethnic": {
+      "file": "media/audio/mood-ethnic.ogg",
+      "title": "Ноктюрн, соч. 37 № 1",
+      "author": "Фридерик Шопен — Constantin Stephan",
+      "license": "CC0 1.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Chopin-_Nocturne_op._37_no._1.ogg",
+      "duration": 36,
+      "bytes": 220787
+    },
+    "industrial": {
+      "file": "media/audio/mood-industrial.ogg",
+      "title": "Ноктюрн, соч. 48 № 2",
+      "author": "Фридерик Шопен — Luke Faulkner",
+      "license": "CC0 1.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Chopin_Nocturne_in_F_sharp_minor_Op_48_no_2_Luke_Faulkner.ogg",
+      "duration": 36,
+      "bytes": 220809
+    },
+    "coastal": {
+      "file": "media/audio/mood-coastal.ogg",
+      "title": "Ноктюрн, соч. 37 № 2",
+      "author": "Фридерик Шопен — Olga Gurevich",
+      "license": "CC0 1.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Chopin_Nocturne_Op_37_no_2_in_G_major_Olga_Gurevich.ogg",
+      "duration": 36,
+      "bytes": 220545
+    },
+    "moody": {
+      "file": "media/audio/mood-moody.ogg",
+      "title": "Ноктюрн, соч. 48 № 1",
+      "author": "Фридерик Шопен — Luke Faulkner",
+      "license": "CC0 1.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Chopin_Nocturne_in_C_minor_Op._48_no._1_Luke_Faulkner.ogg",
+      "duration": 36,
+      "bytes": 216436
+    }
+  },
+  "note": "Onest + display по маршруту. Ноктюрны Шопена, CC0 1.0, фрагменты 36 с.",
+  "styles": {
+    "contemporary": {
+      "font_display": "Literata",
+      "font_text": "Onest",
+      "font_pair": "contemporary",
+      "font_license": "SIL Open Font License 1.1",
+      "font_source": "https://fonts.googleapis.com/css2?family=Literata&display=swap",
+      "mood": "minimal",
+      "track_file": "media/audio/mood-minimal.ogg",
+      "track_title": "Ноктюрн, соч. 72 № 1",
+      "track_author": "Фридерик Шопен — Luke Faulkner",
+      "track_license": "CC0 1.0",
+      "track_source": "https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne_Op._posth._72_no._1.ogg",
+      "video_available": true,
+      "video_file": "media/tours/contemporary.webm"
+    },
+    "loft": {
+      "font_display": "Unbounded",
+      "font_text": "Onest",
+      "font_pair": "loft",
+      "font_license": "SIL Open Font License 1.1",
+      "font_source": "https://fonts.googleapis.com/css2?family=Unbounded&display=swap",
+      "mood": "industrial",
+      "track_file": "media/audio/mood-industrial.ogg",
+      "track_title": "Ноктюрн, соч. 48 № 2",
+      "track_author": "Фридерик Шопен — Luke Faulkner",
+      "track_license": "CC0 1.0",
+      "track_source": "https://commons.wikimedia.org/wiki/File:Chopin_Nocturne_in_F_sharp_minor_Op_48_no_2_Luke_Faulkner.ogg",
+      "video_available": true,
+      "video_file": "media/tours/loft.webm"
+    },
+    "minimalism": {
+      "font_display": "Commissioner",
+      "font_text": "Onest",
+      "font_pair": "minimalism",
+      "font_license": "SIL Open Font License 1.1",
+      "font_source": "https://fonts.googleapis.com/css2?family=Commissioner&display=swap",
+      "mood": "minimal",
+      "track_file": "media/audio/mood-minimal.ogg",
+      "track_title": "Ноктюрн, соч. 72 № 1",
+      "track_author": "Фридерик Шопен — Luke Faulkner",
+      "track_license": "CC0 1.0",
+      "track_source": "https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne_Op._posth._72_no._1.ogg",
+      "video_available": true,
+      "video_file": "media/tours/minimalism.webm"
+    },
+    "classic": {
+      "font_display": "Cormorant SC",
+      "font_text": "Onest",
+      "font_pair": "classic",
+      "font_license": "SIL Open Font License 1.1",
+      "font_source": "https://fonts.googleapis.com/css2?family=Cormorant+SC&display=swap",
+      "mood": "luxurious",
+      "track_file": "media/audio/mood-luxurious.ogg",
+      "track_title": "Ноктюрн, соч. 55 № 2",
+      "track_author": "Фридерик Шопен — Xuan He",
+      "track_license": "CC0 1.0",
+      "track_source": "https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne-op-55-no-2.ogg",
+      "video_available": true,
+      "video_file": "media/tours/classic.webm"
+    },
+    "artnouveau": {
+      "font_display": "El Messiri",
+      "font_text": "Onest",
+      "font_pair": "artnouveau",
+      "font_license": "SIL Open Font License 1.1",
+      "font_source": "https://fonts.googleapis.com/css2?family=El+Messiri&display=swap",
+      "mood": "warm",
+      "track_file": "media/audio/mood-warm.ogg",
+      "track_title": "Ноктюрн, соч. 15 № 1",
+      "track_author": "Фридерик Шопен — Luke Faulkner",
+      "track_license": "CC0 1.0",
+      "track_source": "https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne_Op._15_no._1_in_F_major.ogg",
+      "video_available": true,
+      "video_file": "media/tours/artnouveau.webm"
+    },
+    "neoclassic": {
+      "font_display": "Prata",
+      "font_text": "Onest",
+      "font_pair": "neoclassic",
+      "font_license": "SIL Open Font License 1.1",
+      "font_source": "https://fonts.googleapis.com/css2?family=Prata&display=swap",
+      "mood": "light",
+      "track_file": "media/audio/mood-light.ogg",
+      "track_title": "Ноктюрн, соч. 15 № 2",
+      "track_author": "Фридерик Шопен — Vadim Chaimovich",
+      "track_license": "CC0 1.0",
+      "track_source": "https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne_Op._15_no._2_in_F_sharp_major.ogg",
+      "video_available": true,
+      "video_file": "media/tours/neoclassic.webm"
+    },
+    "artdeco": {
+      "font_display": "Poiret One",
+      "font_text": "Onest",
+      "font_pair": "artdeco",
+      "font_license": "SIL Open Font License 1.1",
+      "font_source": "https://fonts.googleapis.com/css2?family=Poiret+One&display=swap",
+      "mood": "luxurious",
+      "track_file": "media/audio/mood-luxurious.ogg",
+      "track_title": "Ноктюрн, соч. 55 № 2",
+      "track_author": "Фридерик Шопен — Xuan He",
+      "track_license": "CC0 1.0",
+      "track_source": "https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne-op-55-no-2.ogg",
+      "video_available": true,
+      "video_file": "media/tours/artdeco.webm"
+    },
+    "eco": {
+      "font_display": "Lora",
+      "font_text": "Onest",
+      "font_pair": "eco",
+      "font_license": "SIL Open Font License 1.1",
+      "font_source": "https://fonts.googleapis.com/css2?family=Lora&display=swap",
+      "mood": "eco",
+      "track_file": "media/audio/mood-eco.ogg",
+      "track_title": "Ноктюрн, соч. 15 № 3",
+      "track_author": "Фридерик Шопен — Olga Gurevich",
+      "track_license": "CC0 1.0",
+      "track_source": "https://commons.wikimedia.org/wiki/File:Chopin_Nocturne_in_G_minor%2C_Op_15_no_3_Olga_Gurevich.ogg",
+      "video_available": true,
+      "video_file": "media/tours/eco.webm"
+    },
+    "hitech": {
+      "font_display": "Exo 2",
+      "font_text": "Onest",
+      "font_pair": "hitech",
+      "font_license": "SIL Open Font License 1.1",
+      "font_source": "https://fonts.googleapis.com/css2?family=Exo+2&display=swap",
+      "mood": "light",
+      "track_file": "media/audio/mood-light.ogg",
+      "track_title": "Ноктюрн, соч. 15 № 2",
+      "track_author": "Фридерик Шопен — Vadim Chaimovich",
+      "track_license": "CC0 1.0",
+      "track_source": "https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne_Op._15_no._2_in_F_sharp_major.ogg",
+      "video_available": true,
+      "video_file": "media/tours/hitech.webm"
+    },
+    "industrial": {
+      "font_display": "Oswald",
+      "font_text": "Onest",
+      "font_pair": "industrial",
+      "font_license": "SIL Open Font License 1.1",
+      "font_source": "https://fonts.googleapis.com/css2?family=Oswald&display=swap",
+      "mood": "industrial",
+      "track_file": "media/audio/mood-industrial.ogg",
+      "track_title": "Ноктюрн, соч. 48 № 2",
+      "track_author": "Фридерик Шопен — Luke Faulkner",
+      "track_license": "CC0 1.0",
+      "track_source": "https://commons.wikimedia.org/wiki/File:Chopin_Nocturne_in_F_sharp_minor_Op_48_no_2_Luke_Faulkner.ogg",
+      "video_available": true,
+      "video_file": "media/tours/industrial.webm"
+    },
+    "provence": {
+      "font_display": "Marck Script",
+      "font_text": "Onest",
+      "font_pair": "provence",
+      "font_license": "SIL Open Font License 1.1",
+      "font_source": "https://fonts.googleapis.com/css2?family=Marck+Script&display=swap",
+      "mood": "warm",
+      "track_file": "media/audio/mood-warm.ogg",
+      "track_title": "Ноктюрн, соч. 15 № 1",
+      "track_author": "Фридерик Шопен — Luke Faulkner",
+      "track_license": "CC0 1.0",
+      "track_source": "https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne_Op._15_no._1_in_F_major.ogg",
+      "video_available": true,
+      "video_file": "media/tours/provence.webm"
+    },
+    "midcentury": {
+      "font_display": "Comfortaa",
+      "font_text": "Onest",
+      "font_pair": "midcentury",
+      "font_license": "SIL Open Font License 1.1",
+      "font_source": "https://fonts.googleapis.com/css2?family=Comfortaa&display=swap",
+      "mood": "retro",
+      "track_file": "media/audio/mood-retro.ogg",
+      "track_title": "Ноктюрн, соч. 55 № 1",
+      "track_author": "Фридерик Шопен — Luke Faulkner",
+      "track_license": "CC0 1.0",
+      "track_source": "https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne-op-55-no-1.ogg",
+      "video_available": true,
+      "video_file": "media/tours/midcentury.webm"
+    },
+    "scandi": {
+      "font_display": "Manrope",
+      "font_text": "Onest",
+      "font_pair": "scandi",
+      "font_license": "SIL Open Font License 1.1",
+      "font_source": "https://fonts.googleapis.com/css2?family=Manrope&display=swap",
+      "mood": "light",
+      "track_file": "media/audio/mood-light.ogg",
+      "track_title": "Ноктюрн, соч. 15 № 2",
+      "track_author": "Фридерик Шопен — Vadim Chaimovich",
+      "track_license": "CC0 1.0",
+      "track_source": "https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne_Op._15_no._2_in_F_sharp_major.ogg",
+      "video_available": true,
+      "video_file": "media/tours/scandi.webm"
+    },
+    "japandi": {
+      "font_display": "Jost",
+      "font_text": "Onest",
+      "font_pair": "japandi",
+      "font_license": "SIL Open Font License 1.1",
+      "font_source": "https://fonts.googleapis.com/css2?family=Jost&display=swap",
+      "mood": "minimal",
+      "track_file": "media/audio/mood-minimal.ogg",
+      "track_title": "Ноктюрн, соч. 72 № 1",
+      "track_author": "Фридерик Шопен — Luke Faulkner",
+      "track_license": "CC0 1.0",
+      "track_source": "https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne_Op._posth._72_no._1.ogg",
+      "video_available": true,
+      "video_file": "media/tours/japandi.webm"
+    },
+    "wabisabi": {
+      "font_display": "PT Serif",
+      "font_text": "Onest",
+      "font_pair": "wabisabi",
+      "font_license": "SIL Open Font License 1.1",
+      "font_source": "https://fonts.googleapis.com/css2?family=PT+Serif&display=swap",
+      "mood": "minimal",
+      "track_file": "media/audio/mood-minimal.ogg",
+      "track_title": "Ноктюрн, соч. 72 № 1",
+      "track_author": "Фридерик Шопен — Luke Faulkner",
+      "track_license": "CC0 1.0",
+      "track_source": "https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne_Op._posth._72_no._1.ogg",
+      "video_available": true,
+      "video_file": "media/tours/wabisabi.webm"
+    },
+    "boho": {
+      "font_display": "Caveat",
+      "font_text": "Onest",
+      "font_pair": "boho",
+      "font_license": "SIL Open Font License 1.1",
+      "font_source": "https://fonts.googleapis.com/css2?family=Caveat&display=swap",
+      "mood": "warm",
+      "track_file": "media/audio/mood-warm.ogg",
+      "track_title": "Ноктюрн, соч. 15 № 1",
+      "track_author": "Фридерик Шопен — Luke Faulkner",
+      "track_license": "CC0 1.0",
+      "track_source": "https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne_Op._15_no._1_in_F_major.ogg",
+      "video_available": true,
+      "video_file": "media/tours/boho.webm"
+    },
+    "bohochic": {
+      "font_display": "Bad Script",
+      "font_text": "Onest",
+      "font_pair": "bohochic",
+      "font_license": "SIL Open Font License 1.1",
+      "font_source": "https://fonts.googleapis.com/css2?family=Bad+Script&display=swap",
+      "mood": "luxurious",
+      "track_file": "media/audio/mood-luxurious.ogg",
+      "track_title": "Ноктюрн, соч. 55 № 2",
+      "track_author": "Фридерик Шопен — Xuan He",
+      "track_license": "CC0 1.0",
+      "track_source": "https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne-op-55-no-2.ogg",
+      "video_available": true,
+      "video_file": "media/tours/bohochic.webm"
+    },
+    "chalet": {
+      "font_display": "Bitter",
+      "font_text": "Onest",
+      "font_pair": "chalet",
+      "font_license": "SIL Open Font License 1.1",
+      "font_source": "https://fonts.googleapis.com/css2?family=Bitter&display=swap",
+      "mood": "warm",
+      "track_file": "media/audio/mood-warm.ogg",
+      "track_title": "Ноктюрн, соч. 15 № 1",
+      "track_author": "Фридерик Шопен — Luke Faulkner",
+      "track_license": "CC0 1.0",
+      "track_source": "https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne_Op._15_no._1_in_F_major.ogg",
+      "video_available": true,
+      "video_file": "media/tours/chalet.webm"
+    },
+    "mediterranean": {
+      "font_display": "Alegreya",
+      "font_text": "Onest",
+      "font_pair": "mediterranean",
+      "font_license": "SIL Open Font License 1.1",
+      "font_source": "https://fonts.googleapis.com/css2?family=Alegreya&display=swap",
+      "mood": "coastal",
+      "track_file": "media/audio/mood-coastal.ogg",
+      "track_title": "Ноктюрн, соч. 37 № 2",
+      "track_author": "Фридерик Шопен — Olga Gurevich",
+      "track_license": "CC0 1.0",
+      "track_source": "https://commons.wikimedia.org/wiki/File:Chopin_Nocturne_Op_37_no_2_in_G_major_Olga_Gurevich.ogg",
+      "video_available": true,
+      "video_file": "media/tours/mediterranean.webm"
+    },
+    "country": {
+      "font_display": "Kurale",
+      "font_text": "Onest",
+      "font_pair": "country",
+      "font_license": "SIL Open Font License 1.1",
+      "font_source": "https://fonts.googleapis.com/css2?family=Kurale&display=swap",
+      "mood": "warm",
+      "track_file": "media/audio/mood-warm.ogg",
+      "track_title": "Ноктюрн, соч. 15 № 1",
+      "track_author": "Фридерик Шопен — Luke Faulkner",
+      "track_license": "CC0 1.0",
+      "track_source": "https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne_Op._15_no._1_in_F_major.ogg",
+      "video_available": true,
+      "video_file": "media/tours/country.webm"
+    },
+    "victorian": {
+      "font_display": "Old Standard TT",
+      "font_text": "Onest",
+      "font_pair": "victorian",
+      "font_license": "SIL Open Font License 1.1",
+      "font_source": "https://fonts.googleapis.com/css2?family=Old+Standard+TT&display=swap",
+      "mood": "moody",
+      "track_file": "media/audio/mood-moody.ogg",
+      "track_title": "Ноктюрн, соч. 48 № 1",
+      "track_author": "Фридерик Шопен — Luke Faulkner",
+      "track_license": "CC0 1.0",
+      "track_source": "https://commons.wikimedia.org/wiki/File:Chopin_Nocturne_in_C_minor_Op._48_no._1_Luke_Faulkner.ogg",
+      "video_available": true,
+      "video_file": "media/tours/victorian.webm"
+    },
+    "empire": {
+      "font_display": "Oranienbaum",
+      "font_text": "Onest",
+      "font_pair": "empire",
+      "font_license": "SIL Open Font License 1.1",
+      "font_source": "https://fonts.googleapis.com/css2?family=Oranienbaum&display=swap",
+      "mood": "luxurious",
+      "track_file": "media/audio/mood-luxurious.ogg",
+      "track_title": "Ноктюрн, соч. 55 № 2",
+      "track_author": "Фридерик Шопен — Xuan He",
+      "track_license": "CC0 1.0",
+      "track_source": "https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne-op-55-no-2.ogg",
+      "video_available": true,
+      "video_file": "media/tours/empire.webm"
+    },
+    "baroque": {
+      "font_display": "Cormorant Infant",
+      "font_text": "Onest",
+      "font_pair": "baroque",
+      "font_license": "SIL Open Font License 1.1",
+      "font_source": "https://fonts.googleapis.com/css2?family=Cormorant+Infant&display=swap",
+      "mood": "moody",
+      "track_file": "media/audio/mood-moody.ogg",
+      "track_title": "Ноктюрн, соч. 48 № 1",
+      "track_author": "Фридерик Шопен — Luke Faulkner",
+      "track_license": "CC0 1.0",
+      "track_source": "https://commons.wikimedia.org/wiki/File:Chopin_Nocturne_in_C_minor_Op._48_no._1_Luke_Faulkner.ogg",
+      "video_available": true,
+      "video_file": "media/tours/baroque.webm"
+    },
+    "rococo": {
+      "font_display": "Cormorant",
+      "font_text": "Onest",
+      "font_pair": "rococo",
+      "font_license": "SIL Open Font License 1.1",
+      "font_source": "https://fonts.googleapis.com/css2?family=Cormorant&display=swap",
+      "mood": "light",
+      "track_file": "media/audio/mood-light.ogg",
+      "track_title": "Ноктюрн, соч. 15 № 2",
+      "track_author": "Фридерик Шопен — Vadim Chaimovich",
+      "track_license": "CC0 1.0",
+      "track_source": "https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne_Op._15_no._2_in_F_sharp_major.ogg",
+      "video_available": true,
+      "video_file": "media/tours/rococo.webm"
+    },
+    "colonial": {
+      "font_display": "PT Serif Caption",
+      "font_text": "Onest",
+      "font_pair": "colonial",
+      "font_license": "SIL Open Font License 1.1",
+      "font_source": "https://fonts.googleapis.com/css2?family=PT+Serif+Caption&display=swap",
+      "mood": "warm",
+      "track_file": "media/audio/mood-warm.ogg",
+      "track_title": "Ноктюрн, соч. 15 № 1",
+      "track_author": "Фридерик Шопен — Luke Faulkner",
+      "track_license": "CC0 1.0",
+      "track_source": "https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne_Op._15_no._1_in_F_major.ogg",
+      "video_available": true,
+      "video_file": "media/tours/colonial.webm"
+    },
+    "moroccan": {
+      "font_display": "Yeseva One",
+      "font_text": "Onest",
+      "font_pair": "moroccan",
+      "font_license": "SIL Open Font License 1.1",
+      "font_source": "https://fonts.googleapis.com/css2?family=Yeseva+One&display=swap",
+      "mood": "ethnic",
+      "track_file": "media/audio/mood-ethnic.ogg",
+      "track_title": "Ноктюрн, соч. 37 № 1",
+      "track_author": "Фридерик Шопен — Constantin Stephan",
+      "track_license": "CC0 1.0",
+      "track_source": "https://commons.wikimedia.org/wiki/File:Chopin-_Nocturne_op._37_no._1.ogg",
+      "video_available": true,
+      "video_file": "media/tours/moroccan.webm"
+    },
+    "ethnic": {
+      "font_display": "Philosopher",
+      "font_text": "Onest",
+      "font_pair": "ethnic",
+      "font_license": "SIL Open Font License 1.1",
+      "font_source": "https://fonts.googleapis.com/css2?family=Philosopher&display=swap",
+      "mood": "ethnic",
+      "track_file": "media/audio/mood-ethnic.ogg",
+      "track_title": "Ноктюрн, соч. 37 № 1",
+      "track_author": "Фридерик Шопен — Constantin Stephan",
+      "track_license": "CC0 1.0",
+      "track_source": "https://commons.wikimedia.org/wiki/File:Chopin-_Nocturne_op._37_no._1.ogg",
+      "video_available": true,
+      "video_file": "media/tours/ethnic.webm"
+    },
+    "fusion": {
+      "font_display": "Russo One",
+      "font_text": "Onest",
+      "font_pair": "fusion",
+      "font_license": "SIL Open Font License 1.1",
+      "font_source": "https://fonts.googleapis.com/css2?family=Russo+One&display=swap",
+      "mood": "warm",
+      "track_file": "media/audio/mood-warm.ogg",
+      "track_title": "Ноктюрн, соч. 15 № 1",
+      "track_author": "Фридерик Шопен — Luke Faulkner",
+      "track_license": "CC0 1.0",
+      "track_source": "https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne_Op._15_no._1_in_F_major.ogg",
+      "video_available": true,
+      "video_file": "media/tours/fusion.webm"
+    },
+    "retro": {
+      "font_display": "Ruslan Display",
+      "font_text": "Onest",
+      "font_pair": "retro",
+      "font_license": "SIL Open Font License 1.1",
+      "font_source": "https://fonts.googleapis.com/css2?family=Ruslan+Display&display=swap",
+      "mood": "retro",
+      "track_file": "media/audio/mood-retro.ogg",
+      "track_title": "Ноктюрн, соч. 55 № 1",
+      "track_author": "Фридерик Шопен — Luke Faulkner",
+      "track_license": "CC0 1.0",
+      "track_source": "https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne-op-55-no-1.ogg",
+      "video_available": true,
+      "video_file": "media/tours/retro.webm"
+    },
+    "vintage": {
+      "font_display": "Playfair Display",
+      "font_text": "Onest",
+      "font_pair": "vintage",
+      "font_license": "SIL Open Font License 1.1",
+      "font_source": "https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap",
+      "mood": "retro",
+      "track_file": "media/audio/mood-retro.ogg",
+      "track_title": "Ноктюрн, соч. 55 № 1",
+      "track_author": "Фридерик Шопен — Luke Faulkner",
+      "track_license": "CC0 1.0",
+      "track_source": "https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne-op-55-no-1.ogg",
+      "video_available": true,
+      "video_file": "media/tours/vintage.webm"
+    },
+    "biophilic": {
+      "font_display": "Golos Text",
+      "font_text": "Onest",
+      "font_pair": "biophilic",
+      "font_license": "SIL Open Font License 1.1",
+      "font_source": "https://fonts.googleapis.com/css2?family=Golos+Text&display=swap",
+      "mood": "eco",
+      "track_file": "media/audio/mood-eco.ogg",
+      "track_title": "Ноктюрн, соч. 15 № 3",
+      "track_author": "Фридерик Шопен — Olga Gurevich",
+      "track_license": "CC0 1.0",
+      "track_source": "https://commons.wikimedia.org/wiki/File:Chopin_Nocturne_in_G_minor%2C_Op_15_no_3_Olga_Gurevich.ogg",
+      "video_available": true,
+      "video_file": "media/tours/biophilic.webm"
+    },
+    "constructivism": {
+      "font_display": "Rubik Mono One",
+      "font_text": "Onest",
+      "font_pair": "constructivism",
+      "font_license": "SIL Open Font License 1.1",
+      "font_source": "https://fonts.googleapis.com/css2?family=Rubik+Mono+One&display=swap",
+      "mood": "industrial",
+      "track_file": "media/audio/mood-industrial.ogg",
+      "track_title": "Ноктюрн, соч. 48 № 2",
+      "track_author": "Фридерик Шопен — Luke Faulkner",
+      "track_license": "CC0 1.0",
+      "track_source": "https://commons.wikimedia.org/wiki/File:Chopin_Nocturne_in_F_sharp_minor_Op_48_no_2_Luke_Faulkner.ogg",
+      "video_available": true,
+      "video_file": "media/tours/constructivism.webm"
+    },
+    "steampunk": {
+      "font_display": "Kelly Slab",
+      "font_text": "Onest",
+      "font_pair": "steampunk",
+      "font_license": "SIL Open Font License 1.1",
+      "font_source": "https://fonts.googleapis.com/css2?family=Kelly+Slab&display=swap",
+      "mood": "retro",
+      "track_file": "media/audio/mood-retro.ogg",
+      "track_title": "Ноктюрн, соч. 55 № 1",
+      "track_author": "Фридерик Шопен — Luke Faulkner",
+      "track_license": "CC0 1.0",
+      "track_source": "https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne-op-55-no-1.ogg",
+      "video_available": true,
+      "video_file": "media/tours/steampunk.webm"
+    },
+    "tropical": {
+      "font_display": "Neucha",
+      "font_text": "Onest",
+      "font_pair": "tropical",
+      "font_license": "SIL Open Font License 1.1",
+      "font_source": "https://fonts.googleapis.com/css2?family=Neucha&display=swap",
+      "mood": "coastal",
+      "track_file": "media/audio/mood-coastal.ogg",
+      "track_title": "Ноктюрн, соч. 37 № 2",
+      "track_author": "Фридерик Шопен — Olga Gurevich",
+      "track_license": "CC0 1.0",
+      "track_source": "https://commons.wikimedia.org/wiki/File:Chopin_Nocturne_Op_37_no_2_in_G_major_Olga_Gurevich.ogg",
+      "video_available": true,
+      "video_file": "media/tours/tropical.webm"
+    }
+  }
+}
