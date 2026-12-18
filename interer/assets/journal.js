@@ -1,8 +1,26 @@
 const $=s=>document.querySelector(s), root=$('#journal'), header=$('header')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'), order=Object.keys(catalog.style)
 const asset=path=>typeof embedded==='undefined'?path:embedded[path]
+// Embedded browsers can resize their layout viewport as the toolbar slides.
+if(navigator.maxTouchPoints || matchMedia('(pointer:coarse)').matches){
+ let width=0
+ function measurePage(){
+  if(!innerHeight||!innerWidth||width===innerWidth)return
+  width=innerWidth
+  const probe=document.createElement('div')
+  probe.style.cssText='position:fixed;visibility:hidden;height:100vh;height:100svh;pointer-events:none'
+  document.body.append(probe)
+  const height=probe.offsetHeight||innerHeight
+  probe.remove()
+  root.style.setProperty('--page-unit',height/100+'px')
+ }
+ measurePage()
+ addEventListener('resize',measurePage,{passive:true})
+}
 function previewSize(crop){
  const bounds=crop.getBoundingClientRect()
+ if(navigator.maxTouchPoints && innerWidth<=820)
+  return Math.ceil(Math.max(bounds.width,bounds.height*1.78,Math.min(innerWidth,480)))+'px'
  return Math.ceil(Math.max(800,bounds.width*1.5,bounds.height*1.8))+'px'
 }
 function picture(img,path,sizes='100vw'){
@@ -343,17 +361,39 @@ function comparison(){
   left.style.clipPath='inset(0 '+(100-range.value)+'% 0 0)'
   pair.style.setProperty('--split',range.value+'%')
  }
- function drag(e){
-  const box=pair.getBoundingClientRect()
-  range.value=(e.clientX-box.left)*100/box.width
+ let gesture,frame=0
+ function paintSplit(){
+  frame=0
+  if(!gesture)return
+  range.value=(gesture.x-gesture.left)*100/gesture.width
   range.oninput()
  }
  pair.ondragstart=()=>false
  pair.onpointerdown=e=>{
   if(!e.isPrimary||e.button!==0)return
-  pair.setPointerCapture(e.pointerId);drag(e)
+  const {left,width}=pair.getBoundingClientRect()
+  gesture={id:e.pointerId,x:e.clientX,y:e.clientY,left,width,active:e.pointerType==='mouse'}
+  pair.setPointerCapture(e.pointerId)
+  if(gesture.active)paintSplit()
  }
- pair.onpointermove=e=>{if(pair.hasPointerCapture(e.pointerId))drag(e)}
+ pair.onpointermove=e=>{
+  if(gesture?.id!==e.pointerId)return
+  if(!gesture.active){
+   const dx=Math.abs(e.clientX-gesture.x),dy=Math.abs(e.clientY-gesture.y)
+   if(Math.max(dx,dy)<6)return
+   if(dy>dx){gesture=null;return}
+   gesture.active=true
+  }
+  gesture.x=e.clientX
+  if(!frame)frame=requestAnimationFrame(paintSplit)
+ }
+ pair.onpointercancel=pair.onlostpointercapture=pair.onpointerup=e=>{
+  if(gesture?.id!==e.pointerId)return
+  cancelAnimationFrame(frame);frame=0
+  if(e.type==='pointerup'){gesture.x=e.clientX;paintSplit()}
+  gesture=null
+ }
+ cleanups.push(()=>cancelAnimationFrame(frame))
  range.oninput()
  el.insertAdjacentHTML('beforeend','<div class="spaceLinks"><span>Потяните за разделитель</span><a href="#/" data-to="collections">К подборкам ↓</a></div>')
  return el
@@ -512,6 +552,8 @@ function updateClips(){
  const active=document.hidden||tour.open||selection.open?null:clips.filter(c=>c.visible&&!c.hold).sort((a,b)=>b.visible-a.visible)[0]
  for(const c of clips){
   const play=c===active
+  if(c.playing===play)continue
+  c.playing=play
   if(!play)c.vid.pause()
   label(c.stop,play?'Пауза':'Смотреть',play?svg('pause',18)+'Пауза':svg('play',18)+'Смотреть')
  }
@@ -616,44 +658,55 @@ function furnishing(){
  <div class="studioTools"><button>В начале</button><button>Готовый интерьер</button></div></div>`
  const v=section.querySelector('video'),tabs=section.querySelector('.rooms'),range=section.querySelector('input')
  const [toggle,start,end]=section.querySelectorAll('.timeline button'),out=section.querySelector('output')
- let disposed=false
+ let disposed=false,pending=null
  function sync(){
   const name=v.ended?'Повторить':v.paused?'Смотреть':'Пауза'
   label(toggle,name,svg(v.paused?'play':'pause',18)+name)
  }
- function progress(){
-  const t=v.duration?v.currentTime/v.duration:0
-  range.value=Math.round(t*1000)
+ function progress(t=v.duration?v.currentTime/v.duration:0){
+  const value=Math.round(t*1000)
+  if(range.valueAsNumber!==value)range.value=value
   out.textContent=Math.round(t*100)+' %'
   range.setAttribute('aria-valuetext',out.textContent)
  }
- function seek(value){
+ function applySeek(){
+  if(pending===null||!Number.isFinite(v.duration))return
+  const time=v.duration*pending
+  pending=null
+  v.currentTime=time
+ }
+ function seek(value,immediate=false){
   v.pause()
-  if(Number.isFinite(v.duration))v.currentTime=v.duration*value
+  progress(value)
+  pending=value
+  if(immediate||!v.seeking)applySeek()
  }
  range.oninput=()=>seek(range.value/1000)
- start.onclick=()=>seek(0);end.onclick=()=>seek(1)
+ range.onchange=applySeek
+ start.onclick=()=>seek(0,true);end.onclick=()=>seek(1,true)
  toggle.onclick=()=>{
-  if(!v.paused)return v.pause()
+  if(!v.paused){progress();return v.pause()}
+  applySeek()
   if(v.ended||v.currentTime>=v.duration-.05)v.currentTime=0
   v.play().catch(err=>{if(!disposed&&err.name!=='AbortError')out.textContent='Видео недоступно'})
  }
- v.onplay=v.onpause=v.onended=sync
- v.ontimeupdate=progress
+ v.onplay=v.onpause=sync
+ v.onended=()=>{sync();if(v.ended)progress(1)}
+ v.onseeked=()=>{if(!v.seeking)applySeek();sync()}
+ v.ontimeupdate=()=>{if(!v.paused&&!v.seeking)progress()}
  v.onloadedmetadata=()=>{range.disabled=start.disabled=end.disabled=false;progress()}
  v.onerror=()=>{out.textContent='Видео недоступно';toggle.disabled=true}
  function addRoom(name,src){
   const b=button(tabs,name,name,()=>{
    if(b.getAttribute('aria-pressed')==='true')return
    for(const item of tabs.children)item.setAttribute('aria-pressed',String(item===b))
+   pending=null
    v.pause();v.muted=true
    v.setAttribute('aria-label',name+' — обустройство')
    v.poster=src.replace(/(-avc|-stream)?[.]mp4$/,'.jpg')
-   v.preload='auto'
    v.src=src
-   v.load()
    range.disabled=start.disabled=end.disabled=true;toggle.disabled=false
-   sync();progress()
+   sync();progress(0)
   })
  }
  const archive='media/TikVideo.App_'
@@ -918,7 +971,7 @@ document.addEventListener('pointerdown',e=>{if(!header.contains(e.target)&&heade
 header.addEventListener('focusout',e=>{if(!header.contains(e.relatedTarget)&&e.relatedTarget)setMenu(false)})
 function scrollState(){
  header.classList.toggle('pinned',scrollY>54)
- progress.style.width=Math.min(100,100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))+'%'
+ progress.style.transform='scaleX('+Math.max(0,Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)))+')'
 }
 // Keep the character of each heading while the individual web font loads.
 function titleFamily(d){
@@ -934,8 +987,9 @@ function savePosition(){
  if(route==='#/')homePosition=state
  history.replaceState({...state,home:homePosition},'')
 }
+let scrollFrame=0
 addEventListener('scroll',()=>{
- scrollState()
+ if(!scrollFrame)scrollFrame=requestAnimationFrame(()=>{scrollFrame=0;scrollState()})
  clearTimeout(saving)
  saving=setTimeout(()=>{if(!tour.open)savePosition()},150)
 },{passive:true})
