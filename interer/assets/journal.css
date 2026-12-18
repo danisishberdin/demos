@@ -251,12 +251,7 @@ body.watching{overflow:hidden}
 @media(max-width:600px){.pairTools{font-size:13px}.cover .dots button{min-width:13px}}
 
 .cover .dots{display:none}
-.daylight{display:flex;justify-content:center;flex-wrap:wrap;gap:0 clamp(12px,3vw,48px);margin:0 var(--g);border-block:1px solid var(--line);padding-block:6px}
-.daylight button{font:500 clamp(15px,1.3vw,21px) var(--serif);border-bottom:2px solid transparent;height:44px}
-.daylight button[aria-current=true]{border-color:var(--accent);color:var(--accent)}
-.daylight button:hover{border-color:var(--copper)}
-@media(max-width:600px){.daylight{display:grid;grid-template-columns:repeat(3,1fr);gap:0 10px}.daylight button{font-size:18px}}
-.cover .frame{height:max(330px,calc(calc(100 * var(--page-unit,1svh)) - var(--rail) - var(--head) - 58px))}@media(max-width:600px){.cover .frame{height:max(300px,calc(calc(100 * var(--page-unit,1svh)) - var(--rail) - var(--head) - 102px))}}
+@media(max-width:768px){.cover .frame{height:max(300px,calc(100 * var(--page-unit,1svh) - var(--rail) - var(--head)))}}
 
 .photoReel{display:block;position:relative;overflow:hidden}
 .frame>.photoReel{position:absolute;inset:0;z-index:3}
@@ -538,9 +533,7 @@ body[data-style^="q"] #journal{background:#e8ddcc url(stone.svg)}
 .cover .frame .current{transition:opacity 1.8s cubic-bezier(.45,0,.55,1)}
 .album .frame .current{transition:opacity 1.3s ease-in-out}
 .cover .label span{letter-spacing:-.025em}
-.daylight button,.label small,.controls small,.tile b small,.rooms button,.film{font:500 14px/1.35 Onest,system-ui,sans-serif}
-.daylight button{letter-spacing:.025em;position:relative;border:0;color:#60584e}
-.daylight button[aria-current=true]::after{content:'';position:absolute;inset:auto 0 2px;height:1px;background:var(--copper)}
+.label small,.controls small,.tile b small,.rooms button,.film{font:500 14px/1.35 Onest,system-ui,sans-serif}
 .controls svg,.tile b svg{stroke-width:1.35}
 .controls small{font-size:12px;letter-spacing:.04em}
 .actions{gap:20px}
@@ -571,7 +564,7 @@ html{font-synthesis:none}
 button,select,input,.tile b small,figcaption .label span:not(.cover .label span),.jump select,.topTour select{font-family:var(--ui)}
 .album .label span{font-size:clamp(16px,1.35vw,22px);line-height:1.35}
 header nav a,.actions a,.row a,.interlude a{min-height:44px;display:inline-flex;align-items:center}
-body button,body .controls button,body .daylight button,body .strip button,body .series .strip button{min-width:44px;min-height:44px}
+body button,body .controls button,body .strip button,body .series .strip button{min-width:44px;min-height:44px}
 body .album .dots{display:none}
 .player,.mini{position:relative}
 :is(.player,.mini) input[type=range]{position:absolute;right:0;width:124px;height:44px;background:var(--paper);padding:0 12px;color:var(--ink);opacity:0;pointer-events:none;transition:opacity .24s;z-index:5}
@@ -615,7 +608,6 @@ header .player{gap:0}
  .studioTools{gap:2px}
  .timeline .studioTools:last-child{font-size:13px}
  .series .frame{aspect-ratio:1.04}
- .daylight button{font-size:14px}
  .cover .actions .enterTour{font-size:13px;padding:0 10px}
  .notes aside{padding:24px}
 }

@@ -422,7 +422,6 @@ function gallery(d,key,initial=0){
   frame.querySelector('.label span').textContent=playing?'Фототур':frameCaption(d,key,pos)
   dots.forEach((b,i)=>b.setAttribute('aria-current',i===pos))
   thumbs.forEach((b,i)=>b.setAttribute('aria-current',i===pos))
-  if(home)controls.querySelector('small').textContent=pad(pos+1)
   if(filmButton)label(filmButton,playing?'Закрыть фототур':'Смотреть фототур',playing?svg('close',17)+'Закрыть':svg('play',17)+'Фототур')
   const hold=playing?film.paused:paused
   frame.classList.toggle('filmPaused',hold)
@@ -433,7 +432,7 @@ function gallery(d,key,initial=0){
   clearTimeout(timer)
   const running=!selection.open&&!paused&&visible&&!document.hidden&&!tour.open&&!film
   frame.classList.toggle('running',running)
-  if(running)timer=setTimeout(()=>show(requested+1,true),home?8000:6800)
+  if(running)timer=setTimeout(()=>show(requested+1,true),home?5000:6800)
   const next=(pos+1)%count
   if(running&&!images[next].hasAttribute('src')){images[next].fetchPriority='low';picture(images[next],photos[next])}
  }
@@ -460,11 +459,11 @@ function gallery(d,key,initial=0){
  }
  function move(step){show(requested+step)}
  button(controls,'Предыдущий кадр',svg('prev',26),()=>move(-1),'arrow')
- if(home)controls.insertAdjacentHTML('beforeend','<small></small>')
- const group=document.createElement('div')
- group.className='dots';controls.append(group)
- photos.forEach((_,i)=>dots.push(button(group,home?captions[i]:'Кадр '+(i+1),'',()=>show(i))))
- if(home)controls.insertAdjacentHTML('beforeend','<small>'+pad(count)+'</small>')
+ if(!home){
+  const group=document.createElement('div')
+  group.className='dots';controls.append(group)
+  photos.forEach((_,i)=>dots.push(button(group,'Кадр '+(i+1),'',()=>show(i))))
+ }
  button(controls,'Следующий кадр',svg('next',26),()=>move(1),'arrow')
  const toggle=button(controls,'Пауза','',()=>{
   if(film){
@@ -478,15 +477,6 @@ function gallery(d,key,initial=0){
   const links=document.createElement('div');links.className='actions'
   links.innerHTML='<a href="#/" data-to="styles">Все стили '+svg('down',18)+'</a>'
   enterButton(links);bar.append(links)
-  const times=document.createElement('div')
-  times.className='daylight'
-  times.setAttribute('role','group')
-  times.setAttribute('aria-label','Время суток')
-  captions.forEach((label,i)=>{
-   const pick=button(times,label,label,()=>show(i))
-   thumbs.push(pick)
-  })
-  frame.append(times)
  }else{
   const strip=document.createElement('div')
   strip.className='strip'
