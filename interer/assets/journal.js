@@ -188,7 +188,29 @@ try{
  audio.muted=prefs?.muted??true
 }catch{audio.muted=true}
 const gain=()=>volume*.24
-audio.volume=gain()
+let context,output,actualGain=gain()
+function applyGain(value){
+ actualGain=Math.min(1,Math.max(0,value))
+ if(output){
+  output.gain.setTargetAtTime(actualGain,context.currentTime,.012)
+ }else audio.volume=actualGain
+}
+function prepareSound(){
+ // Mobile WebViews can ignore HTMLMediaElement.volume. Keep local files on native playback.
+ const Engine=window.AudioContext||window.webkitAudioContext
+ if(!context && Engine && location.protocol!=='file:'){
+  try{
+   const ctx=new Engine(),node=ctx.createGain()
+   node.gain.value=0
+   node.connect(ctx.destination)
+   ctx.createMediaElementSource(audio).connect(node)
+   context=ctx;output=node
+   audio.volume=1
+  }catch{ /* Native playback remains available without Web Audio. */ }
+ }
+ if(context&&context.state!=='running')context.resume().catch(()=>{})
+}
+applyGain(actualGain)
 function indicator(){
  const on=enabled&&!audio.muted&&volume>0
  for(const b of [sound,quiet]){
@@ -198,7 +220,9 @@ function indicator(){
   b.querySelector('path:last-child').style.display=on?'none':''
  }
  for(const s of [level,slider]){
-  s.step='.005';s.value=volume
+  s.step='.005'
+  if(s.valueAsNumber!==volume)s.value=volume
+  s.setAttribute('aria-valuetext',Math.round(volume*100)+' %')
  }
 }
 function remember(){
@@ -224,11 +248,11 @@ function chooseMusic(path){
   const t=performance.now()
   fadeTimer=setInterval(()=>{
    const f=Math.min(1,(performance.now()-t)/duration)
-   audio.volume=from+(to-from)*f
+   applyGain(from+(to-from)*f)
    if(f===1){clearInterval(fadeTimer);done?.()}
   },30)
  }
- fade(audio.volume,0,850,async()=>{
+ fade(actualGain,0,850,async()=>{
   await startTrack(token)
   if(token===changeToken&&enabled)fade(0,gain(),1200)
  })
@@ -240,12 +264,13 @@ function setSound(on){
  if(on&&!volume)volume=.045
  audio.muted=!on
  if(on){
-  audio.volume=0
+  prepareSound()
+  applyGain(0)
   startTrack(changeToken)
   const start=performance.now()
   fadeTimer=setInterval(()=>{
    const t=Math.min(1,(performance.now()-start)/1000)
-   audio.volume=gain()*t
+   applyGain(gain()*t)
    if(t===1)clearInterval(fadeTimer)
   },30)
  }
@@ -257,8 +282,8 @@ function changeVolume(e){
  volume=+e.target.value
  if(!volume)setSound(false)
  else{
-  if(enabled&&audio.dataset.path!==musicKey)setSound(true)
-  else{clearInterval(fadeTimer);audio.volume=gain();remember()}
+  if(!enabled||audio.dataset.path!==musicKey)setSound(true)
+  else{clearInterval(fadeTimer);applyGain(gain());remember()}
  }
 }
 level.oninput=changeVolume
@@ -862,7 +887,8 @@ for(const button of [sound,quiet]){
   hide=setTimeout(()=>button.parentElement.classList.remove('engaged'),3600)
  }
  button.addEventListener('pointerdown',reveal)
- button.parentElement.querySelector('input').addEventListener('input',reveal)
+ const control=button.parentElement.querySelector('input')
+ for(const event of ['pointerdown','input','pointerup'])control.addEventListener(event,reveal)
 }
 let tourIndex=0,layer=0,turn=0,clock,halted,oldTrack,hideTimer,full=false
 function revealControls(){

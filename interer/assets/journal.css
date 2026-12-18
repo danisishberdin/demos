@@ -929,3 +929,7 @@ body>header,body>header.pinned{transition:padding .3s}
  .portraitScene,.furnishing video,.pair,.paintRoom{contain:paint}
  #journal>#furnishing::after{animation:none}
 }
+
+:is(.player,.mini) input[type=range]{touch-action:none;width:148px}
+:is(.player,.mini) input[type=range]::-webkit-slider-thumb{width:16px;height:16px;margin-top:-7px}
+:is(.player,.mini) input[type=range]::-moz-range-thumb{width:16px;height:16px}
