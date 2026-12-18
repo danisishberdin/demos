@@ -964,7 +964,10 @@ async function shiftTour(step){
  tour.querySelector('small').textContent=pad(i+1)+' / 05'
  chooseMusic(d.track);schedule()
 }
+const tourViewport=document.querySelector('meta[name="viewport"]')
+const normalViewport=tourViewport.content
 function openTour(k){
+ if(navigator.maxTouchPoints)tourViewport.content=normalViewport+',viewport-fit=cover'
  oldTrack=musicKey
  current.suspend()
  tourIndex=Math.max(0,order.indexOf(k))*5+(k?current.pos:0)
@@ -978,7 +981,7 @@ function closeTour(){
  if(!tour.open)return
  clearTimeout(clock);clearTimeout(hideTimer);turn++
  if(full&&document.fullscreenElement===document.documentElement)document.exitFullscreen().catch(()=>{})
- full=false;tour.close();document.body.classList.remove('watching')
+ full=false;tour.close();tourViewport.content=normalViewport;document.body.classList.remove('watching')
  screens.forEach(p=>{p.className='';p.removeAttribute('srcset');p.removeAttribute('src')})
  chooseMusic(oldTrack)
  current.restart();updateClips()
