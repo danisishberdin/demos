@@ -1,0 +1,66 @@
+/* Each photograph runs from edge to edge. Text has its own baseline below. */
+#journal>#inspiration{display:block;padding:0;margin:0}
+#inspiration>img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+#inspiration>div{padding:clamp(22px,3vw,42px) var(--g)}
+#inspiration p{margin:12px 0 0;max-width:62ch;font:500 clamp(23px,2.4vw,36px)/1.2 var(--serif);text-wrap:pretty}
+#journal>:is(#styles,#collections,#projects,.folder+section){padding-inline:var(--g);padding-bottom:0;margin-bottom:0}
+#journal section>.grid{display:block;margin-inline:calc(-1 * var(--g))}
+#journal section>.grid>.tile{display:block;width:100%;margin:0;padding:0}
+#journal section>.grid>.tile>.crop{display:block;width:100%;height:auto;aspect-ratio:1672/941;max-height:calc(100 * var(--page-unit,1svh) - var(--head));margin:0}
+#journal section>.grid>.tile>.crop img{display:block;object-fit:cover}
+#journal section>.grid>.tile>b{
+ display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 16px;
+ padding:clamp(16px,1.7vw,28px) var(--g) clamp(20px,2vw,34px);
+ font:500 clamp(25px,3.3vw,48px)/1.12 var(--serif);letter-spacing:-.02em;
+ border:0;text-wrap:balance
+}
+#journal #styles .tile>b::before{
+ display:block;position:static;grid-column:1;grid-row:auto;
+ font:500 12px/1.2 var(--ui);letter-spacing:.07em;color:#795b40
+}
+#journal section>.grid>.tile>b svg{display:block;position:static;grid-column:2;grid-row:1;align-self:center;opacity:1;width:20px;height:20px}
+#journal #styles .grid>.tile>b svg{grid-row:1/3}
+#journal .grid>.tile>b small{grid-column:1/-1;display:block;font:400 clamp(15px,1.28vw,19px)/1.45 var(--ui);text-transform:none;letter-spacing:0;max-width:70ch;text-wrap:pretty}
+#journal .tile[href^="#/style/"] b small{color:inherit}
+#journal #styles .interlude{margin:0;padding:0;column-gap:0}
+#styles .interlude>div{padding:8px var(--g);border:0}
+#journal>:is(#questions,#process){display:block;background:var(--sheet);padding:0}
+#journal>:is(#questions,#process)::before{content:"";display:block;position:static;width:100%;height:auto;aspect-ratio:1672/941;max-height:calc(88 * var(--page-unit,1svh));background:var(--room) var(--focus) / cover no-repeat;opacity:1;animation:none}
+#journal>:is(#questions,#process)>:is(div,ol){padding-inline:var(--g)}
+@media(max-width:760px){
+ #journal section>.grid>.tile>.crop{aspect-ratio:1/1.04;max-height:none}
+ #journal section>.grid>.tile>b{font:500 clamp(23px,6.1vw,32px)/1.18 var(--ui);letter-spacing:-.03em}
+ #journal #styles .tile>b::before{font-size:12px}
+ #journal #styles .interlude.portraitPair{display:block}
+ #journal #styles .portraitPair>.portraitScene{display:block;width:100%;max-width:none;aspect-ratio:9/16}
+ #journal #styles .interlude>img{display:none}
+ #journal>:is(#process,#questions)::before{aspect-ratio:1.16}
+ #journal>#about,#journal>#quiz{padding:0;gap:0;grid-template-columns:100%}
+ #journal>#about>div:nth-child(2),#quiz .quizCopy{padding:24px var(--g)}
+ #quiz .quizPhotos{gap:0}
+ #journal>#estimate>img,#journal>#about img{height:auto;aspect-ratio:1.12}
+ #journal>#estimate>div{padding-block:24px}
+ #journal>:is(#space,#furnishing){padding-block:26px}
+ #space .pair{margin-inline:calc(-1 * var(--g));width:calc(100% + 2 * var(--g))}
+ #journal>#furnishing video{width:calc(100% + 2 * var(--g));margin-inline:calc(-1 * var(--g));max-width:none}
+}
+
+#journal>#palette{padding:0;gap:0;grid-template-rows:auto auto auto}
+#palette .paletteHeading{grid-area:2/1;margin:0;padding:20px var(--g) 0;background:none}
+#palette .studioTools{grid-area:3/1}
+#journal>.folder figure{margin-inline:0}
+#journal .folder .bar{padding-inline:var(--g)}
+#journal .folder .strip{margin-inline:var(--g)}
+@media(min-width:761px){
+ #journal .folder.series figure{display:flex;flex-direction:column}
+ #journal .folder.series .frame{width:100%;aspect-ratio:1.88}
+ #journal .folder.series .strip{display:flex;gap:10px;margin-block:8px 14px}
+ #journal .folder.series .strip button{display:block;aspect-ratio:2.2}
+ #journal #styles .tile>b::before{grid-column:1;grid-row:1}
+ #journal #styles .grid>.tile>b{grid-template-columns:auto minmax(0,1fr) auto;gap:6px 20px}
+ #journal #styles .grid>.tile>b svg{grid-column:3;grid-row:1}
+ #journal #styles .grid>.tile>b small{grid-column:2/3}
+}
+@media(min-width:761px) and (max-width:800px){
+ #journal section>.grid>.tile>.crop{aspect-ratio:1.08}
+}

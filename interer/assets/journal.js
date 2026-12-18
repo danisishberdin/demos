@@ -18,10 +18,9 @@ if(navigator.maxTouchPoints || matchMedia('(pointer:coarse)').matches){
  addEventListener('resize',measurePage,{passive:true})
 }
 function previewSize(crop){
- const bounds=crop.getBoundingClientRect()
- if(navigator.maxTouchPoints && innerWidth<=820)
-  return Math.ceil(Math.max(bounds.width,bounds.height*1.78,Math.min(innerWidth,480)))+'px'
- return Math.ceil(Math.max(800,bounds.width*1.5,bounds.height*1.8))+'px'
+ // Supply the width of the covered photo in CSS pixels. srcset applies screen density.
+ const width=crop.clientWidth||innerWidth
+ return Math.ceil(Math.max(width,crop.clientHeight*1.78,Math.min(800,width*1.5)/(devicePixelRatio||1)))+'px'
 }
 function picture(img,path,sizes='100vw'){
  const set=typeof pictures==='undefined'||typeof embedded!=='undefined'?null:pictures[path]
@@ -71,7 +70,7 @@ function roomBackground(selector,rooms){
   const img=new Image()
   img.alt='';img.decoding='async'
   img.dataset.file=room.endsWith('.jpg')?room:'media/editorial/'+room+(/-\d$/.test(room)?'.jpg':'-1.jpg')
-  img.onload=()=>{if(frames.every(f=>f.naturalWidth))layer.classList.add('ready')}
+  img.onload=()=>{if([...layer.children].every(f=>f.naturalWidth))layer.classList.add('ready')}
   layer.append(img)
   return img
  })
@@ -550,7 +549,9 @@ function gallery(d,key,initial=0){
 function cards(type,keys=Object.keys(catalog[type])){
  return '<div class="grid">'+keys.map(k=>{
   const d=catalog[type][k]
-  return '<a class="tile" href="#/'+type+'/'+k+'"><div class="crop"><img decoding="async" loading="lazy" data-file="'+(type==='project'?d.thumb:d.photos[0])+'" alt=""></div><b>'+(type==='project'?d.name+'<small>'+d.caption+' · '+d.photos.length+' фото</small>':type==='collection'?d.name:d.caption||d.name)+svg('open',18)+'</b></a>'
+  const meta=type==='project'?d.caption+' · '+d.photos.length+' фото':type==='style'?styleLines[k]:''
+  const title=type==='style'?d.caption||d.name:d.name
+  return '<a class="tile" href="#/'+type+'/'+k+'"><div class="crop"><img decoding="async" loading="lazy" data-file="'+(type==='project'?d.thumb:d.photos[0])+'" alt=""></div><b>'+title+svg('open',18)+(meta?'<small>'+meta+'</small>':'')+'</b></a>'
  }).join('')+'</div>'
 }
 function heading(name,n){
@@ -742,7 +743,8 @@ function furnishing(){
 }
 const openedSpreads=new Set()
 function revealSpreads(restoring){
- if(reduced.matches||!Element.prototype.animate)return
+ // Touch scrolling can outrun IntersectionObserver. Never hide cards awaiting a reveal.
+ if(reduced.matches||!Element.prototype.animate||matchMedia('(pointer:coarse)').matches)return
  let lastY=scrollY,lastTime=performance.now(),fastUntil=0
  const active=new Set()
  function track(){
@@ -761,32 +763,31 @@ function revealSpreads(restoring){
  const ids=new Map()
  function show(el,instant=false,delay=0){
   const target=el.querySelector('.crop')||el
-  if(!el.classList.contains('waiting'))return
+  if(!ids.has(el))return
   reveal.unobserve(el)
   openedSpreads.add(ids.get(el))
-  el.classList.remove('waiting')
+  ids.delete(el)
   if(instant||reduced.matches)return
   if(performance.now()<fastUntil)return
-  const fade=[{opacity:0},{opacity:1}],ease='cubic-bezier(.22,1,.36,1)'
-  motion(target,fade,1050,delay,ease)
+  const fade=[{opacity:.6},{opacity:1}],ease='cubic-bezier(.22,1,.36,1)'
+  motion(target,fade,520,delay,ease)
   if(el!==target){
    motion(target.firstElementChild,[{transform:'scale(1.035)'},{transform:'scale(1)'}],1100,delay,ease)
-   motion(el.lastElementChild,fade,700,delay+80,ease)
+   motion(el.lastElementChild,fade,460,delay,ease)
   }
  }
  const reveal=new IntersectionObserver(entries=>{
   let n=0
   for(const e of entries){
-   if(!e.isIntersecting||e.intersectionRatio<.08)continue
-   show(e.target,e.boundingClientRect.top<innerHeight*.25,80*(n++%3))
+   if(!e.isIntersecting)continue
+   show(e.target,e.boundingClientRect.top<innerHeight*.25,40*(n++%3))
   }
- },{threshold:[0,.08]})
+ },{rootMargin:'160px 0px'})
  for(const el of root.querySelectorAll('.tile,.interlude')){
   const id=route+'|'+(el.hash||'scene:'+el.querySelector('a').hash)
   if(openedSpreads.has(id))continue
   if(restoring&&el.getBoundingClientRect().top<innerHeight){openedSpreads.add(id);continue}
   ids.set(el,id)
-  el.classList.add('waiting')
   el.onfocusin=()=>show(el,true)
   reveal.observe(el)
  }
@@ -825,24 +826,60 @@ function decorate(restoring){
   })
   catalogBackground('.folder + section > .title',previews)
  }
- const lazy=new IntersectionObserver(entries=>{
-  for(const e of entries)if(e.isIntersecting){
-   const el=e.target
-   if(el.tagName==='VIDEO')el.poster=asset(el.dataset.file)
-   else picture(el,el.dataset.file,el.closest('.tile')?previewSize(el.parentElement):'100vw')
-   lazy.unobserve(el)
+ // Paint the small inlined photo straight away. Keep it as the current image while
+ // the browser downloads the responsive candidate, even on a slow connection.
+ const previews=typeof cardPreviews==='undefined'?{}:cardPreviews
+ const pending=new Map()
+ async function upgrade(el){
+  pending.delete(el)
+  lazy.unobserve(el)
+  const path=el.dataset.file
+  if(el.tagName==='VIDEO'){el.poster=asset(path);return}
+  const crop=el.closest('.crop')
+  if(!previews[path]){
+   el.loading='eager'
+   picture(el,path,crop?previewSize(crop):'100vw')
+   return
   }
- },{rootMargin:'500px 0px'})
+  // Changing srcset in place can clear the existing image before the new one paints.
+  const full=el.cloneNode(false)
+  picture(full,path,crop?previewSize(crop):'100vw')
+  try{await full.decode()}catch{return}
+  if(el.isConnected){
+   el.replaceWith(full)
+   if(full.parentElement.classList.contains('roomBackground'))el.onload?.()
+  }
+ }
+ const ahead=Math.round(Math.max(800,Math.min(1500,innerHeight*1.5)))
+ const lazy=new IntersectionObserver(entries=>{
+  for(const {target:el,isIntersecting} of entries){
+   clearTimeout(pending.get(el))
+   pending.delete(el)
+   if(!isIntersecting)continue
+   // A quick flick past a card should not queue a full-size download.
+   pending.set(el,setTimeout(()=>upgrade(el),70))
+  }
+ },{rootMargin:ahead+'px 0px'})
  const sizing=new ResizeObserver(entries=>{
   for(const {target} of entries){
-   for(const img of target.querySelectorAll('img[srcset]'))img.sizes=previewSize(target)
+   for(const img of target.querySelectorAll('img[srcset]')){
+    const sizes=previewSize(target)
+    if(img.sizes!==sizes)img.sizes=sizes
+   }
   }
  })
  root.querySelectorAll('.tile .crop').forEach(el=>sizing.observe(el))
  cleanups.push(()=>sizing.disconnect())
- root.querySelectorAll('[data-file]').forEach(el=>lazy.observe(el))
+ root.querySelectorAll('[data-file]').forEach(el=>{
+  const preview=previews[el.dataset.file]
+  if(preview){
+   if(el.tagName==='VIDEO')el.poster=preview
+   else{el.loading='eager';el.src=preview}
+  }
+  lazy.observe(el)
+ })
  revealSpreads(restoring)
- cleanups.push(()=>lazy.disconnect())
+ cleanups.push(()=>{lazy.disconnect();for(const timer of pending.values())clearTimeout(timer)})
  let releasePreview
  for(const tile of root.querySelectorAll('.tile')){
  const [,type,slug]=tile.hash.split('/'),d=catalog[type][slug],crop=tile.querySelector('.crop')
@@ -1033,8 +1070,7 @@ function render(state={},section){
   root.insertAdjacentHTML('beforeend',`<section id="inspiration">
    <img width="1080" height="1080" alt="План гостиной и образцы дерева, металла и тканей">
    <div><h2>I · Вдохновение</h2>
-   <blockquote>«Детали — это не мелочи. Они создают вещь, как детали создают архитектуру».</blockquote>
-   <a href="https://www.eamesoffice.com/authenticity/furniture-partners/" target="_blank" rel="noopener">Чарльз Имз</a></div>
+   <p>Дизайн — искусство замечать детали. Как утренний свет ложится на дерево, как меняется оттенок ткани к вечеру, куда хочется поставить любимое кресло. С таких наблюдений начинается интерьер.</p></div>
   </section>`)
   const plate=$('#inspiration img')
   plate.onerror=()=>{

@@ -1,0 +1,72 @@
+/* Keep the catalogue gutters for the grid, and let its opening image bleed. */
+#journal > :is(#styles, #collections),
+#journal > .folder + section {
+  margin-block: 0;
+  padding-block: 0 clamp(12px, 1.6vw, 26px);
+}
+#journal > .folder:not(.series) .strip { margin-bottom: 6px; }
+#journal > .folder .projectInfo { margin-block: 18px 24px; }
+
+#journal .chapterView,
+#journal > #studioFilm {
+  display: grid;
+  grid-template-columns: var(--g) minmax(0, 1fr) 44px var(--g);
+  grid-template-rows: auto auto;
+  align-items: center;
+  padding: 0;
+  height: auto;
+  min-height: 0;
+  margin-block: 0;
+  background: transparent;
+}
+#journal > .folder + section > .chapterView { min-height: 0; }
+#journal .chapterView { margin-inline: calc(-1 * var(--g)); }
+#journal > #studioFilm { background: var(--paper); }
+
+#journal .chapterView > .roomBackground,
+#journal > #studioFilm > .photoReel {
+  grid-area: 1 / 1 / 2 / -1;
+  position: relative;
+  inset: auto;
+  z-index: auto;
+  width: 100%;
+  height: clamp(320px, min(50vw, calc(78 * var(--page-unit, 1svh))), 980px);
+  overflow: hidden;
+}
+/* Scale the pictures inside the frame so they cannot cover the caption. */
+#journal > #studioFilm > .photoReel { animation: none; }
+@media (prefers-reduced-motion: no-preference) {
+  #studioFilm .photoReel img { animation: drift 18s ease-in-out infinite alternate paused; }
+  #studioFilm .photoReel.running img { animation-play-state: running; }
+}
+
+#journal .chapterView > .chapterLabel,
+#journal > #studioFilm > p {
+  grid-area: 2 / 2;
+  position: static;
+  max-width: none;
+  padding: clamp(12px, 1.4vw, 22px) 12px clamp(12px, 1.4vw, 22px) 0;
+  background: transparent;
+}
+#journal .chapterLabel small { margin-bottom: 4px; color: var(--ink); }
+#journal .chapterLabel :is(h1, h2) { font-size: clamp(32px, 3.4vw, 56px); }
+#journal > #studioFilm p { font-size: clamp(22px, 2.2vw, 36px); }
+#journal :is(.chapterView, #studioFilm) > .roomPause {
+  grid-area: 2 / 3;
+  position: static;
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+#journal :is(.chapterView, #studioFilm) > .roomPause:hover {
+  background: var(--accent);
+  color: var(--paper);
+  border-color: var(--accent);
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  #journal .chapterView > .roomBackground,
+  #journal > #studioFilm > .photoReel { height: 94vw; }
+  #journal .chapterLabel :is(h1, h2) { font-size: clamp(25px, 8vw, 36px); }
+  #journal > #studioFilm p { font-size: clamp(16px, 4.35vw, 24px); text-wrap: balance; }
+}
