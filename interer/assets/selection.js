@@ -7,8 +7,9 @@ function createSelection(){
   }
  }
  catalog.hero.forEach((src,i)=>files.set(src,{name:'Свет в гостиной',caption:captions[i],pos:i,hash:'#/'}))
+ const otherSeason=[]
  let persistent=true
- try{for(const path of JSON.parse(localStorage.getItem(key)||'[]'))if(files.has(path))saved.add(path)}catch{persistent=false}
+ try{for(const path of JSON.parse(localStorage.getItem(key)||'[]'))if(files.has(path))saved.add(path);else if(typeof path==='string' && /^media\/(winter\/edition|editorial)\//.test(path))otherSeason.push(path)}catch{persistent=false}
  const panel=document.createElement('dialog')
  panel.className='selection'
  panel.setAttribute('aria-labelledby','selectionTitle')
@@ -30,7 +31,7 @@ function createSelection(){
  function toggle(path){
   if(!files.has(path))return
   if(saved.has(path))saved.delete(path);else saved.add(path)
-  try{localStorage.setItem(key,JSON.stringify([...saved]))}catch{persistent=false}
+  try{localStorage.setItem(key,JSON.stringify([...new Set([...otherSeason,...saved])]))}catch{persistent=false}
   refresh()
  }
  function pin(parent){
@@ -148,7 +149,7 @@ function createSelection(){
   const grid=group('picks choices')
   ids.forEach((id,i)=>{
    const wrap=document.createElement('div');wrap.className='pickWrap';grid.append(wrap)
-   const path=catalog.style[id].photos[index]
+   const path=(catalog.style[id].originalPhotos||catalog.style[id].photos)[index]
    photo(wrap,path,labels[i],()=>quiz([...answers,i]))
    bind(pin(wrap),path)
   })

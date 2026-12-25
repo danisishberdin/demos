@@ -1,25 +1,20 @@
-/* A photograph, the snowfall and fir all share one crop. */
-.new-year header .brand{position:relative}
-.firSprig{position:absolute;pointer-events:none;width:clamp(70px,7vw,118px);aspect-ratio:3;left:8%;top:-42%;background:url(../media/winter/sprig.webp) center/contain no-repeat;transform:rotate(-5deg)}
-.pinned .firSprig{top:-47%;width:74px}
-@media(max-width:760px){.firSprig,.pinned .firSprig{width:63px;top:-42%}}
-.new-year .cover .frame>img,.winterStage>img{object-position:50% 40%}
-@media(max-aspect-ratio:1/1){.new-year .cover .frame>img{object-position:33% 40%}}
-.winterLayer{position:absolute;pointer-events:none;z-index:2;overflow:hidden}
-.snowPane{position:absolute;left:6.7%;top:0;width:30%;height:62%;clip-path:polygon(0 0,28% 0,28% 92%,0 92%,0 0,34% 0,34% 94%,65% 91%,65% 9%,34% 0,69% 12%,69% 90%,82% 94%,82% 100%,97% 100%,97% 20%,69% 12%)}
-.fir{position:absolute;left:29%;width:20%;bottom:36.4%;aspect-ratio:2/3;background:url(../media/winter/tree.webp) center/contain no-repeat;clip-path:polygon(0 0,100% 0,100% 100%,69% 100%,58% 97%,10% 96%,0 90%);transition:opacity .8s,filter 1.5s}
-.fir canvas{width:100%;height:100%}
-.sparkle .fir canvas{animation:firLight 3.8s ease-in-out infinite alternate}
-@keyframes firLight{from{opacity:.74}to{opacity:1}}
-.dusk .fir{filter:brightness(.91) saturate(1.16)}
-.winterLayer[data-step="0"] .fir{opacity:0}
-.winterLayer:is([data-step="1"],[data-step="2"],[data-step="3"]) .fir{clip-path:inset(0 0 12%)}
+.new-year header .brand svg{height:1em;width:auto}
+.new-year .cover .frame>img{object-position:50% 44%}
+@media(max-aspect-ratio:1/1){.new-year .cover .frame>img{object-position:25% 44%}}
+.snowPane{position:absolute;pointer-events:none;z-index:2}
+.winterStage>img:not(.ready){opacity:0}
+.new-year .tile[href^="#/style/"] .crop>img{transition:transform 1.8s cubic-bezier(.22,1,.36,1)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .new-year .tile[href^="#/style/"]:hover .crop>img{transform:scale(1.03)}
+}
+@media(prefers-reduced-motion:reduce){.new-year .tile .crop img{transition:none}}
+
 .winterStage,.winterTools,.winterOpen>video,.winterOpen>.timeline{display:none!important}
 #journal>#furnishing.winterOpen{grid-template-columns: minmax(0, .8fr) minmax(0,1.3fr);column-gap:4vw}
 .winterOpen>.winterStage,.winterOpen>.winterTools{display:block!important}
 .winterStage{position:relative;grid-area:1/2/3/3;align-self:center;overflow:hidden;aspect-ratio:1.28;width:100%}
-.winterStage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:31% 50%;transition:opacity 1.4s}
-.winterStage:not(.night)>img:nth-child(2){opacity:0}
+.winterStage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:43% 50%;transition:opacity 1.4s}
+
 .winterTools{align-self:start;margin-top:24px}
 .winterTools>div{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .winterTools button,.new-year .rooms button{min-height:44px}
@@ -53,9 +48,9 @@
  #journal #inspiration .winterBackdrop,#winterWish img{aspect-ratio:1.15}
  #winterWish img,#about .winterBackdrop img:first-child{object-position:75% center}
 }
-@media(prefers-reduced-motion:reduce){.fir,.winterStage>img{transition:none}}
+@media(prefers-reduced-motion:reduce){.winterStage>img{transition:none}}
 .new-year #journal>:is(#process,#questions)::before{display:none}
-.new-year #journal>:is(#process,#questions)>.winterBackdrop{position:relative;z-index:auto;aspect-ratio:1672/941;height:auto;max-height:88svh;background:var(--room) var(--focus)/cover no-repeat}
+.new-year #journal>:is(#process,#questions)>.winterBackdrop{position:relative;z-index:auto;aspect-ratio:1672/941;height:auto;max-height:88svh;background:var(--sheet)}
 .new-year #journal>#winterWish h2{color:#f6f2ec;opacity:1}
 @media(max-width:760px){.new-year #journal>:is(#process,#questions)>.winterBackdrop{aspect-ratio:1.16}}
 #journal :is(#process,#questions) .winterBackdrop img:last-of-type{animation-direction:reverse;animation-delay:-12s}

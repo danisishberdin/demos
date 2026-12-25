@@ -23,6 +23,10 @@ function previewSize(crop){
  return Math.ceil(Math.max(width,crop.clientHeight*1.78,Math.min(800,width*1.5)/(devicePixelRatio||1)))+'px'
 }
 function picture(img,path,sizes='100vw'){
+ if(window.winter && path.startsWith('media/winter/edition/')){
+  window.winter.position(img,path)
+  if(sizes==='100vw' && path.includes('/hero'))sizes='(orientation: portrait) 165svh, 100vw'
+ }
  const set=typeof pictures==='undefined'||typeof embedded!=='undefined'?null:pictures[path]
  if(set){
   img.sizes=sizes
@@ -69,7 +73,7 @@ function roomBackground(selector,rooms){
  const frames=rooms.map(room=>{
   const img=new Image()
   img.alt='';img.decoding='async'
-  img.dataset.file=room.endsWith('.jpg')?room:'media/editorial/'+room+(/-\d$/.test(room)?'.jpg':'-1.jpg')
+  img.dataset.file=/[.](jpg|webp)$/.test(room)?room:'media/editorial/'+room+(/-\d$/.test(room)?'.jpg':'-1.jpg')
   img.onload=()=>{if([...layer.children].every(f=>f.naturalWidth))layer.classList.add('ready')}
   layer.append(img)
   return img
@@ -306,6 +310,7 @@ let current,heroPaused=reduced.matches
 const styleFrames=['Гостиная','Кухня и столовая','Спальня','Ванная','Детали']
 function frameCaption(d,key,i){
  if(!d)return captions[i]
+ if(d.winterCover){if(!i)return 'Зимняя гостиная';i--}
  if(roomCaptions[key])return roomCaptions[key][i]
  if(observations[key])return i===4?observations[key][0]:styleFrames[i]
  return d.caption
@@ -428,7 +433,7 @@ function gallery(d,key,initial=0){
  const images=photos.map((src,i)=>{
   const img=new Image()
   if(home)img.style.setProperty('--focus',[38,39,40,41,42,43][i]+'%')
-  img.alt=home?'Гостиная с камином · '+captions[i]:d.name+' · '+frameCaption(d,key,i)+' · '+(i+1)
+  img.alt=home?(window.winter?'Ёлка и зимняя Казань за окном · ':'Гостиная с камином · ')+captions[i]:d.name+' · '+frameCaption(d,key,i)+' · '+(i+1)
   if(i===pos){img.className='current';img.fetchPriority='high';picture(img,src)}
   box.append(img);return img
  })
@@ -615,12 +620,13 @@ function interludes(){
  for(const [after,name,key,n,alt] of scenes){
   const wrap=document.createElement('div'),d=catalog.style[key]
   wrap.className='interlude '+name
-  const photos=[d.photos[0],d.photos[name==='coast'?3:2],d.photos[4]]
+  const original=d.originalPhotos||d.photos
+  const photos=[d.photos[0],original[name==='coast'?3:2],original[4]]
   const vid=localScene(n,photos)
   wrap.classList.add('portraitPair')
   vid.el.setAttribute('aria-label',alt)
   const detail=new Image()
-  detail.alt='';detail.loading='lazy';detail.dataset.file=d.photos[1]
+  detail.alt='';detail.loading='lazy';detail.dataset.file=original[1]
   const foot=document.createElement('div')
   foot.innerHTML='<a href="#/style/'+key+'">'+alt+' · '+d.name+' '+svg('open',16)+'</a>'
   const c={vid,hold:reduced.matches||!!navigator.connection?.saveData,visible:0}
@@ -813,11 +819,12 @@ function catalogBackground(selector,photos){
 }
 function decorate(restoring){
  if(route==='#/'){
-  catalogBackground('#styles > .title',['artdeco-4','japandi-5','contemporary-4'])
+  catalogBackground('#styles > .title',window.winter?['chalet','eco','artdeco'].map(k=>catalog.style[k].winterCover):['artdeco-4','japandi-5','contemporary-4'])
   catalogBackground('#collections > .title',['details-1','details-2','details-4'])
  }else{
   const previews=[...root.querySelectorAll('.folder + section .tile')].map(tile=>{
    const [,type,key]=tile.hash.split('/')
+   if(catalog[type][key].winterCover)return catalog[type][key].winterCover
    const frames=catalog[type][key].photos
    return frames[Math.floor(frames.length/2)]
   })
@@ -868,6 +875,7 @@ function decorate(restoring){
  root.querySelectorAll('.tile .crop').forEach(el=>sizing.observe(el))
  cleanups.push(()=>sizing.disconnect())
  root.querySelectorAll('[data-file]').forEach(el=>{
+  if(window.winter && el.dataset.file.startsWith('media/winter/edition/'))window.winter.position(el,el.dataset.file)
   const preview=previews[el.dataset.file]
   if(preview){
    if(el.tagName==='VIDEO')el.poster=preview
@@ -880,6 +888,7 @@ function decorate(restoring){
  let releasePreview
  for(const tile of root.querySelectorAll('.tile')){
  const [,type,slug]=tile.hash.split('/'),d=catalog[type][slug],crop=tile.querySelector('.crop')
+ if(d.winterCover)continue
  let cycle,overlay,seq=0,index=0
  function stop(){
  clearInterval(cycle);cycle=null;seq++
