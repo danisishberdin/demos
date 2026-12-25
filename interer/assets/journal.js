@@ -432,6 +432,7 @@ function gallery(d,key,initial=0){
   if(i===pos){img.className='current';img.fetchPriority='high';picture(img,src)}
   box.append(img);return img
  })
+ const holiday=home && window.winter?.scene(box)
  const pin=selection.pin(box)
  const dots=[],thumbs=[]
  function sync(){
@@ -451,6 +452,7 @@ function gallery(d,key,initial=0){
   clearTimeout(timer)
   const running=!selection.open&&!paused&&visible&&!document.hidden&&!film
   frame.classList.toggle('running',running)
+  if(holiday)holiday(pos)
   if(running)timer=setTimeout(()=>show(requested+1,true),home?5000:6800)
   const next=(pos+1)%count
   if(running&&!images[next].hasAttribute('src')){images[next].fetchPriority='low';picture(images[next],photos[next])}
@@ -726,7 +728,7 @@ function furnishing(){
  addRoom('Гостиная с деревянной отделкой','media/living-wood-avc.mp4')
  addRoom('Детская','media/детская-stream.mp4')
  const observer=new IntersectionObserver(([entry])=>{
-  if(entry.isIntersecting){if(!v.hasAttribute('src'))tabs.firstChild.click()}
+  if(entry.isIntersecting){if(!section.classList.contains('winterOpen')&&!v.hasAttribute('src'))tabs.firstChild.click()}
   else v.pause()
  })
  observer.observe(section)
@@ -970,7 +972,7 @@ function render(state={},section){
  if(state.home)homePosition=state.home
  const frameNumber=Number(location.hash.split('/')[3])
  const pos=Math.min(state.pos??(Number.isInteger(frameNumber)&&frameNumber>0?frameNumber-1:0),(d?.photos||catalog.hero).length-1)
- chooseMusic(d?.track||'media/audio/mood-warm.ogg')
+ chooseMusic(window.winter?.track||d?.track||'media/audio/mood-warm.ogg')
  document.title=d?d.name+' — Интерьер':'Интерьер — дизайн и ремонт в Казани'
  tint(d?key:'')
  root.replaceChildren()
@@ -988,7 +990,7 @@ function render(state={},section){
    plate.alt='Интерьер в стиле модерн'
    plate.src='media/img/atelier-0.jpg'
   }
-  plate.src='media/фото для вдохновения.png'
+  plate.src=window.winter?.plate||'media/фото для вдохновения.png'
   root.insertAdjacentHTML('beforeend',company())
   root.querySelectorAll('#questions details').forEach((el,i)=>el.open=!!state.questions?.[i])
   const styles=$('#styles')
@@ -1001,6 +1003,7 @@ function render(state={},section){
   interludes()
   $('#team').after(portfolio())
   document.getElementById('collections').before(comparison(),paletteRoom(),furnishing())
+  window.winter?.home()
   const sun=new IntersectionObserver(entries=>{
    for(const e of entries)e.target.classList.toggle('daylit',e.isIntersecting)
   })
