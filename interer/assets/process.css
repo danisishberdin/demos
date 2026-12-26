@@ -25,8 +25,8 @@
   background: var(--sheet);
   padding: 0 var(--inset) var(--inset);
 }
-#journal > :is(#process, #questions) > div:first-child {
-  padding-block: var(--inset) clamp(20px, 1.8vw, 30px);
+#journal > :is(#process, #questions) > div:first-of-type {
+  padding-block: clamp(28px, 3.2vw, 52px) clamp(20px, 1.8vw, 30px);
 }
 #journal > :is(#process, #questions) h2 {
   margin: 8px 0 0;

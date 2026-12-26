@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 208 136">
+  <defs>
+    <g id="crystal" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 0Q28-11 60-12L89-12" stroke-width="1.25"/>
+      <path d="M7-2 19-16 29-20M15-5l11-12 12-6M23-7l10-11 9-5M31-9l10-10 10-4M39-10l11-9 10-3M47-11l10-7 8-2M54-12l10-6 7-1M62-12l9-5 6-1M69-12l9-4m-3 4 8-2"/>
+      <path d="M8-3 27 3l7-1M15-5 33 1l14-1M23-7l18 6 11-1M31-9l17 6 10-1M39-10l16 5 9-1M47-11l13 4h8M56-12l12 4 6-1M63-12l11 3h4M71-12l9 2"/>
+      <path stroke-width=".6" d="M14-10l4-9m-1 6 12-4m-7 5 10-4m-6 0 3-6m1 8 8-3m0 1 4-7m6 6 7-1M20 1l9 5m0-7 8 5m0-6 8 5m7-5 9 3m-7-13 9-5m14 4 14-1"/>
+    </g>
+    <g id="frond">
+      <use href="#crystal" transform="scale(1.48 1)"/>
+      <use href="#crystal" transform="translate(9 -1) rotate(-35) scale(.8 .64)"/>
+      <use href="#crystal" transform="translate(28 -7) rotate(-28) scale(.74 .63)"/>
+      <use href="#crystal" transform="translate(51 -10) rotate(-22) scale(.57 .49)"/>
+      <use href="#crystal" transform="translate(73 -12) rotate(-21) scale(.43 .36)"/>
+      <use href="#crystal" transform="translate(27 -7) rotate(28) scale(.54 -.49)"/>
+      <use href="#crystal" transform="translate(49 -11) rotate(22) scale(.46 -.4)"/>
+      <use href="#crystal" transform="translate(72 -12) rotate(18) scale(.37 -.37)"/>
+    </g>
+    <g id="fern">
+      <use href="#frond" transform="translate(209 1) rotate(155) scale(1.27 1)"/>
+      <use href="#frond" transform="translate(209 -2) rotate(117) scale(.92 -.89)"/>
+      <use href="#crystal" transform="translate(213 -7) rotate(141) scale(1.34 .86)"/>
+      <use href="#crystal" transform="translate(137 0) rotate(181) scale(1.4 .9)"/>
+      <use href="#crystal" transform="translate(210 63) rotate(102) scale(.8 -.8)"/>
+    </g>
+  </defs>
+  <use href="#fern" stroke="#799998" stroke-width="1" opacity=".58"/>
+  <use href="#fern" stroke="#fff" stroke-width="1.35" transform="translate(-.6 -1.1)"/>
+  <g fill="#fff">
+    <path d="m140 53 1.1 5 3.9 1-3.9 1-1.1 5-1.1-5-3.9-1 3.9-1zm-66-34 .6 2.4L77 22l-2.4.6L74 25l-.6-2.4L71 22l2.4-.6z"/>
+    <circle cx="86" cy="52" r="1.2"/><circle cx="94" cy="48" r=".7"/><circle cx="47" cy="39" r="1"/>
+    <circle cx="153" cy="81" r=".8"/><circle cx="166" cy="71" r="1.2"/><circle cx="174" cy="93" r="1.5"/>
+  </g>
+</svg>

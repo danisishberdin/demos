@@ -1,0 +1,132 @@
+/* Keep the middle of the visible header clear, including its compact state. */
+.new-year body>header {
+  --snow-edge: 17px;
+  --snow-start: 0px;
+}
+.new-year body>header.pinned {
+  --snow-edge: 12px;
+  --snow-start: var(--shrink);
+}
+.new-year body>header::before,
+.new-year body>header::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  z-index: 0;
+  inset: var(--snow-start) 0 0;
+  clip-path: polygon(0 0,100% 0,100% var(--snow-edge),0 var(--snow-edge),
+    0 calc(100% - var(--snow-edge)),100% calc(100% - var(--snow-edge)),100% 100%,0 100%);
+  background: var(--flurry) repeat 0 0 / 240px 84px;
+  animation: winterPowder 6.8s linear infinite;
+  opacity: .8;
+}
+.new-year body>header::after {
+  background-size: 333px 112px;
+  background-position: 79px -25px;
+  animation: winterFlakes 5.2s linear infinite;
+  opacity: .96;
+}
+@keyframes winterPowder {
+  from { background-position: 0 0 }
+  50% { background-position: 7px 42px }
+  to { background-position: 0 84px }
+}
+@keyframes winterFlakes {
+  from { background-position: 79px -25px }
+  50% { background-position: 69px 31px }
+  to { background-position: 79px 87px }
+}
+
+/* Snow follows the 34 Г— 40 arch. The existing star keeps its exact position. */
+.new-year header .brand { position: relative }
+.new-year header .brand::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  left: 0;
+  top: -.065em;
+  width: .85em;
+  height: .325em;
+  background: url("winter-cap.svg") center / contain no-repeat;
+}
+.new-year header .brand svg>path:nth-child(2),
+.new-year header .brand svg>path:nth-child(3) {
+  color: #e2c499;
+  animation: winterStarlight 12s ease-in-out infinite;
+}
+@keyframes winterStarlight {
+  0%, 74%, 100% { color: #e2c499 }
+  84% { color: #fff8df }
+}
+
+/* The lower edge of the snow rests on the seam between photograph and paper. */
+.new-year #journal>:is(#process,#questions,#about)>div:first-of-type {
+  position: relative;
+}
+.new-year #journal>:is(#process,#questions,#about)>div:first-of-type::before,
+.new-year #journal>#about>.winterBackdrop::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  left: 3%;
+  bottom: calc(100% - 2px);
+  width: min(39%, 470px);
+  aspect-ratio: 19;
+  background: url("winter-drift.svg") center / 100% 100% no-repeat;
+}
+.new-year #journal>#questions>div:first-of-type::before {
+  inset-inline: auto 13%;
+  width: min(32%, 390px);
+  transform: scaleX(-1);
+}
+.new-year #journal>#about>.winterBackdrop::after {
+  left: 0;
+  bottom: -1px;
+  width: 61%;
+}
+.new-year #journal>#about>div:first-of-type::before { display: none }
+.new-year #journal>:is(#process,#questions,#about)>div:first-of-type::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0 0 auto auto;
+  width: clamp(110px, 15vw, 212px);
+  height: auto;
+  aspect-ratio: 208/136;
+  mask: none;
+  background: url("winter-rime.svg") top right / contain no-repeat;
+  opacity: .84;
+}
+.new-year #journal>#questions>div:first-of-type::after {
+  width: clamp(110px, 12vw, 170px);
+}
+.new-year #journal>#about>div:first-of-type::after {
+  width: min(25%, 135px);
+  inset: -24px -16px auto auto;
+}
+@media (max-width: 760px) {
+  .new-year body>header,
+  .new-year body>header.pinned { --snow-edge: 9px }
+  .new-year body>header::before { background-size: 285px 84px }
+  .new-year body>header::after { opacity: .64 }
+  .new-year #journal>:is(#process,#questions,#about)>div:first-of-type::after {
+    inset: 0 0 auto auto;
+    width: 78px;
+    opacity: .65;
+  }
+  .new-year #journal>:is(#process,#questions,#about)>div:first-of-type::before {
+    display: block;
+    width: min(60%, 245px);
+  }
+  .new-year #journal>#about>.winterBackdrop::after { display: none }
+}
+.new-year:has(.cover.snowPaused) body>header::before,
+.new-year:has(.cover.snowPaused) body>header::after,
+.new-year:has(.cover.snowPaused) header .brand svg>path {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .new-year body>header::before,
+  .new-year body>header::after,
+  .new-year header .brand svg>path:nth-child(n) { animation: none }
+}

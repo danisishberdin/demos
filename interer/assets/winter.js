@@ -3,8 +3,11 @@ window.winter = window.NEW_YEAR ? (() => {
   const base='media/winter/',edition=base+'edition/'
   const sheet=document.createElement('link')
   sheet.rel='stylesheet'
-  sheet.href='assets/winter.css?v=2'
+  sheet.href='assets/winter.css?v=6'
   document.head.append(sheet)
+  const ornaments=sheet.cloneNode()
+  ornaments.href='assets/winter-ornaments.css?v=1'
+  document.head.append(ornaments)
   document.documentElement.classList.add('new-year')
   // Architectural arch and a cut-glass star. No photo sticker over the wordmark.
   const logo=document.querySelector('header .brand svg')
@@ -25,7 +28,8 @@ window.winter = window.NEW_YEAR ? (() => {
     pictures[src]=[...(small?[[192,edition+name+'-192.jpg']]:[]),[720,edition+name+'-720.jpg'],[width,src]]
     return src
   }
-  catalog.hero=catalog.hero.map((path,i)=>file('hero'+i,1672))
+  const finalStage=file('hero4',1672)
+  catalog.hero=catalog.hero.map((path,i)=>edition+'fit'+i+'.jpg')
   for(const [id,d] of Object.entries(catalog.style)){
     d.winterCover=file(id,1254,true)
     d.originalPhotos=d.photos
@@ -82,10 +86,12 @@ window.winter = window.NEW_YEAR ? (() => {
     canvas.width=500;canvas.height=650
     box.append(canvas)
     const ctx=canvas.getContext('2d')
-    const flakes=Array.from({length:118},()=>[Math.random()*500,Math.random()*650,.6+Math.random()*1.7,Math.random()*6])
+    const flakes=Array.from({length:interactive?118:185},()=>[Math.random()*500,Math.random()*650,.6+Math.random()*1.7,Math.random()*6])
     let step=6,visible=false,raf=0,last=0,elapsed=0
     const resize=new ResizeObserver(()=>{
       const w=box.clientWidth,h=box.clientHeight
+      if(!w||!h)return
+      // Match the photo's native cover crop without magnifying the room.
       const scale=Math.max(w/1672,h/941)
       const [x,y]=getComputedStyle(box.querySelector('img')).objectPosition.split(' ').map(parseFloat)
       Object.assign(canvas.style,{width:500*scale+'px',height:650*scale+'px',
@@ -93,13 +99,15 @@ window.winter = window.NEW_YEAR ? (() => {
     })
     resize.observe(box)
     function paint(){
-      ctx.clearRect(0,0,500,650)
+      ctx.clearRect(0,0,500,canvas.height)
       if(step<5)return
       const t=elapsed/1000
       ctx.fillStyle='#fff'
       for(const [x,y,r,p] of flakes){
-        const xx=x+Math.sin(t*.57+p)*12,yy=(y+t*(17+r*16))%655
-        if(xx<243 ? yy>561 : (xx<300||xx>462||yy>595||yy<xx*.45-72))continue
+        const xx=x+Math.sin(t*.57+p)*12,yy=(y+t*(17+r*16))%(canvas.height+5)
+        if(xx<0||xx>482||xx>243&&xx<298)continue
+        if(yy>(xx<243?560:573))continue
+        if(xx>295&&Math.abs(yy-(xx*.445-75))<10)continue
         ctx.globalAlpha=.22+r*.18
         ctx.beginPath();ctx.arc(xx,yy,r,0,Math.PI*2);ctx.fill()
       }
@@ -111,7 +119,7 @@ window.winter = window.NEW_YEAR ? (() => {
     function run(){
       cancelAnimationFrame(raf)
       paint()
-      if(visible&&!document.hidden&&!reduced.matches&&step>=5&&(interactive||box.parentNode?.classList.contains('running')))raf=requestAnimationFrame(tick)
+      if(visible&&!document.hidden&&!reduced.matches&&step>=5&&(interactive||!box.parentNode?.classList.contains('snowPaused')))raf=requestAnimationFrame(tick)
     }
     const io=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;run()})
     io.observe(box)
@@ -126,7 +134,7 @@ window.winter = window.NEW_YEAR ? (() => {
     const video=area.querySelector('video')
     const stage=document.createElement('div')
     stage.className='winterStage'
-    const images=[...stages,catalog.hero[4]].map((path,i)=>{
+    const images=[...stages,finalStage].map((path,i)=>{
       const img=new Image()
       img.alt='';img.decoding='async'
       if(!i){img.loading='lazy';picture(img,path,'(max-width:850px) 100vw, 52vw');img.className='ready'}
@@ -140,7 +148,7 @@ window.winter = window.NEW_YEAR ? (() => {
     async function display(i){
       const token=++revision
       const n=i===6?5:Math.min(i,4),img=images[n]
-      if(!img.hasAttribute('src'))picture(img,n===5?catalog.hero[4]:stages[n],'(max-width:850px) 100vw, 52vw')
+      if(!img.hasAttribute('src'))picture(img,n===5?finalStage:stages[n],'(max-width:850px) 100vw, 52vw')
       if(i){
         img.loading='eager'
         try{await img.decode()}catch{if(token===revision)tools.querySelector('output').textContent='Кадр не загрузился. Повторите выбор.';return}
@@ -183,52 +191,97 @@ window.winter = window.NEW_YEAR ? (() => {
     show(0);tab.click()
   }
 
+const stories={
+    inspiration:'Кресло с кашемировым пледом у окна с видом на зимний лес',
+    about:'Чертежи и палитра материалов на столе дизайнера',
+    questions:'Свечи на подоконнике с видом на заснеженный сад',
+    process:'Архитектурный макет загородного дома на дубовом столе',
+    team:'Зимнее настроение в мастерской архитекторов',
+    estimate:'Загородная гостиная с видом на заснеженные сосны',
+    contact:''
+  }
+  function story(id){
+    const el=document.getElementById(id)
+    const panel=document.createElement('span')
+    panel.className='winterBackdrop'
+    const old=el.querySelector(':scope > img')
+    if(old)old.replaceWith(panel)
+    else el.prepend(panel)
+    const frames=[]
+    const pause=document.createElement('button')
+    pause.type='button';pause.className='winterPause'
+    panel.append(pause)
+    const saving=!!navigator.connection?.saveData
+    let visible=false,paused=reduced.matches||saving,timer=0,current=0,revision=0
+    function load(i){
+      if(frames[i])return frames[i]
+      const img=new Image()
+      const path=base+'stories/'+id+'-'+i
+      img.alt=i?'':stories[id]
+      img.decoding='async'
+      img.loading=i?'eager':'lazy'
+      img.fetchPriority='low'
+      img.sizes=['about','estimate','team'].includes(id)?'(max-width:900px) 100vw, 55vw':'100vw'
+      img.srcset=path+'-sm.jpg 720w, '+path+'.jpg 971w'
+      img.src=path+'.jpg'
+      panel.insertBefore(img,pause)
+      frames[i]=img
+      return img
+    }
+    load(0).className='show'
+    const canPlay=()=>visible&&!paused&&!document.hidden&&!el.querySelector('details[open],dialog[open]')
+    function schedule(){
+      clearTimeout(timer)
+      const version=++revision
+      if(!canPlay())return
+      timer=setTimeout(async()=>{
+        const next=(current+1)%3
+        const photo=load(next)
+        try{await photo.decode()}catch{if(version===revision)schedule();return}
+        if(version!==revision||!canPlay())return
+        // Keep the preceding frame opaque until the new picture covers it.
+        const prev=frames[current]
+        frames.forEach(img=>{img.className=img===prev?'previous':''})
+        photo.getBoundingClientRect()
+        photo.className='show'
+        current=next
+        schedule()
+      },9000)
+    }
+    function sync(){
+      label(pause,paused?'Включить смену фона':'Остановить смену фона',svg(paused?'play':'pause',16))
+      schedule()
+    }
+    function preference(){paused=reduced.matches||saving;sync()}
+    pause.onclick=()=>{paused=!paused;sync()}
+    const observer=new IntersectionObserver(([e])=>{visible=e.isIntersecting;schedule()})
+    observer.observe(panel)
+    const dialog=el.querySelector('dialog')
+    const modalObserver=new MutationObserver(schedule)
+    if(dialog)modalObserver.observe(dialog,{attributes:true,attributeFilter:['open']})
+    el.addEventListener('toggle',schedule,true)
+    document.addEventListener('visibilitychange',schedule)
+    reduced.addEventListener('change',preference)
+    cleanups.push(()=>{
+      clearTimeout(timer);revision++;observer.disconnect();modalObserver.disconnect()
+      document.removeEventListener('visibilitychange',schedule)
+      reduced.removeEventListener('change',preference)
+      el.removeEventListener('toggle',schedule,true)
+      panel.remove()
+    })
+    sync()
+  }
   function home(){
     decorateRoom()
-    const about=document.querySelector('#about img')
-    about.src=edition+'chalet.jpg';about.alt='Новогодняя ель у панорамного окна в шале'
-    const plate=document.querySelector('#inspiration img')
-    plate.alt='Еловые ветви, свечи и стеклянные шары у камина'
+    const team=document.getElementById('team')
+    team.hidden=false
+    team.querySelector('div').insertAdjacentHTML('afterbegin','<small>В мастерской</small>')
+    team.querySelector('.teamMembers').innerHTML='<p>Дизайнеры продумывают планировку и подбирают материалы. За работами на объекте следит прораб.</p>'
     const end=document.createElement('section')
     end.id='winterWish'
-    end.innerHTML='<img loading="lazy" src="'+base+'chalet.webp" alt="Зимний вечер в гостиной с камином"><div><h2>Пусть в новом году дома будет особенно тепло.</h2><p>С заботой, команда «Интерьер»</p></div>'
+    end.innerHTML='<div><h2>Пусть в новом году дома будет особенно тепло.</h2><p>С заботой, команда «Интерьер»</p></div>'
     document.querySelector('#estimate').after(end)
-    // Keep the text layers still; crossfade only the photo underneath.
-    for(const id of ['questions','process','about','inspiration']){
-      const el=document.getElementById(id)
-      const panel=document.createElement('span')
-      panel.className='winterBackdrop';panel.ariaHidden='true'
-      const original=el.querySelector(':scope > img')
-      if(original){original.before(panel);panel.append(original)}
-      else el.prepend(panel)
-      const second=document.createElement('img')
-      second.loading='lazy';second.alt=''
-      second.src=base+(['questions','inspiration'].includes(id)?'chalet':'eve')+'.webp'
-      if(!original){
-        const first=new Image()
-        first.loading='lazy';first.alt=''
-        picture(first,catalog.style[id==='questions'?'scandi':'provence'].winterCover)
-        panel.append(first)
-      }
-      panel.append(second)
-      const pause=document.createElement('button')
-      pause.type='button';pause.className='winterPause'
-      panel.append(pause)
-      let visible=false,paused=reduced.matches
-      function sync(){
-        panel.classList.toggle('moving',visible&&!paused&&!document.hidden&&!el.querySelector('details[open]'))
-        label(pause,paused?'Включить смену фона':'Остановить смену фона',svg(paused?'play':'pause',16))
-      }
-      function preference(){paused=reduced.matches;sync()}
-      pause.onclick=()=>{paused=!paused;sync()}
-      const observer=new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()})
-      observer.observe(panel)
-      el.addEventListener('toggle',sync,true)
-      document.addEventListener('visibilitychange',sync)
-      reduced.addEventListener('change',preference)
-      cleanups.push(()=>{observer.disconnect();document.removeEventListener('visibilitychange',sync);reduced.removeEventListener('change',preference)})
-      sync()
-    }
+    Object.keys(stories).forEach(story)
   }
-  return {position,scene,home,track:base+'evening.wav',plate:base+'eve.webp'}
+  return {position,scene,home,track:base+'evening.wav'}
 })() : null

@@ -25,7 +25,6 @@ function previewSize(crop){
 function picture(img,path,sizes='100vw'){
  if(window.winter && path.startsWith('media/winter/edition/')){
   window.winter.position(img,path)
-  if(sizes==='100vw' && path.includes('/hero'))sizes='(orientation: portrait) 165svh, 100vw'
  }
  const set=typeof pictures==='undefined'||typeof embedded!=='undefined'?null:pictures[path]
  if(set){
@@ -127,7 +126,7 @@ function studioFilm(){
 }
 function company(){
  return `<section id="about">
- <img loading="lazy" src="media/editorial/houses-3.jpg" alt="Лестница в загородном доме"><div><small>III · О компании</small><h2>Интерьер</h2>
+ <img loading="lazy" ${window.winter?'':'src="media/editorial/houses-3.jpg"'} alt="Лестница в загородном доме"><div><small>III · О компании</small><h2>Интерьер</h2>
  <p>В Казани мы проектируем и ремонтируем квартиры, дома и офисы. Можем начать с планировки или работать по вашему проекту.</p>
  <p>За объект отвечает один прораб. До начала работ вы получаете смету и график с тремя приёмками.</p>
  <a href="#/" data-to="estimate">Договориться о замере ↗</a></div>
@@ -468,7 +467,7 @@ function gallery(d,key,initial=0){
   sync()
  }
  async function show(index,automatic=false){
-  if(home&&!automatic){paused=heroPaused=true;clearTimeout(timer)}
+  if(home&&!automatic){frame.classList.remove('snowPaused');paused=heroPaused=true;clearTimeout(timer)}
   endFilm()
   const id=++token,i=requested=(index+count)%count
   clearTimeout(timer)
@@ -495,7 +494,7 @@ function gallery(d,key,initial=0){
   if(film){
    if(film.paused)film.play()
    else film.pause()
-  }else{paused=!paused;if(home)heroPaused=paused}
+  }else{paused=!paused;if(home){heroPaused=paused;frame.classList.toggle('snowPaused',paused)}}
   sync()
  },'toggle')
  swipe(box,move)
@@ -999,7 +998,7 @@ function render(state={},section){
    plate.alt='Интерьер в стиле модерн'
    plate.src='media/img/atelier-0.jpg'
   }
-  plate.src=window.winter?.plate||'media/фото для вдохновения.png'
+  if(!window.winter)plate.src='media/фото для вдохновения.png'
   root.insertAdjacentHTML('beforeend',company())
   root.querySelectorAll('#questions details').forEach((el,i)=>el.open=!!state.questions?.[i])
   const styles=$('#styles')
@@ -1111,7 +1110,7 @@ render(history.state||{})
 
 function estimate(){
  root.insertAdjacentHTML('beforeend',`<section id="estimate">
- <img src="media/editorial/japandi-3.jpg" loading="lazy" alt="">
+ <img ${window.winter?'':'src="media/editorial/japandi-3.jpg"'} loading="lazy" alt="">
  <div><small>Бесплатный замер в Казани</small><h2>Приедем на объект и посчитаем смету</h2>
  <p>Согласуем удобное время, обмерим помещения и обсудим ваши планы. В течение 48 часов подготовим смету. Замер ни к чему не обязывает.</p>
  <div class="estimateLinks"><button type="button">Оставить заявку</button><a href="https://wa.me/79033050054?text=Здравствуйте%21%20Хочу%20договориться%20о%20замере." target="_blank" rel="noopener">Написать в WhatsApp ↗</a></div></div>
