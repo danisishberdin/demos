@@ -3,10 +3,18 @@ function createSelection(){
  const mark='<svg width="20" height="22" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 3h12v18l-6-4-6 4z"/></svg>'
  for(const type of ['style','collection','project']){
   for(const [id,d] of Object.entries(catalog[type])){
-   d.photos.forEach((src,i)=>files.set(src,{name:d.name,caption:frameCaption(d,id,i),pos:i,hash:'#/'+type+'/'+id}))
+   const base='#/'+type+'/'+id+'/photo/'
+   // The winter cover changes the index. Only accept links to catalogued files.
+   d.photos.forEach((src,i)=>files.set(src,{name:d.name,caption:frameCaption(d,id,i),pos:i,hash:base+encodeURIComponent(src.split('/').pop())}))
+   if(type==='style'&&!d.winterCover){
+    files.set(coverPath(id),{name:d.name,caption:'Зимняя гостиная',pos:0,hash:base+id+'.jpg'})
+   }
   }
  }
- catalog.hero.forEach((src,i)=>files.set(src,{name:'Свет в гостиной',caption:captions[i],pos:i,hash:'#/'}))
+ for(const [season,photos] of Object.entries(heroEditions)){
+  photos.forEach((src,i)=>files.set(src,{name:'Свет в гостиной',caption:captions[i],pos:i,hash:'#/hero/'+(i+1)+'/'+season}))
+ }
+ const links=new Map([...files].map(([src,d])=>[d.hash,src]))
  const otherSeason=[]
  let persistent=true
  try{for(const path of JSON.parse(localStorage.getItem(key)||'[]'))if(files.has(path))saved.add(path);else if(typeof path==='string' && /^media\/(winter\/edition|editorial)\//.test(path))otherSeason.push(path)}catch{persistent=false}
@@ -66,7 +74,7 @@ function createSelection(){
   const d=files.get(path)
   panel.close();savePosition()
   history.pushState({},'',d.hash)
-  render({pos:d.pos});current.stop();current.sync()
+  render({})
   root.focus({preventScroll:true})
  }
  function photo(parent,path,title,action){
@@ -95,7 +103,7 @@ function createSelection(){
    const base=location.protocol.startsWith('http')?location.href.split('#')[0]:null
    const text=['Моё вдохновение',...[...saved].map(path=>{
     const d=files.get(path)
-    const url=base?base+d.hash+'/'+(d.pos+1):''
+    const url=base?base+d.hash:''
     return d.name+' · '+d.caption+' · кадр '+(d.pos+1)+(url?'\n'+url:'')
    })].join('\n\n')
    try{await navigator.clipboard.writeText(text);share.textContent='Скопировано'}
@@ -156,7 +164,7 @@ function createSelection(){
   if(n)button(body,'Назад','← Назад',()=>quiz(answers.slice(0,-1)))
  }
  refresh()
- return {pin,bind,get open(){return panel.open},close(){panel.close()},attach(){
+ return {pin,bind,resolve:hash=>links.get(hash),get open(){return panel.open},close(){panel.close()},attach(){
   const place=root.querySelector('#quiz .quizCopy')
   if(place)button(place,'Подобрать стиль','Подобрать стиль '+svg('open',16),()=>open(()=>quiz([])),'quizStart')
  }}

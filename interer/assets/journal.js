@@ -131,10 +131,6 @@ function company(){
  <p>За объект отвечает один прораб. До начала работ вы получаете смету и график с тремя приёмками.</p>
  <a href="#/" data-to="estimate">Договориться о замере ↗</a></div>
  </section>
- <section id="team" aria-labelledby="teamTitle" hidden>
-  <div><h2 id="teamTitle">Команда</h2></div>
-  <div class="teamMembers"></div>
- </section>
  <section id="process"><div><small>Как работаем</small><h2>Пять этапов</h2></div>
  <ol><li><strong>Встреча на объекте</strong>Бесплатно измеряем помещения и обсуждаем ваши планы.</li>
  <li><strong>Смета за 48 часов</strong>После замера рассчитываем стоимость работ и материалов для каждой комнаты.</li>
@@ -421,9 +417,9 @@ function comparison(){
  el.insertAdjacentHTML('beforeend','<div class="spaceLinks"><span>Потяните за разделитель</span><a href="#/" data-to="collections">К подборкам ↓</a></div>')
  return el
 }
-function gallery(d,key,initial=0){
- let paused=d?reduced.matches:heroPaused
- const home=!d,photos=d?.photos||catalog.hero,count=photos.length
+function gallery(d,key,initial,photos,hold){
+ let paused=hold||reduced.matches||(!d&&heroPaused)
+ const home=!d,count=photos.length,winterView=photos===heroEditions.winter
  const frame=document.createElement('figure')
  frame.className=home?'cover':'album'
  frame.innerHTML='<div class="frame"></div><figcaption class="bar"><div class="label"><small></small><span></span></div><div class="controls"></div></figcaption>'
@@ -432,15 +428,16 @@ function gallery(d,key,initial=0){
  const images=photos.map((src,i)=>{
   const img=new Image()
   if(home)img.style.setProperty('--focus',[38,39,40,41,42,43][i]+'%')
-  img.alt=home?(window.winter?'Ёлка и зимняя Казань за окном · ':'Гостиная с камином · ')+captions[i]:d.name+' · '+frameCaption(d,key,i)+' · '+(i+1)
+  img.alt=home?(winterView?'Ёлка и зимняя Казань за окном · ':'Гостиная с камином · ')+captions[i]:d.name+' · '+frameCaption(d,key,i)+' · '+(i+1)
   if(i===pos){img.className='current';img.fetchPriority='high';picture(img,src)}
   box.append(img);return img
  })
- const holiday=home && window.winter?.scene(box)
+ const holiday=winterView && window.winter?.scene(box)
  const pin=selection.pin(box)
  const dots=[],thumbs=[]
  function sync(){
   const playing=!!film
+  images.forEach((img,i)=>img.setAttribute('aria-hidden',String(playing||i!==pos)))
   pin.hidden=playing;selection.bind(pin,photos[pos])
   frame.querySelector('small').textContent=home?'Дизайн и ремонт в Казани':pad(pos+1)+' / '+pad(count)
   frame.querySelector('.label span').textContent=playing?'Фототур':frameCaption(d,key,pos)
@@ -479,6 +476,7 @@ function gallery(d,key,initial=0){
    images[pos].className='previous'
    images[i].className='current'
    pos=i
+   savePosition()
   }
   sync()
  }
@@ -495,7 +493,7 @@ function gallery(d,key,initial=0){
    if(film.paused)film.play()
    else film.pause()
   }else{paused=!paused;if(home){heroPaused=paused;frame.classList.toggle('snowPaused',paused)}}
-  sync()
+  sync();savePosition()
  },'toggle')
  swipe(box,move)
  if(home){
@@ -541,6 +539,7 @@ function gallery(d,key,initial=0){
  })
  observer.observe(box)
  current={move,frame,restart,sync,stop(){paused=true},get pos(){return pos},
+  get photo(){return photos[pos]},get paused(){return paused},
   suspend(){clearTimeout(timer);film?.pause()},
   destroy(){observer.disconnect();token++;this.suspend();film?.destroy()}
  }
@@ -816,7 +815,7 @@ function catalogBackground(selector,photos){
  title.classList.add('chapterView')
  roomBackground(selector,photos)
 }
-function decorate(restoring){
+function prepareBackgrounds(){
  if(route==='#/'){
   catalogBackground('#styles > .title',window.winter?['chalet','eco','artdeco'].map(k=>catalog.style[k].winterCover):['artdeco-4','japandi-5','contemporary-4'])
   catalogBackground('#collections > .title',['details-1','details-2','details-4'])
@@ -829,6 +828,8 @@ function decorate(restoring){
   })
   catalogBackground('.folder + section > .title',previews)
  }
+}
+function decorate(restoring){
  // Paint the small inlined photo straight away. Keep it as the current image while
  // the browser downloads the responsive candidate, even on a slow connection.
  const previews=typeof cardPreviews==='undefined'?{}:cardPreviews
@@ -939,6 +940,7 @@ function setMenu(open){
  menu.setAttribute('aria-expanded',open)
  menu.innerHTML=open?svg('close'):burger
  header.classList.toggle('expanded',open)
+ if(open)$('#links a').focus({preventScroll:true})
 }
 menu.onclick=()=>setMenu(menu.getAttribute('aria-expanded')!=='true')
 document.addEventListener('pointerdown',e=>{if(!header.contains(e.target)&&header.classList.contains('expanded'))setMenu(false)})
@@ -957,9 +959,20 @@ function titleFamily(d){
 let route='',homePosition={y:0,pos:0},saving
 history.scrollRestoration='manual'
 function savePosition(){
- const state={y:scrollY,pos:current.pos,styleKey:route.split('/')[2],questions:[...root.querySelectorAll('#questions details')].map(e=>e.open),details:!!$('.folder details[open]')}
+ const state={y:scrollY,pos:current.pos,photo:current.photo,paused:current.paused,styleKey:route.split('/')[2],questions:[...root.querySelectorAll('#questions details')].map(e=>e.open),details:!!$('.folder details[open]')}
  if(route==='#/')homePosition=state
  history.replaceState({...state,home:homePosition},'')
+}
+root.addEventListener('toggle',e=>{
+ if(e.target.matches('#questions details,.folder details'))savePosition()
+},true)
+function goToSection(id,behavior='instant'){
+ const target=document.getElementById(id)
+ if(!target)return
+ target.scrollIntoView({behavior})
+ const heading=target.querySelector('h1,h2')||target
+ if(!heading.hasAttribute('tabindex'))heading.tabIndex=-1
+ heading.focus({preventScroll:true})
 }
 let scrollFrame=0
 addEventListener('scroll',()=>{
@@ -973,19 +986,32 @@ function render(state={},section){
  setMenu(false)
  current?.destroy()
  cleanups.splice(0).forEach(fn=>fn());clips.length=0
- const [,type,key]=(location.hash||'#/').split('/')
- const d=['style','collection','project'].includes(type)&&Object.hasOwn(catalog[type],key)?catalog[type][key]:null
+ const [,type,key,number]=(location.hash||'#/').split('/')
+ let d=['style','collection','project'].includes(type)&&Object.hasOwn(catalog[type],key)?catalog[type][key]:null
  if(type==='projects'&&!section&&state.y==null)section='projects'
  route=d?location.hash:'#/'
  if(state.home)homePosition=state.home
- const frameNumber=Number(location.hash.split('/')[3])
- const pos=Math.min(state.pos??(Number.isInteger(frameNumber)&&frameNumber>0?frameNumber-1:0),(d?.photos||catalog.hero).length-1)
+ // Old #//5 links refer to the hero. Numbered style links used the winter
+ // order in the last published edition. New links identify the actual file.
+ const frameNumber=Number(d?number:(!type||type==='hero')?key:0)
+ const linked=selection.resolve(location.hash)
+ const requested=state.photo||linked
+ if(d&&type==='style'&&!d.winterCover&&
+    (requested===coverPath(key)||linked===coverPath(key)||(!linked&&frameNumber===1))){
+  d={...d,winterCover:coverPath(key),photos:[coverPath(key),...d.photos]}
+ }
+ const photos=d?d.photos:Object.values(heroEditions).find(list=>list.includes(requested))||catalog.hero
+ const savedIndex=photos.indexOf(requested)
+ const numbered=Number.isInteger(frameNumber)&&frameNumber>0
+ const offset=type==='style'&&d&&!d.winterCover?2:1
+ const pos=Math.max(0,Math.min(savedIndex>=0?savedIndex:state.pos??(numbered?frameNumber-offset:0),photos.length-1))
+ const hold=state.paused??Boolean(linked||numbered)
  chooseMusic(window.winter?.track||d?.track||'media/audio/mood-warm.ogg')
  document.title=d?d.name+' — Интерьер':'Интерьер — дизайн и ремонт в Казани'
  tint(d?key:'')
  root.replaceChildren()
  if(!d){
-  root.append(gallery(null,null,pos))
+  root.append(gallery(null,null,pos,photos,hold))
   root.insertAdjacentHTML('beforeend','<section id="styles"><div class="title"><small>34 направления</small><h1>Стили</h1></div>'+cards('style')+'</section><section id="collections">'+heading('Подборки','По типу пространства')+cards('collection')+'</section>')
   root.insertAdjacentHTML('beforeend',`<section id="inspiration">
    <img width="1080" height="1080" alt="План гостиной и образцы дерева, металла и тканей">
@@ -1009,7 +1035,7 @@ function render(state={},section){
   $('#collections').insertAdjacentHTML('afterend',`<section id="studioFilm"><p>У каждого пространства своя история.<br>А у каждой истории — свой автор.</p></section>`)
   studioFilm()
   interludes()
-  $('#team').after(portfolio())
+  $('#about').after(portfolio())
   document.getElementById('collections').before(comparison(),paletteRoom(),furnishing())
   window.winter?.home()
   const sun=new IntersectionObserver(entries=>{
@@ -1027,7 +1053,7 @@ function render(state={},section){
   const style=type==='style',q=d.quote
   root.innerHTML='<div class="row"><a href="#/" data-back>'+svg('prev',20)+'Назад</a><h1>'+d.name+'</h1></div><div class="folder '+(style?'series':'')+'"></div>'
   const folder=$('.folder')
-  folder.append(gallery(d,key,pos))
+  folder.append(gallery(d,key,pos,photos,hold))
   if(type==='project'){
    folder.insertAdjacentHTML('beforeend','<section class="projectInfo"><small>'+d.caption+'</small>'+(d.description||'')+'<a href="#contact">Обсудить проект ↗</a></section>')
   }
@@ -1041,11 +1067,13 @@ function render(state={},section){
   }
   root.insertAdjacentHTML('beforeend','<section>'+heading(type==='project'?'Другие проекты':style?'Похожие стили':'Другие подборки','Смотреть дальше')+cards(type,related(type,key))+'</section>')
  }
- if(section)document.getElementById(section).scrollIntoView()
+ // Complete the layout before restoring scroll or focusing an anchor.
+ prepareBackgrounds()
+ selection.attach()
+ if(section)goToSection(section)
  else scrollTo(0,state.y||0)
  scrollState()
  decorate(!!state.y||!!section)
- selection.attach()
  if(!d&&!reduced.matches&&!state.y&&!section)root.animate([{opacity:.65},{opacity:1}],{duration:320,easing:'ease-out'})
  savePosition()
 }
@@ -1059,14 +1087,14 @@ document.addEventListener('click',e=>{
   savePosition()
   if(location.hash!==a.hash)history.pushState({},'',a.hash)
   if(route==='#/'){
-   document.getElementById('projects').scrollIntoView({behavior:reduced.matches?'instant':'smooth'})
+   goToSection('projects',reduced.matches?'instant':'smooth')
   }else render({},'projects')
   return
  }
  if(section==='contact'||a.hash===route){
   const behavior=reduced.matches?'instant':'smooth'
   if(location.hash==='#/projects')history.pushState({},'','#/')
-  if(section)document.getElementById(section).scrollIntoView({behavior})
+  if(section)goToSection(section,behavior)
   else scrollTo({top:0,behavior})
   return
  }
@@ -1074,8 +1102,8 @@ document.addEventListener('click',e=>{
  const back=a.hasAttribute('data-back')
  const go=()=>{
   history.pushState({},'',a.hash)
-  render(back?homePosition:{})
-  root.focus({preventScroll:true})
+  render(back?homePosition:{},section)
+  if(!section)root.focus({preventScroll:true})
  }
  if(a.matches('.tile')&&document.startViewTransition&&!reduced.matches){
   const from=a.querySelector('.crop')
@@ -1095,7 +1123,14 @@ addEventListener('keydown',e=>{
  if(selection.open)return
  if(e.key==='Escape'&&header.classList.contains('expanded')){setMenu(false);menu.focus()}
  if(e.key==='Escape'&&$('.inFilm')){ $('.inFilm .film').click();return }
- if(!e.target.matches('input,select,textarea,button')&&['ArrowLeft','ArrowRight'].includes(e.key))current.move(e.key==='ArrowRight'?1:-1)
+ if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||!['ArrowLeft','ArrowRight'].includes(e.key))return
+ if(document.querySelector('dialog[open]')||header.classList.contains('expanded'))return
+ if(e.target!==document.body&&e.target!==root&&!current.frame.contains(e.target))return
+ if(e.target.matches('input,select,textarea,[contenteditable]'))return
+ const rect=current.frame.firstElementChild.getBoundingClientRect()
+ if(rect.bottom<=header.getBoundingClientRect().bottom||rect.top>=innerHeight)return
+ e.preventDefault()
+ current.move(e.key==='ArrowRight'?1:-1)
 })
 addEventListener('popstate',e=>render(e.state||{}))
 reduced.addEventListener('change',()=>{
@@ -1128,7 +1163,8 @@ function estimate(){
   e.preventDefault()
   const {client,phone}=form.elements
   if(!client.value.trim())client.setCustomValidity('Введите имя')
-  if(!/^[+0-9 ()-]+$/.test(phone.value)||!/^\d{10,15}$/.test(phone.value.replace(/\D/g,'')))phone.setCustomValidity('Проверьте номер телефона')
+  const normalized=phone.value.trim().replace(/[ ()-]/g,'')
+  if(!/^\+?\d{10,15}$/.test(normalized))phone.setCustomValidity('Проверьте номер телефона')
   if(!form.reportValidity())return
   const message='Здравствуйте! Хочу договориться о замере. Меня зовут '+client.value.trim()+'. Мой телефон '+phone.value.trim()
   window.open('https://t.me/+79033050054?text='+encodeURIComponent(message),'_blank','noopener,noreferrer')

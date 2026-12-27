@@ -877,14 +877,14 @@ body>header,body>header.pinned{transition:padding .3s}
 .thoughtControls output{font-size:12px;letter-spacing:.08em}
 #inspiration img{aspect-ratio:1;object-fit:cover;touch-action:pan-y}
 #journal>#inspiration{padding-block:clamp(28px,4vw,60px)}
-#quiz,#team,#process,#journal>#about{
+#quiz,#process,#journal>#about{
  display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:clamp(36px,7vw,112px);
  margin:0;padding:var(--chapter-space) var(--g);border:none
 }
 #quiz{background:#19392f url(wood.svg);color:#fff6e6;--accent:#fff6e6}
 #quiz small{color:#ebc8a9}
-:is(#quiz,#team,#process) h2{margin:12px 0 20px}
-.quizCopy p,#team p{line-height:1.6;max-width:45ch}
+:is(#quiz,#process) h2{margin:12px 0 20px}
+.quizCopy p{line-height:1.6;max-width:45ch}
 .quizCopy .quizStart{font-size:16px;margin-top:22px}
 .quizPhotos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .quizPhotos img{width:100%;aspect-ratio:.86;object-fit:cover}
@@ -897,17 +897,13 @@ body>header,body>header.pinned{transition:padding .3s}
 #journal>#about{background:#f6f2ec url(travertine.svg)}
 #journal>#about>div:nth-child(2){padding:0}
 #about img{display:block;width:100%;aspect-ratio:1.35;object-fit:cover}
-#team[hidden]{display:none}
-#team{background:#dce4d8;align-items:start}
-#team h3{font:500 30px/1.1 var(--serif);margin:0 0 8px}
-#team p+h3{margin-top:24px;padding-top:24px;border-top:1px solid var(--line)}
 #process{align-items:start;background:#f6f2ec url(paper.svg)}
 #process ol{list-style:none;padding:0;margin:0;counter-reset:item}
 #process li{padding:16px 0 16px 46px;position:relative;border-top:1px solid var(--line);counter-increment:item}
 #process li::before{content:counter(item,decimal-leading-zero);position:absolute;left:0;top:21px;color:#614b39;font-size:13px}
 #process strong{display:block;font:500 27px/1.2 var(--serif);margin-bottom:5px}
 @media(max-width:760px){
- #quiz,#team,#process,#journal>#about{grid-template-columns:1fr;gap:24px}
+ #quiz,#process,#journal>#about{grid-template-columns:1fr;gap:24px}
  #quiz .quizPhotos{grid-row:1}
  .quizPhotos img{aspect-ratio:1.24}
  #studioFilm{height:calc(74 * var(--page-unit,1svh))}
@@ -935,3 +931,18 @@ body>header,body>header.pinned{transition:padding .3s}
 :is(.player,.mini) input[type=range]::-moz-range-thumb{width:16px;height:16px}
 
 @media(max-width:600px){.cover .actions a{display:inline-flex;font-size:14px}}
+
+/* Keep the controls below the photo and inside a short landscape viewport. */
+@media (orientation:landscape) and (max-height:520px){
+ :root{--head:52px;--rail:54px;--shrink:6px}
+ .cover .frame{height:max(100px,calc(100 * var(--page-unit,1svh) - var(--rail) - var(--head)))}
+ .cover .bar{display:flex;padding-block:0;gap:6px}
+ .cover .label{display:block}
+ .cover .label span{font-size:28px}
+ .cover .label small{display:none}
+ .cover .controls{position:static;transform:none;margin:0;gap:0}
+ #links{max-height:calc(100svh - var(--head));overflow-y:auto}
+}
+@media (orientation:landscape) and (max-height:520px) and (max-width:440px){
+ .cover .actions{display:none}
+}

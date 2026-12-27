@@ -1,5 +1,5 @@
 .new-year header .brand svg{height:1em;width:auto}
-.new-year .cover .frame{min-height:39vw}
+@media (min-height:521px){.new-year .cover .frame{min-height:39vw}}
 .new-year .cover .frame>img{object-position:50% 46%}
 @media(max-aspect-ratio:1/1){
   .new-year .cover .frame>img{object-position:40% 46%}
@@ -50,7 +50,7 @@
 }
 .new-year #journal>#inspiration>div{padding:clamp(22px,3vw,42px) var(--g)}
 .winterBackdrop{display:block;position:relative;overflow:hidden;width:100%}
-#journal #inspiration .winterBackdrop{aspect-ratio:2/1}
+#journal #inspiration .winterBackdrop{aspect-ratio:1672/941}
 #journal #about .winterBackdrop{aspect-ratio:1.35;align-self:stretch}
 #journal .winterBackdrop img{position:absolute;inset:0;object-fit:cover;width:100%;height:100%;aspect-ratio:auto}
 #journal>:is(#process,#questions){position:relative;isolation:isolate}
@@ -60,9 +60,6 @@
 #winterWish div{padding:clamp(34px,5vw,82px) var(--g)}
 #winterWish h2{max-width:22em;text-wrap:balance;font:500 clamp(32px,4vw,70px)/1.08 var(--serif);margin:auto}
 #winterWish p{margin:20px auto 0}
-@media(max-width:760px){
- #journal #inspiration .winterBackdrop{aspect-ratio:1.15}
-}
 @media(prefers-reduced-motion:reduce){.winterStage>img{transition:none}}
 .new-year #journal>:is(#process,#questions)::before{display:none}
 .new-year #journal>:is(#process,#questions)>.winterBackdrop{position:relative;z-index:auto;aspect-ratio:1672/941;height:auto;max-height:88svh;background:var(--sheet)}
@@ -83,15 +80,6 @@
 .new-year #questions .winterPause{left:clamp(14px,2vw,30px)}
 .new-year #journal #estimate .winterBackdrop img:first-child{object-position:18% center}
 .new-year #estimate .winterBackdrop{align-self:stretch;min-height:320px}
-.new-year #journal>#team{
- display:grid;padding:0;gap:0;grid-template-columns:1fr 1fr;align-items:center;
- color:#f6f2ec;background:#203d33
-}
-.new-year #team>.winterBackdrop{grid-area:1/2/3/3;align-self:stretch;min-height:clamp(335px,35vw,640px)}
-.new-year #team>div:first-of-type{align-self:end;padding:40px var(--g) 0}
-.new-year #team>.teamMembers{align-self:start;padding:0 var(--g) 40px}
-.new-year #team :is(h2,small,p){color:inherit}
-.new-year #team p{margin:0}
 .new-year #contact:has(>.winterBackdrop)::after{content:none}
 .new-year body>#contact:has(>.winterBackdrop){
  position:relative;isolation:isolate;background:#19392f;color:#fffaf0;
@@ -106,15 +94,10 @@
 @media(max-width:950px){
  .new-year body>#contact:has(>.winterBackdrop){grid-template-columns:1fr;padding:clamp(160px,42vw,320px) var(--g) 46px;gap:26px}
  .new-year #contact>.winterBackdrop{height:clamp(140px,38vw,290px)}
- .new-year #journal>#team{display:block}
- .new-year #team>.winterBackdrop{min-height:0;aspect-ratio:1.35}
- .new-year #team>div:first-of-type{padding-top:30px}
- .new-year #team>.teamMembers{padding-bottom:32px}
 }
 @media(max-width:780px){
  .new-year #estimate .winterBackdrop{min-height:0;aspect-ratio:1.15}
  .new-year #journal #questions .winterBackdrop img{object-position:79% 50%}
- .new-year #journal #inspiration .winterBackdrop img{object-position:35% 50%}
 }
 @media(prefers-reduced-motion:reduce){
  .new-year :is(#journal,#contact) .winterBackdrop img.show{transition:none}

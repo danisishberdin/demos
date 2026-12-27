@@ -1,9 +1,14 @@
 // The seasonal files are registered before the gallery and bookmarks are built.
+const heroEditions={
+  regular:catalog.hero,
+  winter:catalog.hero.map((_,i)=>'media/winter/edition/fit'+i+'.jpg')
+}
+const coverPath=id=>'media/winter/edition/'+id+'.jpg'
 window.winter = window.NEW_YEAR ? (() => {
   const base='media/winter/',edition=base+'edition/'
   const sheet=document.createElement('link')
   sheet.rel='stylesheet'
-  sheet.href='assets/winter.css?v=6'
+  sheet.href='assets/winter.css?v=8'
   document.head.append(sheet)
   const ornaments=sheet.cloneNode()
   ornaments.href='assets/winter-ornaments.css?v=1'
@@ -29,7 +34,7 @@ window.winter = window.NEW_YEAR ? (() => {
     return src
   }
   const finalStage=file('hero4',1672)
-  catalog.hero=catalog.hero.map((path,i)=>edition+'fit'+i+'.jpg')
+  catalog.hero=heroEditions.winter
   for(const [id,d] of Object.entries(catalog.style)){
     d.winterCover=file(id,1254,true)
     d.originalPhotos=d.photos
@@ -87,15 +92,18 @@ window.winter = window.NEW_YEAR ? (() => {
     box.append(canvas)
     const ctx=canvas.getContext('2d')
     const flakes=Array.from({length:interactive?118:185},()=>[Math.random()*500,Math.random()*650,.6+Math.random()*1.7,Math.random()*6])
-    let step=6,visible=false,raf=0,last=0,elapsed=0
+    let step=6,visible=false,raf=0,last=0,elapsed=0,glassStart=0
     const resize=new ResizeObserver(()=>{
       const w=box.clientWidth,h=box.clientHeight
       if(!w||!h)return
       // Match the photo's native cover crop without magnifying the room.
       const scale=Math.max(w/1672,h/941)
       const [x,y]=getComputedStyle(box.querySelector('img')).objectPosition.split(' ').map(parseFloat)
+      const left=(w-1672*scale)*x/100
+      glassStart=Math.max(0,-left/scale)
       Object.assign(canvas.style,{width:500*scale+'px',height:650*scale+'px',
-        left:(w-1672*scale)*x/100+'px',top:(h-941*scale)*y/100+'px'})
+        left:left+'px',top:(h-941*scale)*y/100+'px'})
+      paint()
     })
     resize.observe(box)
     function paint(){
@@ -103,8 +111,14 @@ window.winter = window.NEW_YEAR ? (() => {
       if(step<5)return
       const t=elapsed/1000
       ctx.fillStyle='#fff'
-      for(const [x,y,r,p] of flakes){
-        const xx=x+Math.sin(t*.57+p)*12,yy=(y+t*(17+r*16))%(canvas.height+5)
+      for(let i=0;i<flakes.length;i++){
+        const [x,y,r,p]=flakes[i]
+        let xx=x+Math.sin(t*.57+p)*12
+        // On very narrow crops keep a few particles inside the visible glass.
+        if(!interactive&&i<12&&glassStart>390&&glassStart<482){
+          xx=glassStart+(482-glassStart)*(.12+.76*x/500+.1*Math.sin(t*.57+p))
+        }
+        const yy=(y+t*(17+r*16))%(canvas.height+5)
         if(xx<0||xx>482||xx>243&&xx<298)continue
         if(yy>(xx<243?560:573))continue
         if(xx>295&&Math.abs(yy-(xx*.445-75))<10)continue
@@ -196,7 +210,6 @@ const stories={
     about:'Чертежи и палитра материалов на столе дизайнера',
     questions:'Свечи на подоконнике с видом на заснеженный сад',
     process:'Архитектурный макет загородного дома на дубовом столе',
-    team:'Зимнее настроение в мастерской архитекторов',
     estimate:'Загородная гостиная с видом на заснеженные сосны',
     contact:''
   }
@@ -221,8 +234,9 @@ const stories={
       img.decoding='async'
       img.loading=i?'eager':'lazy'
       img.fetchPriority='low'
-      img.sizes=['about','estimate','team'].includes(id)?'(max-width:900px) 100vw, 55vw':'100vw'
-      img.srcset=path+'-sm.jpg 720w, '+path+'.jpg 971w'
+      img.sizes=['about','estimate'].includes(id)?'(max-width:900px) 100vw, 55vw':'100vw'
+      const width=id==='inspiration'?1672:971
+      img.srcset=path+'-sm.jpg 720w, '+path+'.jpg '+width+'w'
       img.src=path+'.jpg'
       panel.insertBefore(img,pause)
       frames[i]=img
@@ -273,10 +287,6 @@ const stories={
   }
   function home(){
     decorateRoom()
-    const team=document.getElementById('team')
-    team.hidden=false
-    team.querySelector('div').insertAdjacentHTML('afterbegin','<small>В мастерской</small>')
-    team.querySelector('.teamMembers').innerHTML='<p>Дизайнеры продумывают планировку и подбирают материалы. За работами на объекте следит прораб.</p>'
     const end=document.createElement('section')
     end.id='winterWish'
     end.innerHTML='<div><h2>Пусть в новом году дома будет особенно тепло.</h2><p>С заботой, команда «Интерьер»</p></div>'
